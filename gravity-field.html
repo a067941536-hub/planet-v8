@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="3D 橡皮膜示意：質量如何讓時空彎曲、行星如何繞行、光如何偏折。">
+<title>引力場與時空彎曲 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<link rel="stylesheet" href="cosmos/spacetime.css">
+<meta name="theme-color" content="#060818">
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item active">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+
+  <div class="crumb"><a href="spacetime.html">← 時空</a><span>/</span><span>引力場與時空彎曲</span></div>
+  <section class="st-hero">
+    <span class="eyebrow">GRAVITY FIELD</span>
+    <h1><span class="grad-text">引力場與時空彎曲</span></h1>
+    <p>拖曳旋轉、滾輪縮放。質量讓「時空膜」下陷；小球沿著彎曲的表面滾動，就像行星繞著恆星轉。點一下曲面可以在那裡投放小球。</p>
+  </section>
+  <section>
+    <div class="st-stage" id="stage">
+      <canvas id="cv" aria-label="時空彎曲的 3D 示意圖"></canvas>
+      <div class="st-ctrl glass">
+        <label>場景</label>
+        <div class="row" id="presets"></div>
+        <label>中央質量</label><input type="range" id="mass" min="1" max="14" step=".1" value="4">
+        <div class="row"><button class="st-b" id="bDrop">投放小球</button><button class="st-b" id="bClear">清除小球</button><button class="st-b" id="bLight">光線彎曲</button></div>
+      </div>
+      <div class="st-read glass" id="read"></div>
+      <div class="st-hint">拖曳旋轉 · 滾輪縮放 · 點選曲面投放小球</div>
+    </div>
+    <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0">橡皮膜只是二維類比：真實的引力不是「往下拉」，而是三維空間與時間一起彎曲。深度已壓縮以便觀看。</p>
+  </section>
+  <section>
+    <div class="section-head"><h2>為什麼是這樣？</h2><span>Why It Works</span></div>
+    <div class="st-cards">
+      <div class="glass st-card"><h3>等效原理</h3><p>在自由落下的電梯裡你感覺不到重力。愛因斯坦由此想到：重力和加速度是同一件事，可以用時空的幾何來描述。</p></div>
+      <div class="glass st-card"><h3>光線也會彎曲</h3><p>1919 年日全食時，愛丁頓觀測到太陽附近的星光偏折約 1.75 角秒，與廣義相對論預測相符，牛頓理論只預測一半。</p></div>
+      <div class="glass st-card"><h3>水星的軌道會進動</h3><p>水星近日點每世紀多轉約 43 角秒，牛頓力學解釋不了，廣義相對論算出正好吻合。</p></div>
+      <div class="glass st-card"><h3>GPS 要修正時間</h3><p>衛星在較弱的引力場、速度又快，時鐘每天淨快約 38 微秒；不修正的話，定位每天會累積約 10 公里的誤差。</p></div>
+      <div class="glass st-card"><h3>引力透鏡</h3><p>大質量星系團會把後方星系的光彎曲成弧形或多重影像，天文學家用它來「秤」暗物質。</p></div>
+      <div class="glass st-card"><h3>引力紅移</h3><p>光從引力場裡爬出來會損失能量、波長變長；越靠近質量，時間流得越慢。</p></div>
+    </div>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/st3d.js"></script>
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('cv'),g=ST3D(cv,{yaw:.75,pitch:.62,dist:17,minD:8,maxD:38,auto:.08}),A=1.55,EPS=.9;
+var B=[],lightOn=false,preset='sun';
+function mkb(x,z,vx,vz,m,r,col,fixed){return {x:x,z:z,vx:vx,vz:vz,m:m,r:r,col:col,fixed:fixed,test:false};}
+function H(x,z){var y=0;for(var i=0;i<B.length;i++){var b=B[i];if(b.test||b.m<.05)continue;var d2=(x-b.x)*(x-b.x)+(z-b.z)*(z-b.z);y-=A*b.m/Math.sqrt(d2+EPS*EPS*(.4+b.m*.12));}return Math.max(y,-7);}
+function accel(x,z,skip){var ax=0,az=0;for(var i=0;i<B.length;i++){var b=B[i];if(b===skip||b.test||b.m<.05)continue;var dx=b.x-x,dz=b.z-z,d2=dx*dx+dz*dz+EPS*EPS*(.4+b.m*.12),inv=b.m/(d2*Math.sqrt(d2));ax+=dx*inv;az+=dz*inv;}return [ax,az];}
+function circ(x,z,f){var a=accel(x,z,null),r=Math.hypot(x-B[0].x,z-B[0].z)||1,v=Math.sqrt(Math.hypot(a[0],a[1])*r)*(f||1);return [-(z-B[0].z)/r*v,(x-B[0].x)/r*v];}
+function setPreset(p){preset=p;B=[];var M0=+document.getElementById('mass').value;
+  if(p==='sun'){B.push(mkb(0,0,0,0,M0,.55,'rgba(255,214,120,1)',true));[3.2,5.4,7.6].forEach(function(r,i){var v=circ(r,0,1);B.push(tb(r*Math.cos(i*2),r*Math.sin(i*2),i));});}
+  else if(p==='binary'){var m=M0/2,d=5,v=Math.sqrt(m/(2*d))*.93;B.push(mkb(-d/2,0,0,-v,m,.5,'rgba(255,190,110,1)',false));B.push(mkb(d/2,0,0,v,m,.5,'rgba(130,190,255,1)',false));}
+  else if(p==='moon'){B.push(mkb(0,0,0,0,M0,.7,'rgba(110,170,255,1)',true));var mm=mkb(6,0,0,0,.15,.22,'rgba(210,210,215,1)',false),v2=circ(6,0,.98);mm.vx=v2[0];mm.vz=v2[1];B.push(mm);}
+  else if(p==='bh'){B.push(mkb(0,0,0,0,Math.max(M0,10),.3,'rgba(0,0,0,1)',true));}
+  document.querySelectorAll('#presets .st-b').forEach(function(b){b.classList.toggle('on',b.dataset.p===p);});}
+function tb(x,z,k,col){var v=circ(x,z,.9+k*.05),c=['rgba(94,234,212,1)','rgba(255,150,200,1)','rgba(160,160,255,1)','rgba(255,230,140,1)'];return {x:x,z:z,vx:v[0],vz:v[1],m:0,r:.18,col:col||c[k%c.length],test:true,trail:[]};}
+[['sun','太陽與行星'],['binary','雙星'],['moon','地球與月球'],['bh','黑洞（極深）']].forEach(function(p){var b=document.createElement('button');b.className='st-b';b.dataset.p=p[0];b.textContent=p[1];b.onclick=function(){setPreset(p[0]);};document.getElementById('presets').appendChild(b);});
+document.getElementById('mass').oninput=function(){var m=+this.value;if(preset==='binary'){B[0].m=B[1].m=m/2;}else B[0].m=preset==='bh'?Math.max(m,10):m;};
+document.getElementById('bDrop').onclick=function(){var a=Math.random()*6.283,r=3+Math.random()*6;B.push(tb(B[0].x+r*Math.cos(a),B[0].z+r*Math.sin(a),B.length));};
+document.getElementById('bClear').onclick=function(){B=B.filter(function(b){return !b.test;});};
+var bl=document.getElementById('bLight');bl.onclick=function(){lightOn=!lightOn;bl.classList.toggle('on',lightOn);};
+g.onClick=function(sx,sy){var p=g.unproject(sx,sy,-.8);if(!p)return;var t=tb(p[0],p[1],B.length,'rgba(255,255,255,1)');B.push(t);};
+function step(dt){var n=4,h=dt/n;for(var s=0;s<n;s++){B.forEach(function(b){if(b.fixed)return;var a=accel(b.x,b.z,b);b.vx+=a[0]*h;b.vz+=a[1]*h;});B.forEach(function(b){if(b.fixed)return;b.x+=b.vx*h;b.z+=b.vz*h;});}
+  B.forEach(function(b){if(b.test){b.trail.push([b.x,H(b.x,b.z)+.12,b.z]);if(b.trail.length>140)b.trail.shift();if(Math.hypot(b.x-B[0].x,b.z-B[0].z)>16||Math.hypot(b.x-B[0].x,b.z-B[0].z)<.35){b.dead=true;}}});B=B.filter(function(b){return !b.dead;});}
+function photon(z0){var x=-13,z=z0,vx=1,vz=0,pts=[],h=.06;for(var i=0;i<460;i++){var a=accel(x,z,null);vx+=2*a[0]*h*1.0;vz+=2*a[1]*h*1.0;var s=Math.hypot(vx,vz);vx/=s;vz/=s;x+=vx*h*3.2;z+=vz*h*3.2;if(i%2===0)pts.push([x,H(x,z)+.08,z]);if(x>13||Math.hypot(x,z)<.4)break;}return pts;}
+var last=0;
+function frame(t){var dt=Math.min(.04,(t-last)/1000||0);last=t;step(dt*1.6);g.tick(dt);g.begin();
+  g.surface(H,{ext:11,n:54,hc:2,fill:function(h,sh){var d=Math.min(1,-h/6);return 'rgba('+Math.round(12+40*sh+30*d)+','+Math.round(22+52*sh)+','+Math.round(62+70*sh-20*d)+',.93)';}});
+  if(lightOn)[-4.2,-2.6,-1.2,.5,2.2,3.8].forEach(function(z0,i){g.line(photon(z0),'rgba(255,240,170,.95)',1.6);g.line([[-13,H(-13,z0)+.08,z0],[13,H(13,z0)+.08,z0]],'rgba(255,255,255,.25)',1,[4,5]);});
+  B.forEach(function(b){if(b.test&&b.trail.length>1)g.line(b.trail,b.col.replace('1)','.7)'),1.5);});
+  B.slice().sort(function(a,b){return 0;}).forEach(function(b){var y=H(b.x,b.z)+b.r;if(b.m>=5&&preset==='bh'){g.ball(b.x,y,b.z,.5,'rgba(0,0,0,1)',2.6);}else g.ball(b.x,y,b.z,b.r,b.col,b.m>.5?3:0);});
+  var d0=B[0]?H(B[0].x,B[0].z):0,M0=B[0]?B[0].m:0;
+  document.getElementById('read').innerHTML='中央質量：<b>'+M0.toFixed(1)+'</b>（相對值）<br>曲面深度：<b>'+(-d0).toFixed(1)+'</b><br>小球：<b>'+B.filter(function(b){return b.test;}).length+'</b> 顆<br><span style="color:var(--dim)">'+(preset==='bh'?'質量集中到極小時，時空凹成深漏斗。':preset==='binary'?'兩個質量互相繞行，各自的凹陷一起移動。':preset==='moon'?'月球沿著地球造成的凹陷繞行。':'行星沿著恆星造成的凹陷繞行。')+'</span>';
+  requestAnimationFrame(frame);}
+setPreset('sun');requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -47,6 +47,9 @@ canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
 .jump{position:fixed;right:24px;bottom:150px;width:78px;height:78px;border-radius:50%;border:1px solid var(--line);background:rgba(139,124,246,.35);color:#fff;z-index:11;display:none;font:inherit;font-size:.85rem}
 .nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;z-index:60;background:#05061a;color:var(--muted);padding:30px}
 @media(max-width:900px){.panel{width:210px;padding:10px 12px}.quest,.help{display:none}.fact{max-width:calc(100% - 28px);bottom:90px;font-size:.78rem}.stick,.jump{display:block}.row{font-size:.74rem}}
+.q-seg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}.q-seg .q-lab{color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin-right:4px}
+.q-seg button{font:inherit;font-size:.78rem;color:var(--muted);background:rgba(139,124,246,.08);border:1px solid var(--line);border-radius:99px;padding:4px 13px;cursor:pointer}.q-seg button:hover{color:#fff}
+.q-seg button.on{color:#fff;background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}.q-seg .q-desc{flex:1 1 100%;color:var(--dim);font-size:.7rem;line-height:1.6;margin-top:4px}
 </style>
 </head>
 <body>
@@ -67,7 +70,8 @@ canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
   <div class="row"><span>火衛一</span><b id="rPhobos">—</b></div>
   <div class="row"><span>最高跳躍</span><b id="rJump">0 m</b></div>
   <label>火星一天（24 時 37 分）</label><input type="range" id="tsol" min="0" max="24.66" step=".02" value="16">
-  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bSunset">🌅 藍色日落</button><button class="btn" id="bLapse">▶ 快轉火星日</button><button class="btn" id="bPhobos">🌑 找火衛一 (P)</button></div>
+  <label>季節（太陽赤緯，軸傾角 25.19°）</label><input type="range" id="decl" min="-25.19" max="25.19" step=".1" value="12"><div class="cap" id="declTxt" style="margin:4px 0 0;font-size:.7rem;color:var(--dim)"></div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bSunset">🌅 藍色日落</button><button class="btn" id="bLapse">▶ 快轉火星日</button><button class="btn" id="bPhobos">🌑 找火衛一 (P)</button><button class="btn" id="bTransit">🌘 火衛一凌日</button><button class="btn" id="bStorm">🌪 沙塵暴</button><button class="btn on" id="bLabels">🏷 地標</button></div>
 </aside>
 <aside class="quest glass"><h3>任務</h3><ul id="qs"><li id="q1">找到火衛一（注視 2 秒）</li><li id="q2">跳起來，離地超過 1.2 公尺</li><li id="q3">傳送到這個地區的所有地點</li><li id="q4">看見藍色日落（注視太陽 2 秒）</li></ul></aside>
 <div class="fact glass" id="fact"></div>
@@ -93,15 +97,18 @@ var VWf=valleWH;
 var VW0=valleWH(0);
 var SITES={
  gale:{id:'gale',n:'蓋爾隕石坑',em:'🔴',sub:'直徑 154 公里的古老隕石坑，中央的夏普山（Aeolis Mons）高約 5.5 公里，比坑緣還高。好奇號 2012 年降落在坑底北側。',
-  lat:-4.59,lon:137.44,datum:-4500,rough:.6,sol:16.3,fogD:90000,
+  lat:-4.59,lon:137.44,datum:-4500,rough:.6,sol:16.3,fogD:90000,decl:12,crack:1,
+  lm:[{n:'夏普山頂（Aeolis Mons）',wx:24000,wz:29000},{n:'隕石坑北緣',wx:21000,wz:-29000},{n:'好奇號著陸點',wx:0,wz:0}],
   target:[24000,29000,'夏普山頂'],
   spawns:[{n:'好奇號著陸點',wx:0,wz:0,yaw:2.45,rover:1},{n:'夏普山腳',wx:6000,wz:9500,yaw:2.45},{n:'隕石坑北緣',wx:21000,wz:-29000,yaw:3.14,pitch:-.08}]},
  olympus:{id:'olympus',n:'奧林帕斯山',em:'🌋',sub:'太陽系最高的火山：高約 21.9 公里（聖母峰的 2.5 倍），底部寬約 600 公里，坡度平均只有約 3.5°。山腳有高達約 7 公里的懸崖。',
-  lat:18.65,lon:-133.8,datum:1000,rough:.35,sol:16.8,fogD:200000,
+  lat:18.65,lon:-133.8,datum:1000,rough:.35,sol:16.8,fogD:200000,decl:0,crack:.35,
+  lm:[{n:'山頂火山口（高 21.9 km）',wx:0,wz:0},{n:'火山口南緣',wx:0,wz:40000},{n:'山腳懸崖頂（高約 7 km）',wx:0,wz:285000}],
   target:[0,0,'火山中心'],
   spawns:[{n:'山腳懸崖',wx:0,wz:312000,yaw:0},{n:'火山口緣（往下看）',wx:0,wz:39994,yaw:0,pitch:-.1},{n:'火山口底',wx:0,wz:12000,yaw:0}]},
  valles:{id:'valles',n:'水手號峽谷',em:'🏜️',sub:'這一帶（美拉斯峽谷）寬約 190 公里、深約 8 公里；整個水手號峽谷系統長約 4,000 公里，是大峽谷的 4 倍深。',
-  lat:-9.8,lon:-77,datum:4000,rough:.5,sol:15.6,fogD:120000,
+  lat:-9.8,lon:-77,datum:4000,rough:.5,sol:15.6,fogD:120000,decl:0,crack:.6,
+  lm:[{n:'北緣',wx:0,wz:-VW0},{n:'南緣（對岸）',wx:0,wz:VW0},{n:'層狀沉積丘（高約 3 km）',wx:0,wz:8000}],
   target:[0,95000,'對岸谷壁'],
   spawns:[{n:'北緣（往下看）',wx:0,wz:-(VW0-4),yaw:3.14,pitch:-.1},{n:'壁面階地',wx:0,wz:-(.9456*VW0),yaw:3.14,pitch:-.03},{n:'峽谷底',wx:0,wz:-20000,yaw:3.14}]}
 };
@@ -147,7 +154,8 @@ function valles(x,z){var wH=VWf(x),az=Math.abs(z),fW=.84*wH,h,sg=z<0?-1:1;
   else h=Pl(x,z);
   return h;}
 function Hlarge(wx,wz){var h=regional(wx,wz);if(SITE.id==='gale')h+=gale(wx,wz);else if(SITE.id==='olympus')h+=olympus(wx,wz);else h+=valles(wx,wz);return h;}
-function Hdetail(wx,wz){return (fbm(wx/700,wz/700,4,3)-.5)*30+(fbm(wx/90,wz/90,4,7)-.5)*4+(fbm(wx/9,wz/9,3,9)-.5)*.5+craterSet(CRD,wx,wz)+Math.sin((wx*.9+wz*.4)/6+fbm(wx/40,wz/40,2,13)*6)*.12;}
+function duneMask(wx,wz){if(SITE.id!=='gale')return 0;var mx=wx-24000,mz=wz-29000,sx_=mx/45000,sz_=mz/(mz<0?23000:50000),d=Math.sqrt(sx_*sx_+sz_*sz_);return sm(cl01((d-.78)/.12))*sm(cl01((1.22-d)/.14));}
+function Hdetail(wx,wz){var dm=duneMask(wx,wz),dn=dm>0?dm*(1-Math.pow(Math.abs(Math.sin((wx*.55+wz*.83)/38+fbm(wx/180,wz/180,2,5)*4)),.8))*2.8:0;return dn+(fbm(wx/700,wz/700,4,3)-.5)*30+(fbm(wx/90,wz/90,4,7)-.5)*4+(fbm(wx/9,wz/9,3,9)-.5)*.5+craterSet(CRD,wx,wz)+Math.sin((wx*.9+wz*.4)/6+fbm(wx/40,wz/40,2,13)*6)*.12;}
 function rawNear(x,z){var rs=Math.hypot(x,z),wx=x+OX,wz=z+OZ,f=sm(cl01((rs-14)/70)),w=1-sm(cl01((rs-900)/800));return Hlarge(wx,wz)+Hdetail(wx,wz)*f*w-rs*rs/(2*RM);}
 function rawFar(x,z){var rs=Math.hypot(x,z);return Hlarge(x+OX,z+OZ)-rs*rs/(2*RM);}
 function ground(x,z){return rawNear(x,z)-H0;}
@@ -160,6 +168,7 @@ function colorAt(wx,wz,ny,h){var base=[.5,.29,.185],dust=[.62,.4,.27],dark=[.2,.
   c=[c[0]+(dark[0]-c[0])*dk*.8,c[1]+(dark[1]-c[1])*dk*.8,c[2]+(dark[2]-c[2])*dk*.8];
   if(SITE.id!=='olympus'){var hh=h+H0,band=.5+.5*Math.sin(hh/38);t=.88+.24*band;c=[c[0]*t,c[1]*t,c[2]*t*(.95+.1*band)];}
   else{c=[c[0]*1.05,c[1]*1.04,c[2]*1.02];}
+  var dm=duneMask(wx,wz);if(dm>0){c=[c[0]+(.12-c[0])*dm*.85,c[1]+(.09-c[1])*dm*.85,c[2]+(.085-c[2])*dm*.85];}
   var g=.9+.2*(fbm(wx/22,wz/22,3,31)-.5);return [c[0]*g,c[1]*g,c[2]*g];}
 /* ================= 網格（4 層：近、外、中、遠）================= */
 function buildMesh(n,sp,fn,farRef){var N=n*n,pos=new Float32Array(N*3),nor=new Float32Array(N*3),col=new Float32Array(N*3),hh=new Float32Array(N),half=(n-1)*sp/2,i,j,k;
@@ -195,19 +204,20 @@ function buildRover(rx,rz,yaw){var y0=ground(rx,rz);TF={c:Math.cos(yaw),s:Math.s
   TF=null;}
 function buildMarker(mx,mz){var y0=ground(mx,mz);for(var i=0;i<6;i++)cyl(mx,y0+i*.45,mz,.03,.45,6,i%2?[.95,.95,.95]:[.95,.4,.1]);box(mx+.35,y0+2.45,mz,.7,.28,.02,[.95,.4,.1]);}
 function buildRocks(cx,cz){var rnd=(function(){var s=77;return function(){s=(s*16807)%2147483647;return s/2147483647;};})();
-  for(var i=0,RN=Math.round(420*QUALITY.cfg.rocks);i<RN;i++){var a=rnd()*TAU,r=8+Math.sqrt(rnd())*185,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,y=ground(x,z),s=.12+Math.pow(rnd(),3)*1.4,g=.16+rnd()*.14,c=[g*1.5,g*1.05,g*.85];
-    var v=[];for(var k=0;k<8;k++){v.push([x+((k&1)?1:-1)*s*(.6+rnd()*.5),y+((k&2)?1:-.2)*s*(.5+rnd()*.5),z+((k&4)?1:-1)*s*(.6+rnd()*.5)]);}
-    quad(v[0],v[1],v[3],v[2],c);quad(v[4],v[6],v[7],v[5],c);quad(v[0],v[2],v[6],v[4],c);quad(v[1],v[5],v[7],v[3],c);quad(v[2],v[3],v[7],v[6],c);quad(v[0],v[4],v[5],v[1],c);}}
+  for(var i=0,RN=Math.round(520*QUALITY.cfg.rocks);i<RN;i++){var a=rnd()*TAU,r=6+Math.pow(rnd(),.85)*185,x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r,y=ground(x,z),s=.1+Math.pow(rnd(),3.2)*1.5,slab=rnd()<.3,g=.16+rnd()*.16,c=[g*1.5,g*1.05,g*.85],ct=rnd()<.5?[.36,.24,.17]:c,sy=slab?.2:(.6+rnd()*.5),v=[];
+    for(var k=0;k<8;k++){v.push([x+((k&1)?1:-1)*s*(slab?1.7:1)*(.6+rnd()*.5),y+((k&2)?1:-.2)*s*sy*(.5+rnd()*.5),z+((k&4)?1:-1)*s*(slab?1.3:1)*(.6+rnd()*.5)]);}
+    quad(v[0],v[1],v[3],v[2],c);quad(v[4],v[6],v[7],v[5],c);quad(v[0],v[2],v[6],v[4],c);quad(v[1],v[5],v[7],v[3],c);quad(v[2],v[3],v[7],v[6],ct);quad(v[0],v[4],v[5],v[1],c);}}
 /* ================= WebGL ================= */
 var vs='attribute vec3 aP;attribute vec3 aN;attribute vec3 aC;attribute float aS;uniform mat4 uM;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying float vS;void main(){vN=aN;vC=aC;vW=aP;vS=aS;gl_Position=uM*vec4(aP,1.);}';
-var fs='precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying float vS;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uCam;uniform float uSunI;uniform vec3 uAmb;uniform vec3 uFogC;uniform float uFogD;uniform float uAlpha;'+
+var fs='precision highp float;varying vec3 vN;varying vec3 vC;varying vec3 vW;varying float vS;uniform vec3 uSun;uniform vec3 uSunC;uniform vec3 uCam;uniform float uSunI;uniform vec3 uAmb;uniform vec3 uFogC;uniform float uFogD;uniform float uAlpha;uniform float uCrack;'+
 'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}'+
+'float wk(vec2 p){vec2 i=floor(p),f=fract(p);float d1=9.,d2=9.;for(int y=-1;y<=1;y++){for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=vec2(h(i+g),h(i+g+17.3));float dd=length(g+o-f);if(dd<d1){d2=d1;d1=dd;}else if(dd<d2){d2=dd;}}}return d2-d1;}'+
 'void main(){vec3 N=normalize(vN);float d=length(uCam-vW);float det=1.-smoothstep(10.,150.,d);vec2 q=vW.xz;float rip=sin(dot(q,vec2(.9,.4))*5.+n(q*.6)*5.)*.18;vec3 pert=vec3(n(q*5.)-.5+rip*.5,0.,n(q*5.+9.)-.5)*.5+vec3(n(q*23.)-.5,0.,n(q*23.+4.)-.5)*.35*det;N=normalize(N+pert*(.4+.6*det)*(1.-smoothstep(300.,3000.,d)));'+
-'float g=.85+.3*n(q*2.1)+.2*det*(n(q*40.)-.5);g=mix(g,1.,smoothstep(300.,3000.,d));vec3 alb=vC*g;float dif=max(dot(N,uSun),0.)*vS*uSunI;vec3 amb=uAmb*(.55+.45*N.y);'+
+'float g=.85+.3*n(q*2.1)+.2*det*(n(q*40.)-.5);g=mix(g,1.,smoothstep(300.,3000.,d));vec3 alb=vC*g;if(det>.02){float crk=smoothstep(0.,.1,wk(q*1.15));alb*=mix(1.,.7+.3*crk,uCrack*det);float pb=smoothstep(.66,.74,n(q*31.)*n(q*13.+4.)*1.6);alb=mix(alb,alb*.42+vec3(.025),pb*det*.8);N=normalize(N+vec3((1.-crk)*.35*uCrack*det,0.,0.));}float dif=max(dot(N,uSun),0.)*vS*uSunI;vec3 amb=uAmb*(.55+.45*N.y);'+
 'vec3 c=alb*(dif*uSunC+amb)*2.2;c=c/(1.+c*.28);c=pow(c,vec3(.92));float f=1.-exp(-d/uFogD);c=mix(c,uFogC,clamp(f,0.,.92));gl_FragColor=vec4(c,uAlpha);}';
 function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;}
 var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-var L={aP:gl.getAttribLocation(pr,'aP'),aN:gl.getAttribLocation(pr,'aN'),aC:gl.getAttribLocation(pr,'aC'),aS:gl.getAttribLocation(pr,'aS')},UL={};['uM','uSun','uSunC','uCam','uSunI','uAmb','uFogC','uFogD','uAlpha'].forEach(function(k){UL[k]=gl.getUniformLocation(pr,k);});
+var L={aP:gl.getAttribLocation(pr,'aP'),aN:gl.getAttribLocation(pr,'aN'),aC:gl.getAttribLocation(pr,'aC'),aS:gl.getAttribLocation(pr,'aS')},UL={};['uM','uSun','uSunC','uCam','uSunI','uAmb','uFogC','uFogD','uAlpha','uCrack'].forEach(function(k){UL[k]=gl.getUniformLocation(pr,k);});
 function buf(data,type,usage){var b=gl.createBuffer();gl.bindBuffer(type||gl.ARRAY_BUFFER,b);gl.bufferData(type||gl.ARRAY_BUFFER,data,usage||gl.STATIC_DRAW);return b;}
 function mk(m){['bP','bN','bC','bS','bI'].forEach(function(k){if(m[k])gl.deleteBuffer(m[k]);});m.bP=buf(m.pos);m.bN=buf(m.nor);m.bC=buf(m.col);m.bS=buf(m.sh,gl.ARRAY_BUFFER,gl.DYNAMIC_DRAW);m.bI=buf(m.idx,gl.ELEMENT_ARRAY_BUFFER);}
 var prop={},shPos,shBuf,shCol,shNor,shS;
@@ -218,19 +228,21 @@ function mkProps(){['bP','bN','bC','bS'].forEach(function(k){if(prop[k])gl.delet
 function bind(bP,bN,bC,bS){gl.bindBuffer(gl.ARRAY_BUFFER,bP);gl.enableVertexAttribArray(L.aP);gl.vertexAttribPointer(L.aP,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,bN);gl.enableVertexAttribArray(L.aN);gl.vertexAttribPointer(L.aN,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,bC);gl.enableVertexAttribArray(L.aC);gl.vertexAttribPointer(L.aC,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,bS);gl.enableVertexAttribArray(L.aS);gl.vertexAttribPointer(L.aS,1,gl.FLOAT,false,0,0);}
 gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 /* ================= 狀態與天體 ================= */
-var S={x:0,z:0,y:0,vy:0,vx:0,vz:0,yaw:0,pitch:0,fov:62,tfov:62,hours:16,lapse:false,maxJump:0,steps:0,keys:{},prints:[],parts:[],q:[0,0,0,0],look:0,jumpFrom:0,airborne:false,prevX:0,prevZ:0,warn:0,lookTo:null,visited:{},devils:[]};
+var S={x:0,z:0,y:0,vy:0,vx:0,vz:0,yaw:0,pitch:0,fov:62,tfov:62,hours:16,decl:12,storm:false,labels:true,transit:false,lapse:false,maxJump:0,steps:0,keys:{},prints:[],parts:[],q:[0,0,0,0],look:0,jumpFrom:0,airborne:false,prevX:0,prevZ:0,warn:0,lookTo:null,visited:{},devils:[]};
 var SUN={el:20,dir:[0,.3,-1]};
 function tsolNow(){return ((S.hours%SOL)+SOL)%SOL;}
-function sunState(){var phi=SITE.lat*D2R,H_=(tsolNow()-12)*TAU/SOL,E=-Math.sin(H_),N=-Math.sin(phi)*Math.cos(H_),U=Math.cos(phi)*Math.cos(H_);return {el:Math.asin(Math.max(-1,Math.min(1,U)))/D2R,dir:[E,U,-N]};}
+function dirHD(H_,dl){var phi=SITE.lat*D2R,d=dl*D2R,E=-Math.cos(d)*Math.sin(H_),N=Math.sin(d)*Math.cos(phi)-Math.cos(d)*Math.sin(phi)*Math.cos(H_),U=Math.sin(d)*Math.sin(phi)+Math.cos(d)*Math.cos(phi)*Math.cos(H_);return {el:Math.asin(Math.max(-1,Math.min(1,U)))/D2R,dir:[E,U,-N]};}
+function sunAt(hr,dl){return dirHD((((hr%SOL)+SOL)%SOL-12)*TAU/SOL,dl);}
+function sunState(){return sunAt(S.hours,S.decl);}
 /* 火衛一／火衛二：以赤道軌道、真實半徑與週期計算（含視差） */
 var MOONS=[{n:'火衛一',r:9376e3,per:7.654,size:22200,psi0:2.2},{n:'火衛二',r:23463e3,per:30.312,size:12400,psi0:.6}];
-function moonPos(m){var phi=SITE.lat*D2R,rate=TAU/24.623-TAU/m.per,HA=rate*S.hours+m.psi0,psi=-HA,Px=m.r*Math.cos(psi),Py=m.r*Math.sin(psi),Ox=RM*Math.cos(phi),Oz=RM*Math.sin(phi),Dx=Px-Ox,Dy=Py,Dz=-Oz,dist=Math.hypot(Dx,Dy,Dz);
+function moonPos(m,hrs){hrs=hrs==null?S.hours:hrs;var phi=SITE.lat*D2R,rate=TAU/24.623-TAU/m.per,HA=rate*hrs+m.psi0,psi=-HA,Px=m.r*Math.cos(psi),Py=m.r*Math.sin(psi),Ox=RM*Math.cos(phi),Oz=RM*Math.sin(phi),Dx=Px-Ox,Dy=Py,Dz=-Oz,dist=Math.hypot(Dx,Dy,Dz);
   var E=Dy,N=-Math.sin(phi)*Dx+Math.cos(phi)*Dz,U=Math.cos(phi)*Dx+Math.sin(phi)*Dz;return {dir:[E/dist,U/dist,-N/dist],alt:Math.asin(U/dist)/D2R,dist:dist,ang:m.size/dist};}
-function skyState(el){var t=cl01((el+6)/16),t2=cl01((el+2)/8);
+function skyState(el){var t=cl01((el+9)/19),t2=cl01((el+4)/12);
   function mx(a,b,k){return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
   var nightH=[.012,.014,.026],duskH=[.46,.34,.33],dayH=[.80,.64,.50],dayZ=[.60,.44,.34],nightZ=[.004,.005,.012],duskZ=[.2,.17,.2];
   var hor=mx(nightH,mx(duskH,dayH,t2),t),zen=mx(nightZ,mx(duskZ,dayZ,t2),t);
-  return {hor:hor,zen:zen,amb:[.62*.42*t+.01,.5*.42*t+.01,.4*.42*t+.012],t:t,glow:cl01(1-el/10)*(el>-6?1:0),stars:cl01((-el-3)/9)};}
+  return {hor:hor,zen:zen,amb:[.62*.42*t+.01,.5*.42*t+.01,.4*.42*t+.012],t:t,glow:cl01(1-el/10)*cl01((el+9)/6),stars:cl01((-el-6)/10)};}
 /* ================= 影子 ================= */
 var SJ=null;
 function propShadows(){for(var v=0;v<propN;v++){var px=propPos[v*3],py=propPos[v*3+1],pz=propPos[v*3+2];if(SUN.el<=1.5){shPos[v*3]=px;shPos[v*3+1]=-1e5;shPos[v*3+2]=pz;continue;}var g0=ground(px,pz)+.03,tt=(py-g0)/SUN.dir[1];shPos[v*3]=px-SUN.dir[0]*tt;shPos[v*3+1]=g0;shPos[v*3+2]=pz-SUN.dir[2]*tt;}
@@ -263,11 +275,15 @@ function drawSky(B){sx.setTransform(dpr,0,0,dpr,0,0);var f=(H/2)/Math.tan(S.fov*
   // 衛星
   S.moonInfo=MOONS.map(function(m,i){var mp=moonPos(m),p=mp.alt>-2?proj(mp.dir,B):null;if(p){var r=Math.max(1.4,mp.ang*f/2),lx=SUN.dir[0]*B.r[0]+SUN.dir[1]*B.r[1]+SUN.dir[2]*B.r[2],ly=SUN.dir[0]*B.u[0]+SUN.dir[1]*B.u[1]+SUN.dir[2]*B.u[2],ll=Math.hypot(lx,ly)||1,illum=cl01(.5-.5*(SUN.dir[0]*mp.dir[0]+SUN.dir[1]*mp.dir[1]+SUN.dir[2]*mp.dir[2])),br=Math.max(.15,illum)*(.35+.65*k.t+.4*(1-k.t));
       var gg=sx.createRadialGradient(p[0]+lx/ll*r*.45,p[1]-ly/ll*r*.45,r*.1,p[0],p[1],r);gg.addColorStop(0,'rgba(200,185,170,'+br+')');gg.addColorStop(1,'rgba(60,52,48,'+br*.8+')');sx.fillStyle=gg;sx.beginPath();sx.ellipse(p[0],p[1],r*(i?1:1.18),r,.4,0,TAU);sx.fill();if(i===0&&r<5){sx.strokeStyle='rgba(255,230,190,.25)';sx.beginPath();sx.arc(p[0],p[1],r+3,0,TAU);sx.stroke();}}
-    return {mp:mp,p:p};});
+    return {mp:mp,p:p,r:p?Math.max(1.4,mp.ang*f/2):0};});
   // 太陽（小而白，低角度時周圍是藍色光暈）
   if(SUN.el>-6){var sp=proj(SUN.dir,B);if(sp){var sr=Math.max(2.4,Math.tan(.175*D2R)*f),glow=k.glow,gr1=sx.createRadialGradient(sp[0],sp[1],0,sp[0],sp[1],f*Math.tan(14*D2R));
       gr1.addColorStop(0,'rgba(120,160,230,'+(.55*glow)+')');gr1.addColorStop(.35,'rgba(90,130,210,'+(.22*glow)+')');gr1.addColorStop(1,'rgba(70,100,180,0)');sx.fillStyle=gr1;sx.beginPath();sx.arc(sp[0],sp[1],f*Math.tan(14*D2R),0,TAU);sx.fill();
-      var gr2=sx.createRadialGradient(sp[0],sp[1],0,sp[0],sp[1],sr*8);gr2.addColorStop(0,'rgba(255,250,240,1)');gr2.addColorStop(.15,'rgba(255,240,215,.7)');gr2.addColorStop(.4,'rgba(255,220,180,.18)');gr2.addColorStop(1,'rgba(255,210,170,0)');sx.fillStyle=gr2;sx.beginPath();sx.arc(sp[0],sp[1],sr*8,0,TAU);sx.fill();sx.fillStyle=glow>.5?'#e8f0ff':'#fffaf0';sx.beginPath();sx.arc(sp[0],sp[1],sr,0,TAU);sx.fill();}}}
+      var gr2=sx.createRadialGradient(sp[0],sp[1],0,sp[0],sp[1],sr*8);gr2.addColorStop(0,'rgba(255,250,240,1)');gr2.addColorStop(.15,'rgba(255,240,215,.7)');gr2.addColorStop(.4,'rgba(255,220,180,.18)');gr2.addColorStop(1,'rgba(255,210,170,0)');sx.fillStyle=gr2;sx.beginPath();sx.arc(sp[0],sp[1],sr*8,0,TAU);sx.fill();sx.fillStyle=glow>.5?'#e8f0ff':'#fffaf0';sx.beginPath();sx.arc(sp[0],sp[1],sr,0,TAU);sx.fill();
+      var tr=false;S.moonInfo.forEach(function(mi,i){if(!mi.p)return;var dd=Math.hypot(mi.p[0]-sp[0],mi.p[1]-sp[1]);if(dd<sr+mi.r*.9){tr=true;sx.fillStyle='rgba(28,22,20,.96)';sx.beginPath();sx.ellipse(mi.p[0],mi.p[1],mi.r*(i?1:1.18),mi.r,.4,0,TAU);sx.fill();}});S.transit=tr;}}
+  var ea=dirHD((((S.hours%SOL)+SOL)%SOL-12)*TAU/SOL-32*D2R,S.decl),ead=cl01((14-SUN.el)/12)*(S.storm?0:1);
+  if(ea.el>1&&ead>.05){var ep=proj(ea.dir,B);if(ep){var ge=sx.createRadialGradient(ep[0],ep[1],0,ep[0],ep[1],9);ge.addColorStop(0,'rgba(190,220,255,'+(.95*ead)+')');ge.addColorStop(1,'rgba(150,190,255,0)');sx.fillStyle=ge;sx.beginPath();sx.arc(ep[0],ep[1],9,0,TAU);sx.fill();if(ead>.4&&S.fov<45){sx.fillStyle='rgba(200,225,255,'+(.8*ead)+')';sx.font='11px '+getComputedStyle(document.body).fontFamily;sx.textAlign='left';sx.fillText('地球',ep[0]+8,ep[1]+4);}}}
+  if(S.storm){sx.fillStyle='rgba(120,80,50,.12)';sx.fillRect(0,0,W,H);}}
 /* ================= 輸入 ================= */
 var locked=false;
 function lookBy(dx,dy){S.lookTo=null;var k=S.fov/70*.0026;S.yaw+=dx*k;S.pitch=Math.max(-1.45,Math.min(1.45,S.pitch-dy*k));}
@@ -287,13 +303,20 @@ stick.addEventListener('pointermove',function(e){if(e.pointerId!==sid)return;var
 stick.addEventListener('pointerup',function(){sid=null;jv.x=jv.y=0;knob.style.transform='';});
 document.getElementById('jumpBtn').addEventListener('pointerdown',function(){S.keys[' ']=true;setTimeout(function(){S.keys[' ']=false;},120);});
 /* ================= UI ================= */
-var tsolIn=document.getElementById('tsol'),tt=0;
+var tsolIn=document.getElementById('tsol'),declIn=document.getElementById('decl'),tt=0;
+function declUI(){var d=S.decl;document.getElementById('declTxt').textContent='太陽赤緯 '+(d>=0?'+':'')+d.toFixed(1)+'°：'+(d>8?'北半球夏季（南半球冬季）':(d<-8?'北半球冬季（南半球夏季）':'接近春分／秋分'));}
+declIn.oninput=function(){S.decl=+this.value;declUI();updateSun();};
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show');},4200);}
 tsolIn.oninput=function(){S.hours=+this.value;S.lapse=false;document.getElementById('bLapse').classList.remove('on');document.getElementById('bLapse').textContent='▶ 快轉火星日';updateSun();};
-document.getElementById('bSunset').onclick=function(){var phi=SITE.lat*D2R,c=Math.sin(1.2*D2R)/Math.cos(phi),H_=Math.acos(Math.max(-1,Math.min(1,c)));S.hours=12+H_*SOL/TAU;tsolIn.value=S.hours;S.lapse=false;updateSun();S.yaw=Math.atan2(SUN.dir[0],-SUN.dir[2]);S.pitch=.05;S.lookTo=null;toast('火星的日落是藍色的：細小塵埃讓藍光在太陽周圍散射得更多');};
+document.getElementById('bSunset').onclick=function(){var phi=SITE.lat*D2R,dl=S.decl*D2R,c=(Math.sin(1.2*D2R)-Math.sin(dl)*Math.sin(phi))/(Math.cos(dl)*Math.cos(phi)),H_=Math.acos(Math.max(-1,Math.min(1,c)));S.hours=12+H_*SOL/TAU;tsolIn.value=S.hours;S.lapse=false;updateSun();S.yaw=Math.atan2(SUN.dir[0],-SUN.dir[2]);S.pitch=.05;S.lookTo=null;toast('火星的日落是藍色的：細小塵埃讓藍光在太陽周圍散射得更多');};
 document.getElementById('bLapse').onclick=function(){S.lapse=!S.lapse;this.classList.toggle('on',S.lapse);this.textContent=S.lapse?'⏸ 停止':'▶ 快轉火星日';};
 document.getElementById('bPhobos').onclick=lookPhobos;
-var FACTS=['火星的天空是奶油糖色的（細小的氧化鐵塵埃），但日落時太陽周圍卻是藍色，和地球剛好相反。','火星一天約 24 小時 37 分，叫做一個「sol」；一年約 687 個地球日，約 668 個 sol。','火星大氣壓只有地球的約 0.6%，主要是二氧化碳，所以人在外面必須穿加壓太空衣。','火衛一繞火星一圈只要 7.7 小時，比火星自轉還快，所以它從西邊升起、東邊落下，一個 sol 會升落兩三次。','火星半徑只有約 3,390 公里，所以站在地面，地平線只有約 3.4 公里遠。','奧林帕斯山高約 21.9 公里，卻因為底部有 600 公里寬、坡度只有約 3.5°，站在山腳幾乎看不出它是座山。','水手號峽谷全長約 4,000 公里，深度可達約 7–8 公里；地球的美國大峽谷最深才約 1.8 公里。','蓋爾隕石坑的夏普山（Aeolis Mons）比坑緣還高，由層層沉積岩構成，記錄了古代的湖泊與氣候變化。','好奇號 2012 年 8 月 6 日降落，大小像一輛小汽車、重約 900 公斤，核動力供電。','火星上的沙塵魔常見，高度可達數公里；好奇號與機會號都拍到過。','火星重力約地球的 38%，你在這裡可以跳得比地球高約 2.6 倍。'];
+function findTransit(){var best={sep:99};for(var dc=-25;dc<=25.01;dc+=.25){for(var hr=0;hr<SOL;hr+=.03){var su=sunAt(hr,dc);if(su.el<3)continue;var mp=moonPos(MOONS[0],hr);if(mp.alt<3)continue;var dot=su.dir[0]*mp.dir[0]+su.dir[1]*mp.dir[1]+su.dir[2]*mp.dir[2],sep=Math.acos(Math.min(1,dot))/D2R;if(sep<best.sep)best={sep:sep,h:hr,d:dc,ang:mp.ang/D2R};}}return best;}
+document.getElementById('bTransit').onclick=function(){toast('計算火衛一與太陽重疊的時刻…');setTimeout(function(){var b=findTransit();S.decl=b.d;declIn.value=b.d;S.hours=b.h;tsolIn.value=b.h;S.lapse=false;declUI();updateSun();S.yaw=Math.atan2(SUN.dir[0],-SUN.dir[2]);S.pitch=Math.asin(SUN.dir[1]);S.lookTo=null;S.tfov=6;
+  toast('火衛一凌日：最近相距約 '+b.sep.toFixed(2)+'°（火衛一視直徑約 '+(b.ang).toFixed(2)+'°，太陽約 0.35°）。它太小，遮不住整個太陽，所以是「環形」小黑影。');},30);};
+document.getElementById('bStorm').onclick=function(){S.storm=!S.storm;this.classList.toggle('on',S.storm);toast(S.storm?'全球性沙塵暴：天空變成昏黃，能見度驟降，陽光被塵埃遮掉大半（2018 年的沙塵暴讓機會號太陽能板失去電力）':'沙塵暴結束');};
+document.getElementById('bLabels').onclick=function(){S.labels=!S.labels;this.classList.toggle('on',S.labels);};
+var FACTS=['火星的黃昏很長：懸浮的塵埃會把陽光散射到太陽落下後約兩個小時，天空才完全變暗。','火衛一偶爾會從太陽前面經過（凌日），好奇號就拍到過；它太小，只能遮住太陽的一小塊。','火星的軸傾角是 25.19°，和地球（23.4°）很接近，所以也有四季，只是每個季節約長一倍。','火星地表到處是小石子與多邊形裂紋的岩盤，那是岩石乾燥、熱脹冷縮造成的。','蓋爾隕石坑夏普山腳有深色的「巴格諾沙丘」，好奇號近距離研究過活動中的沙丘。','火星的天空是奶油糖色的（細小的氧化鐵塵埃），但日落時太陽周圍卻是藍色，和地球剛好相反。','火星一天約 24 小時 37 分，叫做一個「sol」；一年約 687 個地球日，約 668 個 sol。','火星大氣壓只有地球的約 0.6%，主要是二氧化碳，所以人在外面必須穿加壓太空衣。','火衛一繞火星一圈只要 7.7 小時，比火星自轉還快，所以它從西邊升起、東邊落下，一個 sol 會升落兩三次。','火星半徑只有約 3,390 公里，所以站在地面，地平線只有約 3.4 公里遠。','奧林帕斯山高約 21.9 公里，卻因為底部有 600 公里寬、坡度只有約 3.5°，站在山腳幾乎看不出它是座山。','水手號峽谷全長約 4,000 公里，深度可達約 7–8 公里；地球的美國大峽谷最深才約 1.8 公里。','蓋爾隕石坑的夏普山（Aeolis Mons）比坑緣還高，由層層沉積岩構成，記錄了古代的湖泊與氣候變化。','好奇號 2012 年 8 月 6 日降落，大小像一輛小汽車、重約 900 公斤，核動力供電。','火星上的沙塵魔常見，高度可達數公里；好奇號與機會號都拍到過。','火星重力約地球的 38%，你在這裡可以跳得比地球高約 2.6 倍。'];
 var fi=0,factEl=document.getElementById('fact');function nextFact(){factEl.style.opacity=0;setTimeout(function(){factEl.textContent=FACTS[fi++%FACTS.length];factEl.style.opacity=1;},700);}nextFact();setInterval(nextFact,14000);
 function qdone(i){if(S.q[i])return;S.q[i]=1;document.getElementById('q'+(i+1)).classList.add('done');toast('任務完成：'+document.getElementById('q'+(i+1)).textContent);if(S.q.every(Boolean))setTimeout(function(){toast('全部完成！你已經在火星上完成了一趟探險 🔴');},4200);}
 function setQuests(){S.q=[0,0,0,0];for(var i=1;i<=4;i++)document.getElementById('q'+i).classList.remove('done');}
@@ -323,7 +346,7 @@ function build(){
   if(sp.rover){var fx=Math.sin(sp.yaw),fz=-Math.cos(sp.yaw);buildRover(fx*9+4*fz,fz*9-4*fx,sp.yaw+3.0);}
   buildMarker(4,-3);buildRocks(0,0);mkProps();
   S.x=0;S.z=0;S.prevX=0;S.prevZ=0;S.y=ground(0,0)+EYE;S.vx=S.vz=S.vy=0;S.airborne=false;S.prints=[];S.parts=[];S.maxJump=0;S.yaw=sp.yaw||0;S.pitch=sp.pitch||0;S.lookTo=null;
-  S.hours=SITE.sol;tsolIn.value=S.hours;S.devils=[];var nd=QUALITY.level==='high'?2:(QUALITY.level==='medium'?1:0);for(var d=0;d<nd;d++)S.devils.push(newDevil());
+  S.hours=SITE.sol;tsolIn.value=S.hours;S.decl=SITE.decl;declIn.value=S.decl;S.storm=false;document.getElementById('bStorm').classList.remove('on');declUI();S.devils=[];var nd=QUALITY.level==='high'?2:(QUALITY.level==='medium'?1:0);for(var d=0;d<nd;d++)S.devils.push(newDevil());
   updateSun();setupSiteUI();}
 function newDevil(){var a=Math.random()*TAU,r=900+Math.random()*1800;return {x:Math.cos(a)*r,z:Math.sin(a)*r,vx:(Math.random()-.5)*8,vz:(Math.random()-.5)*8,h:150+Math.random()*350,r:14+Math.random()*16,ph:Math.random()*6};}
 function goSite(id,si){loadingEl.style.display='flex';loadingEl.classList.remove('hide');SITE=SITES[id];SPAWN=si;
@@ -361,8 +384,9 @@ function frame(t){
   var B=basisV(),cam=[S.x,S.y,S.z],asp=W/H,fovr=S.fov*D2R;
   drawSky(B);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  var su=SUN.el>0?Math.min(1,.28+Math.sin(Math.max(SUN.el,.5)*D2R)*.9)*.95:0,tint=cl01(1-SUN.el/12),sunC=[1-.18*tint,.95-.02*tint,.86+.12*tint];
-  gl.uniform3fv(UL.uSun,SUN.dir);gl.uniform3fv(UL.uSunC,sunC);gl.uniform3fv(UL.uCam,cam);gl.uniform1f(UL.uSunI,su);gl.uniform3fv(UL.uAmb,SK.amb);gl.uniform3fv(UL.uFogC,SK.hor);gl.uniform1f(UL.uFogD,SITE.fogD);gl.uniform1f(UL.uAlpha,1);
+  if(S.storm){var tq=SK.t;SK={hor:[.55*tq+.02,.38*tq+.02,.27*tq+.03],zen:[.46*tq+.01,.32*tq+.01,.23*tq+.02],amb:[SK.amb[0]*1.15,SK.amb[1]*1.05,SK.amb[2]*.9],t:tq,glow:SK.glow*.25,stars:0};}
+  var su=(SUN.el>0?Math.min(1,.28+Math.sin(Math.max(SUN.el,.5)*D2R)*.9)*.95:0)*(S.storm?.38:1),tint=cl01(1-SUN.el/12),sunC=[1-.18*tint,.95-.02*tint,.86+.12*tint];
+  gl.uniform3fv(UL.uSun,SUN.dir);gl.uniform3fv(UL.uSunC,sunC);gl.uniform3fv(UL.uCam,cam);gl.uniform1f(UL.uSunI,su);gl.uniform3fv(UL.uAmb,SK.amb);gl.uniform3fv(UL.uFogC,SK.hor);gl.uniform1f(UL.uFogD,SITE.fogD*(S.storm?.09:1));gl.uniform1f(UL.uCrack,SITE.crack);gl.uniform1f(UL.uAlpha,1);
   var V=viewM(B,cam);
   gl.uniformMatrix4fv(UL.uM,false,mul(persp(fovr,asp,600,2500000),V));bind(far.bP,far.bN,far.bC,far.bS);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,far.bI);gl.drawElements(gl.TRIANGLES,far.idx.length,gl.UNSIGNED_SHORT,0);
   gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -380,6 +404,8 @@ function frame(t){
   S.prints.forEach(function(p){var o=pj(p.x,ground(p.x,p.z)+.02,p.z);if(!o||o.d>70||o.x<-20||o.x>W+20||o.y<H*.3)return;var r=Math.max(.8,.2*f/o.d);hx.fillStyle='rgba(40,18,10,'+(.45*Math.min(1,lit+.3)*(1-o.d/80))+')';hx.beginPath();hx.ellipse(o.x,o.y,r*1.1,r*.45,0,0,TAU);hx.fill();});
   S.parts.forEach(function(p){var o=pj(p.x,p.y,p.z);if(!o||o.d>60)return;var r=Math.max(.8,.12*f/o.d);hx.fillStyle='rgba('+dc[0]+','+dc[1]+','+dc[2]+','+(.55*p.life)+')';hx.beginPath();hx.arc(o.x,o.y,r,0,TAU);hx.fill();});
   S.devils.forEach(function(d){var base=ground(d.x,d.z);if(!(Math.hypot(d.x-S.x,d.z-S.z)<3500))return;for(var j=0;j<70;j++){var fr=j/70,ang=tm*(2.4-fr*1.2)+d.ph+fr*9,rad=d.r*(.35+fr*1.1),o=pj(d.x+Math.cos(ang)*rad,base+d.h*fr,d.z+Math.sin(ang)*rad);if(!o||o.d>3600)continue;var rr=Math.max(1,(10+fr*26)*f/o.d/3);hx.fillStyle='rgba('+dc[0]+','+dc[1]+','+dc[2]+','+(.28*(1-fr*.6)*cl01(1-o.d/3600))+')';hx.beginPath();hx.arc(o.x,o.y,rr,0,TAU);hx.fill();}});
+  if(S.labels)SITE.lm.forEach(function(m){var lx=m.wx-OX,lz=m.wz-OZ,dd=Math.hypot(lx-S.x,lz-S.z);if(dd<250)return;var o=pj(lx,groundFar(lx,lz)+20,lz);if(!o||o.x<12||o.x>W-12||o.y<12||o.y>H-12)return;hx.fillStyle='rgba(253,231,165,.95)';hx.strokeStyle='rgba(253,231,165,.7)';hx.lineWidth=1.2;hx.beginPath();hx.moveTo(o.x,o.y-6);hx.lineTo(o.x+5,o.y);hx.lineTo(o.x,o.y+6);hx.lineTo(o.x-5,o.y);hx.closePath();hx.stroke();hx.font='500 12px '+getComputedStyle(document.body).fontFamily;hx.textAlign='left';hx.shadowColor='#000';hx.shadowBlur=5;hx.fillText(m.n+'・'+(dd>2000?(dd/1000).toFixed(1)+' km':Math.round(dd)+' m'),o.x+9,o.y+4);hx.shadowBlur=0;});
+  if(S.transit&&!frame.tr){frame.tr=1;toast('火衛一正從太陽前方經過（凌日）');}if(!S.transit)frame.tr=0;
   // 指向目標的箭頭
   var tx=SITE.target[0]-OX,tz=SITE.target[1+0]-OZ;tz=SITE.target[1]-OZ;var dT=Math.hypot(S.x-tx,S.z-tz);
   if(dT>300){var rel=Math.atan2(tx-S.x,-(tz-S.z))-S.yaw;hx.save();hx.translate(W/2,62);hx.rotate(rel);hx.fillStyle='rgba(253,231,165,.9)';hx.beginPath();hx.moveTo(0,-14);hx.lineTo(9,10);hx.lineTo(0,5);hx.lineTo(-9,10);hx.closePath();hx.fill();hx.restore();hx.fillStyle='rgba(253,231,165,.85)';hx.font='500 12px '+getComputedStyle(document.body).fontFamily;hx.textAlign='center';hx.fillText(SITE.target[2]+' '+(dT>2000?(dT/1000).toFixed(1)+' km':Math.round(dT)+' m'),W/2,92);}
@@ -387,7 +413,7 @@ function frame(t){
   var pm=S.moonInfo&&S.moonInfo[0];if(pm&&pm.p&&pm.mp.alt>1){var dd=Math.hypot(pm.p[0]-W/2,pm.p[1]-H/2);if(dd<Math.min(W,H)*.2*Math.max(.3,S.fov/62)+10){S.look=(S.look||0)+dt;if(S.look>2)qdone(0);}else S.look=0;}else S.look=0;
   var Bf=B.f,dotS=Bf[0]*SUN.dir[0]+Bf[1]*SUN.dir[1]+Bf[2]*SUN.dir[2];if(SUN.el>0&&SUN.el<5&&tsolNow()>12&&dotS>Math.cos(25*D2R)){S.sun2=(S.sun2||0)+dt;if(S.sun2>2)qdone(3);}else S.sun2=0;
   statT+=dt;if(statT>.2){statT=0;var ts=tsolNow(),hh=Math.floor(ts),mm=Math.floor((ts-hh)*60);document.getElementById('rTime').textContent=(hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
-    document.getElementById('rSun').textContent=SUN.el.toFixed(0)+'°'+(SUN.el<0?'（夜晚）':'');var el=SUN.el,e0=elevAbs(),tp=(el>0?-68+72*Math.pow(Math.sin(el*D2R),.4):(el>-10?-68-27*(-el)/10:-95))-Math.max(0,e0)/1000*1.5;document.getElementById('rTemp').textContent=Math.round(tp)+' °C';
+    document.getElementById('rSun').textContent=SUN.el.toFixed(0)+'°'+(SUN.el<0?'（夜晚）':'');var el=SUN.el,e0=elevAbs(),tp=(el>0?-68+72*Math.pow(Math.sin(el*D2R),.4):(el>-10?-68-27*(-el)/10:-95))-Math.max(0,e0)/1000*1.5+(SITE.lat>=0?1:-1)*S.decl/25.19*8;document.getElementById('rTemp').textContent=Math.round(tp)+' °C';
     var pr=610*Math.exp(-e0/11100);document.getElementById('rPres').textContent=Math.round(pr)+' Pa（地球 1.01 萬 Pa 的 '+(pr/1013.25).toFixed(1)+'%）';document.getElementById('rElev').textContent=(e0/1000>=0?'+':'')+(e0/1000).toFixed(1)+' km';
     document.getElementById('rDist').textContent=dT>2000?(dT/1000).toFixed(1)+' km':Math.round(dT)+' m';document.getElementById('rJump').textContent=S.maxJump.toFixed(1)+' m';
     var m0=S.moonInfo&&S.moonInfo[0];document.getElementById('rPhobos').textContent=m0?(m0.mp.alt>0?('高度 '+m0.mp.alt.toFixed(0)+'°・離 '+Math.round(m0.mp.dist/1000).toLocaleString('en-US')+' km'):'在地平線下'):'—';}

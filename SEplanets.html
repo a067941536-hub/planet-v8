@@ -85,7 +85,7 @@
                 <a href="index.html" class="menu-item">主頁</a>
                 <a href="SEplanets.html" class="menu-item">星球</a>
                 <a href="SEother.html" class="menu-item">星座</a>
-                <a href="SEfortune.html" class="menu-item">神社</a>
+                <a href="spacetime.html" class="menu-item">時空</a><a href="SEfortune.html" class="menu-item">神社</a>
                 <a href="SEabout.html" class="menu-item">關於</a>
             </nav>
         </header>
@@ -142,6 +142,11 @@
                 </div>
             </div>
 
+            <a class="journey-banner glass" id="exoBanner" href="exoplanets.html">
+                <span class="jb-ico">🪐</span>
+                <span><b>系外行星與宜居帶</b><small>Kepler 發現的類地行星、TRAPPIST-1、比鄰星 b，並比較誰最適合移居</small></span>
+                <span class="jb-go">探索 →</span>
+            </a>
             <a class="journey-banner glass" id="marsBanner" href="mars.html">
                 <span class="jb-ico">🔴</span>
                 <span><b>站上火星（第一人稱）</b><small>蓋爾隕石坑、奧林帕斯山、水手號峽谷，依真實尺度、含火衛一與藍色日落</small></span>
@@ -354,6 +359,7 @@
             document.getElementById('journeyBanner').style.display = 'none';
             document.getElementById('moonBanner').style.display = 'none';
             document.getElementById('marsBanner').style.display = 'none';
+            document.getElementById('exoBanner').style.display = 'none';
             document.getElementById('nebBanner').style.display = 'none';
             document.getElementById('solar-detail-grid').style.display = 'block';
         }
@@ -363,6 +369,7 @@
             document.getElementById('journeyBanner').style.display = '';
             document.getElementById('moonBanner').style.display = '';
             document.getElementById('marsBanner').style.display = '';
+            document.getElementById('exoBanner').style.display = '';
             document.getElementById('nebBanner').style.display = '';
             document.getElementById('solar-detail-grid').style.display = 'none';
         }

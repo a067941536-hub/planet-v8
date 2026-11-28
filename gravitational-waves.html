@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="雙星合併產生重力波的 3D 示意、LIGO 真實啁啾聲與研究時間線。">
+<title>重力波 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<link rel="stylesheet" href="cosmos/spacetime.css">
+<meta name="theme-color" content="#060818">
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item active">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+
+  <div class="crumb"><a href="spacetime.html">← 時空</a><span>/</span><span>重力波</span></div>
+  <section class="st-hero">
+    <span class="eyebrow">GRAVITATIONAL WAVES</span>
+    <h1><span class="grad-text">重力波：時空的漣漪</span></h1>
+    <p>兩個黑洞或中子星互相繞行時，會不斷搖動周圍的時空，向外送出重力波；軌道越縮越小、繞得越來越快，最後合併。下面用 3D 曲面重現這個過程，並可以聽見 2015 年 LIGO 第一次偵測到的聲音。</p>
+  </section>
+  <section>
+    <div class="st-stage" id="stage">
+      <canvas id="cv" aria-label="雙星合併產生重力波的 3D 示意圖"></canvas>
+      <div class="st-ctrl glass">
+        <label>系統</label>
+        <div class="row" id="presets"></div>
+        <label>播放速度</label><input type="range" id="spd" min="0.25" max="3" step=".05" value="1">
+        <div class="row"><button class="st-b" id="bPlay">⏸ 暫停</button><button class="st-b" id="bRe">↺ 重播</button><button class="st-b" id="bSnd">🔊 聽真實啁啾聲</button></div>
+      </div>
+      <div class="st-read glass" id="read"></div>
+      <div class="st-hint">拖曳旋轉 · 滾輪縮放</div>
+    </div>
+    <div class="glass" style="padding:16px 18px;border-radius:20px;margin-top:14px">
+      <div style="display:flex;justify-content:space-between;color:var(--dim);font-size:.74rem;letter-spacing:.1em"><span id="wvTitle">波形（應變 h，示意）</span><span>橫軸：真實時間</span></div>
+      <canvas id="wv" style="width:100%;height:120px;display:block;margin-top:6px" aria-label="重力波波形"></canvas>
+    </div>
+    <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0">頻率與時間關係用「啁啾」公式（準牛頓近似）計算；合併與鈴宕階段為示意，不是數值相對論模擬。畫面為了觀看，已把時間放慢或加快，波的振幅也經過放大。</p>
+  </section>
+  <section>
+    <div class="section-head"><h2>GW150914：第一次聽見時空</h2><span>First Detection</span></div>
+    <div class="st-cards">
+      <div class="glass st-card"><div class="big">2015.9.14</div><p>LIGO 兩座偵測器（美國 Hanford 與 Livingston，相距約 3,000 公里）先後偵測到訊號，到達時間只差約 7 毫秒。</p></div>
+      <div class="glass st-card"><div class="big">36 + 29 → 62</div><p>兩個黑洞約 36 與 29 倍太陽質量，合併成約 62 倍；少掉的約 3 個太陽質量，在不到一秒內以重力波的形式放出。</p></div>
+      <div class="glass st-card"><div class="big">13 億光年</div><p>訊號持續約 0.2 秒，頻率從約 35 Hz 升到約 250 Hz；峰值功率短暫超過可觀測宇宙所有恆星發光的總和。</p></div>
+      <div class="glass st-card"><div class="big">10⁻¹⁸ m</div><p>LIGO 的 4 公里長臂，被拉伸的長度只有質子直徑的約千分之一；2017 年諾貝爾物理學獎頒給 Weiss、Barish 與 Thorne。</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>重力波研究時間線</h2><span>Timeline</span></div>
+    <div class="glass" style="padding:8px 20px;border-radius:20px">
+      <table class="st-tbl"><tr><th>年份</th><th>事件</th></tr>
+      <tr><td>1916</td><td>愛因斯坦由廣義相對論預言重力波。</td></tr>
+      <tr><td>1974</td><td>Hulse 與 Taylor 發現雙脈衝星，軌道縮小的速率與重力波帶走能量完全吻合（1993 年諾貝爾獎），是間接證據。</td></tr>
+      <tr><td>2015</td><td>LIGO 直接偵測到雙黑洞合併（GW150914，2016 年 2 月公布）。</td></tr>
+      <tr><td>2017</td><td>GW170817：雙中子星合併，同時觀測到伽瑪射線暴與「千新星」光訊號，開啟多信使天文學。</td></tr>
+      <tr><td>2023</td><td>脈衝星計時陣列（如 NANOGrav）發現奈赫茲重力波背景的證據，可能來自超大質量黑洞雙星。</td></tr></table>
+    </div>
+    <div class="st-note">重力波是時空本身的波動，以光速傳播；它穿過地球時會讓長度極微小地一伸一縮，所以需要極度靈敏的干涉儀才偵測得到。</div>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/st3d.js"></script>
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('cv'),g=ST3D(cv,{yaw:.5,pitch:.6,dist:19,minD:9,maxD:40,auto:.06}),wv=document.getElementById('wv'),wx=wv.getContext('2d');
+var PRE={
+ bh:{n:'雙黑洞（GW150914）',m1:36,m2:29,tau0:.5,fEnd:150,fRing:250,Rv:5.6,t0:.5,win:.5,info:'36 + 29 個太陽質量'},
+ ns:{n:'雙中子星（GW170817）',m1:1.46,m2:1.27,tau0:40,fEnd:1500,fRing:3000,Rv:7.2,t0:40,win:1,info:'約 1.46 + 1.27 個太陽質量'}};
+var P=PRE.bh,key='bh',T=0,play=true,hist=[],S,CV=3.4,PI2=6.2832;
+function chirpM(p){var m1=p.m1,m2=p.m2;return Math.pow(m1*m2,.6)/Math.pow(m1+m2,.2)*4.925e-6;}
+function fOf(tau,p){return (1/Math.PI)*Math.pow(5/(256*tau),.375)*Math.pow(chirpM(p),-.625);}
+function tauOf(f,p){return (5/256)*Math.pow(Math.PI*f,-8/3)*Math.pow(chirpM(p),-5/3);}
+function reset(){hist=[];T=0;var f0=fOf(P.tau0,P);S={f0:f0,tauM:tauOf(P.fEnd,P),phi:0,merged:false,tm:0,tau:P.tau0};
+  var secs=12;S.ratio=(P.tau0-S.tauM)/secs;document.getElementById('wvTitle').textContent='波形（應變 h，示意）：'+P.n;drawWave();}
+function setPre(k){key=k;P=PRE[k];document.querySelectorAll('#presets .st-b').forEach(function(b){b.classList.toggle('on',b.dataset.k===k);});reset();}
+['bh','ns'].forEach(function(k){var b=document.createElement('button');b.className='st-b';b.dataset.k=k;b.textContent=PRE[k].n;b.onclick=function(){setPre(k);};document.getElementById('presets').appendChild(b);});
+document.getElementById('bPlay').onclick=function(){play=!play;this.textContent=play?'⏸ 暫停':'▶ 播放';};
+document.getElementById('bRe').onclick=reset;
+/* 波形：真實時間窗內的啁啾 */
+function drawWave(){var dpr=QUALITY.dpr(),w=wv.clientWidth,h=120;wv.width=w*dpr;wv.height=h*dpr;wx.setTransform(dpr,0,0,dpr,0,0);wx.clearRect(0,0,w,h);
+  var tauEnd=S.tauM,t0=Math.min(P.win,P.tau0),N=1600,ph=0,pts=[],mid=h/2;wx.strokeStyle='rgba(165,178,255,.12)';wx.beginPath();wx.moveTo(0,mid);wx.lineTo(w,mid);wx.stroke();
+  // 由 -t0 到合併，再加鈴宕
+  var span=t0+.06,dt=span/N,tt=-t0,i;
+  for(i=0;i<=N;i++){var tau=-tt;var f,A;if(tt<-S.tauM){f=fOf(tau,P);A=Math.pow(f/P.fEnd,2/3);}else{var tr=tt;f=P.fRing;A=Math.exp(-tr/.004)*1.0;}ph+=PI2*f*dt;var y=mid-Math.max(-1.2,Math.min(1.2,A))*Math.cos(ph)*(h*.36)/1.0;pts.push([i/N*w,y]);tt+=dt;}
+  wx.strokeStyle='rgba(94,234,212,.95)';wx.lineWidth=1.4;wx.beginPath();pts.forEach(function(p,i){if(i)wx.lineTo(p[0],p[1]);else wx.moveTo(p[0],p[1]);});wx.stroke();
+  var mx=t0/span*w;wx.strokeStyle='rgba(253,231,165,.7)';wx.setLineDash([4,4]);wx.beginPath();wx.moveTo(mx,4);wx.lineTo(mx,h-4);wx.stroke();wx.setLineDash([]);wx.fillStyle='rgba(253,231,165,.9)';wx.font='11px '+getComputedStyle(document.body).fontFamily;wx.fillText('合併',mx+6,14);
+  wx.fillStyle='rgba(165,178,255,.7)';wx.fillText('−'+(t0).toFixed(t0<1?2:1)+' 秒',4,h-6);wx.fillText('+0.06 秒',w-58,h-6);}
+/* 啁啾聲（真實頻率；中子星版本壓縮時間） */
+var ac=null;
+document.getElementById('bSnd').onclick=function(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;ac=ac||new AC();ac.resume();var t=ac.currentTime+.05,N=240,comp=key==='ns'?16:1,dur=(P.tau0-S.tauM)/comp,o=ac.createOscillator(),o2=ac.createOscillator(),gn=ac.createGain(),lp=ac.createBiquadFilter(),curve=new Float32Array(N),i;
+  for(i=0;i<N;i++){var tau=Math.max(S.tauM*1.0001,P.tau0-(P.tau0-S.tauM)*i/(N-1)*1.0);curve[i]=Math.min(fOf(tau,P),P.fEnd*1.05);}
+  o.type='sine';o2.type='sine';o.frequency.setValueCurveAtTime(curve,t,dur);var c2=curve.map(function(v){return v*2;});o2.frequency.setValueCurveAtTime(c2,t,dur);
+  lp.type='lowpass';lp.frequency.value=1800;var g2=ac.createGain();g2.gain.value=.25;gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(.35,t+Math.min(.3,dur*.5));gn.gain.setValueAtTime(.35,t+dur);gn.gain.exponentialRampToValueAtTime(.0001,t+dur+.35);
+  o.connect(gn);o2.connect(g2);g2.connect(gn);gn.connect(lp);lp.connect(ac.destination);o.start(t);o2.start(t);o.stop(t+dur+.5);o2.stop(t+dur+.5);
+  var el=document.getElementById('bSnd');el.textContent='🔊 播放中…';setTimeout(function(){el.textContent='🔊 聽真實啁啾聲';},(dur+.5)*1000);};
+/* 重力波曲面 */
+function lookup(tr){if(hist.length<2||tr<=hist[0].t)return null;if(tr>=hist[hist.length-1].t)return hist[hist.length-1];var lo=0,hi=hist.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(hist[m].t<tr)lo=m;else hi=m;}var a=hist[lo],b=hist[hi],u=(tr-a.t)/(b.t-a.t||1);return {phi:a.phi+(b.phi-a.phi)*u,A:a.A+(b.A-a.A)*u};}
+var ST={r:5,x1:0,z1:0,x2:0,z2:0,m1:1,m2:1};
+function well(x,z){var y=0,k=2.6;[[ST.x1,ST.z1,ST.m1],[ST.x2,ST.z2,ST.m2]].forEach(function(b){var d2=(x-b[0])*(x-b[0])+(z-b[1])*(z-b[1]);y-=k*b[2]/Math.sqrt(d2+.55*.55+b[2]*.4);});return Math.max(y,-5.5);}
+function surf(x,z){var y=well(x,z),rho=Math.hypot(x,z);if(rho>1.2){var q=lookup(T-rho/CV);if(q){var th=Math.atan2(z,x);y+=q.A*3.2/Math.sqrt(rho+.8)*Math.cos(q.phi-2*th+rho*0)*(1-Math.exp(-(rho-1)*.9));}}return y;}
+var last=0,flash=0;
+function frame(t){var dt=Math.min(.04,(t-last)/1000||0);last=t;var sp=parseFloat(document.getElementById('spd').value);
+  if(play){T+=dt*sp;var run=sp*dt*S.ratio;
+    if(!S.merged){S.tau-=run;if(S.tau<=S.tauM){S.merged=true;S.tm=T;flash=1;}}
+    var f=S.merged?P.fRing:fOf(Math.max(S.tau,S.tauM),P),rat=f/S.f0,w=1.5*(S.merged?Math.min(rat,12):rat);S.phi+=w*dt*sp;
+    var A0=S.merged?Math.exp(-(T-S.tm)/1.3):Math.pow(Math.min(f/P.fEnd,1),2/3);hist.push({t:T,phi:2*S.phi,A:A0*(S.merged?1.2:.9)});if(hist.length>1800)hist.shift();
+    var r=S.merged?0:Math.max(1.05,P.Rv*Math.pow(S.f0/f,2/3)),q=P.m1/(P.m1+P.m2);
+    ST.r=r;ST.x1=-r*(1-q)*Math.cos(S.phi);ST.z1=-r*(1-q)*Math.sin(S.phi);ST.x2=r*q*Math.cos(S.phi);ST.z2=r*q*Math.sin(S.phi);
+    var mm=S.merged?1:0,tot=P.m1+P.m2;ST.m1=S.merged?1.7:P.m1/tot*1.3+.3;ST.m2=S.merged?0:P.m2/tot*1.3+.3;
+    if(S.merged){ST.x1=ST.z1=0;ST.x2=ST.z2=0;}
+    S.f=f;
+  }
+  flash=Math.max(0,flash-dt*1.2);g.tick(dt);g.begin();
+  g.surface(surf,{ext:13,n:60,hc:2.5,fill:function(h,sh){var d=Math.max(-1,Math.min(1,h/2));return 'rgba('+Math.round(14+38*sh+(d>0?30*d:0))+','+Math.round(22+50*sh)+','+Math.round(66+66*sh+(d<0?30*-d:0))+',.93)';}});
+  if(!S.merged){g.ball(ST.x1,well(ST.x1,ST.z1)+.35,ST.z1,.42+.012*P.m1/(P.m1+P.m2)*10,'rgba(20,20,26,1)',3);g.ball(ST.x2,well(ST.x2,ST.z2)+.35,ST.z2,.4+.012*P.m2/(P.m1+P.m2)*10,'rgba(30,30,40,1)',3);}
+  else{g.ball(0,well(0,0)+.5,0,.55,'rgba(10,10,14,1)',2.5+flash*6);}
+  var rd=document.getElementById('read'),tauR=Math.max(0,S.tau-S.tauM);
+  rd.innerHTML='階段：<b>'+(S.merged?(T-S.tm<2.6?'合併後鈴宕':'餘波'):'旋近')+'</b><br>重力波頻率：<b>'+(S.f?S.f.toFixed(S.f<1000?0:0):'—')+' Hz</b><br>距離合併：<b>'+(S.merged?'已合併':(tauR<1?(tauR*1000).toFixed(0)+' 毫秒':tauR.toFixed(0)+' 秒'))+'</b><br><span style="color:var(--dim)">'+P.info+'</span>';
+  requestAnimationFrame(frame);}
+addEventListener('resize',drawWave);QUALITY.onChange(drawWave);
+setPre('bh');requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="系外行星與宜居帶：Kepler 發現的類地行星、TRAPPIST-1、比鄰星 b 等候選世界，並以公開的簡化評分比較哪些最接近適合居住。">
+<title>系外行星與宜居帶 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<meta name="theme-color" content="#060818">
+<style>
+.hero-x{padding:34px 0 8px}.hero-x h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);margin:6px 0 10px;letter-spacing:.06em}
+.hero-x p{color:var(--muted);max-width:760px;line-height:1.9;margin:0 0 14px}
+.pill-row{display:flex;gap:10px;flex-wrap:wrap}.pill{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(139,124,246,.1);font-size:.8rem;color:#dfe6ff}
+.honest{margin:18px 0 0;padding:14px 18px;border-radius:16px;border:1px solid rgba(253,231,165,.35);background:rgba(253,231,165,.06);color:#f3e8c2;font-size:.9rem;line-height:1.8}
+.card-x{padding:20px clamp(14px,2.4vw,28px);border-radius:22px}
+.cv-wrap{position:relative;width:100%}.cv-wrap canvas{width:100%;display:block;border-radius:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.76rem;color:var(--muted)}.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chip-b{font:inherit;font-size:.8rem;color:var(--muted);background:rgba(139,124,246,.08);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;transition:.25s}
+.chip-b:hover{color:#fff;border-color:var(--line-strong)}.chip-b.on{color:#fff;background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3));border-color:var(--line-strong)}
+.exp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}@media(max-width:900px){.exp{grid-template-columns:1fr}}
+.pl-head{display:flex;gap:16px;align-items:center}.pl-head canvas{width:150px;height:150px;flex:none}.pl-head h3{margin:0 0 4px;font-family:var(--font-display);font-size:1.4rem;border:0!important;padding:0!important}
+.pl-head small{color:var(--teal);letter-spacing:.14em;font-size:.7rem}.pl-note{color:#d3dbff;line-height:1.85;font-size:.9rem;margin:12px 0}
+.kvs{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:.82rem;color:var(--muted)}.kvs b{color:#fff;font-weight:500}.kvs span{display:block}
+.tag-w{display:inline-block;font-size:.7rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--gold);margin-top:6px}
+.bars{display:grid;gap:10px;margin-top:14px}.brow{display:grid;grid-template-columns:96px 1fr 92px;gap:10px;align-items:center;font-size:.8rem;color:var(--muted)}
+.bt{position:relative;height:9px;border-radius:9px;background:rgba(255,255,255,.07);overflow:visible}.bt i{display:block;height:100%;border-radius:9px;background:var(--grad)}.bt u{position:absolute;top:-4px;width:2px;height:17px;background:rgba(253,231,165,.9)}
+.brow b{color:#fff;font-weight:500;text-align:right}
+.cap{color:var(--dim);font-size:.74rem;line-height:1.7;margin:8px 0 0}
+.speed-row{display:flex;align-items:center;gap:12px;margin:10px 0}.speed-row input{flex:1;accent-color:#8b7cf6}
+table.rk{width:100%;border-collapse:collapse;font-size:.82rem}table.rk th,table.rk td{padding:9px 8px;text-align:left;border-bottom:1px dashed var(--line);color:var(--muted)}table.rk th{color:var(--dim);font-weight:400;letter-spacing:.1em;font-size:.7rem}
+table.rk td:first-child{color:#fff}table.rk tr.row{cursor:pointer;transition:.2s}table.rk tr.row:hover td{background:rgba(139,124,246,.1)}table.rk .st{color:var(--gold);letter-spacing:2px}
+.scroll-x{overflow-x:auto}
+.crit{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.crit .glass{padding:14px 16px;border-radius:16px}.crit h4{margin:0 0 4px;font-size:.92rem}.crit p{margin:0;color:var(--muted);font-size:.8rem;line-height:1.7}
+details.faq{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;background:rgba(255,255,255,.02)}details.faq summary{cursor:pointer;color:#fff;font-weight:500}details.faq p{margin:10px 0 0;color:#d3dbff;line-height:1.85;font-size:.88rem}
+.tb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.tb select{font:inherit;font-size:.82rem;color:#fff;background:rgba(139,124,246,.14);border:1px solid var(--line);border-radius:10px;padding:6px 10px;color-scheme:dark}
+.big-y{font-family:var(--font-display);font-size:1.6rem;color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item active">星球</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+  <div class="crumb"><a href="SEplanets.html">← 星球</a><span>/</span><span>系外行星與宜居帶</span></div>
+  <section class="hero-x">
+    <span class="eyebrow">EXOPLANETS · HABITABLE ZONE</span>
+    <h1><span class="grad-text">系外行星與宜居帶</span></h1>
+    <p>Kepler 太空望遠鏡從 2009 到 2018 年盯著天鵝座方向約 15 萬顆恆星，用「凌日法」（行星從恆星前方經過時，恆星會變暗一點點）找出約 2,700 顆行星，改變了我們對「類地行星有多常見」的認識。這一頁比較其中最像地球的候選者，加上其他望遠鏡發現的鄰近世界。</p>
+    <div class="pill-row"><span class="pill">🔭 Kepler：2009–2018</span><span class="pill">🌍 候選世界：13 顆</span><span class="pill">📏 全部以公開公式計算</span></div>
+    <div class="honest"><b>先說清楚：</b>目前<b>沒有任何一顆</b>系外行星被證實適合人類居住。我們多半只知道它們的大小、軌道與接收到的光，卻不知道有沒有大氣、水或磁場。下面的「適合度」只是依幾個公開條件做的<b>簡化教學評分</b>，用來比較，不是科學結論；所有星球的外觀都是藝術想像。</div>
+  </section>
+  <section>
+    <div class="section-head"><h2>宜居帶地圖</h2><span>Habitable Zone Chart</span></div>
+    <div class="glass card-x">
+      <p class="cap" style="margin-top:0">橫軸是軌道半徑（對數，單位 AU）。綠色帶是「宜居帶」：行星表面理論上可能有液態水的距離（深綠＝保守估計，淡綠＝樂觀估計）。圓點大小代表行星半徑。點一下行星可以看詳情。</p>
+      <div class="cv-wrap"><canvas id="hzc" role="img" aria-label="各恆星系宜居帶與行星軌道比較圖"></canvas></div>
+      <div class="legend"><span><i style="background:rgba(94,234,212,.55)"></i>保守宜居帶</span><span><i style="background:rgba(94,234,212,.2)"></i>樂觀宜居帶</span><span><i style="background:#fde7a5"></i>候選行星</span><span><i style="background:#8b7cf6"></i>其他行星</span></div>
+      <p class="cap">宜居帶依 Kopparapu 等人（2013）的結果，按恆星光度的平方根縮放，是近似值，沒有計入恆星光譜差異與大氣成分。</p>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>逐顆檢視候選世界</h2><span>Planet Explorer</span></div>
+    <div class="chips" id="chips"></div>
+    <div class="exp">
+      <div class="glass card-x" id="plCard"></div>
+      <div class="glass card-x">
+        <h3 style="margin:0 0 6px;font-size:1rem">🌅 站在這顆行星上看天空</h3>
+        <div class="cv-wrap"><canvas id="skc" role="img" aria-label="從行星表面看恆星的示意圖"></canvas></div>
+        <p class="cap" id="skCap"></p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>系統軌道動畫</h2><span>Orbit Viewer</span></div>
+    <div class="glass card-x">
+      <div class="chips" id="sysChips"></div>
+      <div class="cv-wrap"><canvas id="ovc" role="img" aria-label="行星系統軌道動畫"></canvas></div>
+      <div class="speed-row"><span class="cap" style="margin:0">速度</span><input type="range" id="ovSp" min="0" max="3" step=".05" value="1"><span class="cap" id="ovTxt" style="margin:0"></span></div>
+      <p class="cap">以線性比例顯示軌道半徑，自動縮放到整個系統；綠色環是宜居帶，虛線圓是地球軌道（1 AU，若在範圍內）。動畫的時間速度已加快，各行星的相對週期是真實的。</p>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>要飛多久才到得了？</h2><span>Travel Time</span></div>
+    <div class="glass card-x">
+      <div class="tb"><label class="cap" style="margin:0">目的地</label><select id="dest"></select><span class="cap" id="destInfo" style="margin:0"></span></div>
+      <div class="scroll-x"><table class="rk" id="trv"></table></div>
+      <p class="cap">單純以「距離 ÷ 速度」計算，未計入加速、減速與相對論效應。人類有文字記載的文明史只有約 5,000 年。</p>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>適合移居嗎？簡化評分</h2><span>Migration Score</span></div>
+    <div class="glass card-x">
+      <p class="cap" style="margin-top:0">每項 0–2 分，共 8 分：<b>① 宜居帶</b>（受光量 0.35–1.06 倍＝2 分；0.32–1.78 倍＝1 分）、<b>② 大小</b>（≤1.25 倍地球半徑＝2 分；≤1.6 倍＝1 分，更大的行星多半含大量揮發物而不是岩石）、<b>③ 恆星</b>（G、K 型＝2 分；M0–M3＝1 分；更晚期的紅矮星＝0 分，因為閃焰強、行星多半被潮汐鎖定）、<b>④ 距離</b>（≤50 光年＝2 分；≤500 光年＝1 分）。點選一列看詳情。</p>
+      <div class="scroll-x"><table class="rk" id="rank"></table></div>
+      <p class="cap">沒有任何一顆拿到滿分，也沒有一顆有「已確認的大氣」。分數只代表「條件比較接近地球」，不代表能住人。</p>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>真正適合移居，還需要什麼？</h2><span>What It Takes</span></div>
+    <div class="crit">
+      <div class="glass"><h4>💧 液態水</h4><p>不只是「距離對」，還要有適當的大氣壓與溫室效應。</p></div>
+      <div class="glass"><h4>🌫 夠厚、夠穩定的大氣</h4><p>紅矮星常爆發閃焰與紫外線，可能把大氣剝光。JWST 正在檢查 TRAPPIST-1 行星有沒有大氣。</p></div>
+      <div class="glass"><h4>🧲 磁場與輻射</h4><p>磁場能保護大氣與生物；我們目前幾乎無法量測系外行星的磁場。</p></div>
+      <div class="glass"><h4>⚖ 重力與成分</h4><p>半徑 1.6 倍以上的行星多半不是岩石；若和地球同樣成分，半徑 1.4 倍的行星重力約 1.8 g。</p></div>
+      <div class="glass"><h4>🔒 潮汐鎖定</h4><p>紅矮星宜居帶很近，行星常一面永遠朝向恆星，白天與黑夜的溫差很極端。</p></div>
+      <div class="glass"><h4>🚀 距離</h4><p>最近的比鄰星 b 也有 4.24 光年；以現有探測器的速度要約 7 萬 5 千年。</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>Kepler 看哪裡？</h2><span>The Kepler Field</span></div>
+    <div class="glass card-x">
+      <div class="cv-wrap"><canvas id="kfc" role="img" aria-label="Kepler 觀測視野在天鵝座與天琴座附近"></canvas></div>
+      <p class="cap">Kepler 持續盯著天鵝座與天琴座之間約 115 平方度的天區（示意位置，實際視野形狀為多片 CCD 拼成）。這個方向在台灣的夏季夜晚高掛天空，可以在「星座星空圖」裡找天鵝座。</p>
+      <p><a class="btn" href="starmap.html">開啟星座星空圖</a></p>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>常見問題</h2><span>FAQ</span></div>
+    <details class="faq"><summary>Kepler 怎麼找到行星的？</summary><p>凌日法：行星從恆星前方經過時，恆星的亮度會規律地下降一點點。Kepler 同時監測十幾萬顆恆星的亮度，只要看到週期性的微小變暗，就代表可能有行星。</p></details>
+    <details class="faq"><summary>為什麼候選多是紅矮星的行星？</summary><p>因為紅矮星又暗又小，行星經過時遮住的比例比較大，宜居帶也離得比較近、軌道週期短，所以比較容易被發現；這是觀測偏差，不代表紅矮星的行星比較適合居住。</p></details>
+    <details class="faq"><summary>「地球 2.0」找到了嗎？</summary><p>還沒有。目前最接近的候選，要嘛離得很遠（上千光年），要嘛繞著容易閃焰的紅矮星。大小和光量像地球，不代表有海洋與大氣。</p></details>
+    <details class="faq"><summary>怎麼知道有沒有大氣？</summary><p>用「透射光譜」：行星經過恆星前時，恆星的光會穿過行星大氣邊緣，不同分子會吸收不同顏色。JWST 正在對少數鄰近的岩石行星做這件事。</p></details>
+    <details class="faq"><summary>這些星球的圖是真的嗎？</summary><p>不是。我們目前拍不到這些行星的表面，頁面上的球體都是藝術想像。</p></details>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/universe-tex.js"></script>
+<script src="cosmos/exo-data.js"></script>
+<script>
+(function(){
+'use strict';
+var E=EXO,SYS=E.SYS,CANDS=E.cands(),ff=getComputedStyle(document.body).fontFamily,PI=Math.PI;
+var SEL=CANDS.filter(function(c){return c.p.id==='t1e';})[0],SYSSEL=SEL.s.id;
+function $(id){return document.getElementById(id);}
+function fmt(n,d){return (+n).toLocaleString('en-US',{maximumFractionDigits:d==null?2:d});}
+function setup(cv,h){var dpr=QUALITY.dpr(),w=cv.parentNode.clientWidth;cv.width=w*dpr;cv.height=h*dpr;cv.style.height=h+'px';var x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {x:x,w:w,h:h};}
+var hz=$('hzc'),hzHits=[];
+function drawHZ(){var rowH=40,top=26,left=Math.min(150,hz.parentNode.clientWidth*.28),h=SYS.length*rowH+top+28,c=setup(hz,h),x=c.x,W=c.w,right=16,A0=Math.log10(.008),A1=Math.log10(10);
+  function X(a){return left+(Math.log10(a)-A0)/(A1-A0)*(W-left-right);}hzHits=[];
+  x.font='500 11px '+ff;x.textAlign='center';x.fillStyle='rgba(165,178,255,.7)';[.01,.1,1,10].forEach(function(a){var px=X(a);x.strokeStyle='rgba(165,178,255,.14)';x.beginPath();x.moveTo(px,top-8);x.lineTo(px,h-24);x.stroke();x.fillText(a+' AU',px,h-8);});
+  SYS.forEach(function(s,i){var y=top+i*rowH+rowH/2,z=E.hz(s.L);
+    x.fillStyle='rgba(94,234,212,.17)';x.fillRect(X(z.oin),y-15,X(z.oout)-X(z.oin),30);x.fillStyle='rgba(94,234,212,.4)';x.fillRect(X(z.cin),y-15,X(z.cout)-X(z.cin),30);
+    x.strokeStyle='rgba(165,178,255,.1)';x.beginPath();x.moveTo(left,y);x.lineTo(W-right,y);x.stroke();
+    x.textAlign='left';x.fillStyle=s.kepler?'#fde7a5':'#e6ebff';x.font='500 12px '+ff;x.fillText(s.n,8,y-1);x.fillStyle='rgba(165,178,255,.65)';x.font='10px '+ff;x.fillText(s.type+(s.dist?'・'+fmt(s.dist,s.dist<100?1:0)+' ly':''),8,y+12);
+    s.planets.forEach(function(p){var px=X(p.a),r=Math.max(2.4,Math.min(11,2.4+3.2*Math.sqrt(p.R)));x.fillStyle=p.cand?'#fde7a5':'#8b7cf6';x.globalAlpha=p.cand?1:.8;x.beginPath();x.arc(px,y,r,0,PI*2);x.fill();x.globalAlpha=1;
+      if(SEL&&p===SEL.p){x.strokeStyle='#5eead4';x.lineWidth=2;x.beginPath();x.arc(px,y,r+4,0,PI*2);x.stroke();x.lineWidth=1;}
+      hzHits.push({x:px,y:y,r:Math.max(10,r+3),p:p,s:s});});});
+  x.textAlign='center';x.fillStyle='rgba(165,178,255,.5)';x.font='10px '+ff;x.fillText('軌道半徑（對數）→',left+(W-left-right)/2,12);}
+hz.addEventListener('click',function(e){var r=hz.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,b=null,bd=1e9;hzHits.forEach(function(h){var d=Math.hypot(h.x-mx,h.y-my);if(d<h.r&&d<bd){bd=d;b=h;}});if(b){var c=CANDS.filter(function(k){return k.p===b.p;})[0];if(c){pick(c);chips.scrollIntoView({behavior:'smooth',block:'center'});}else{SYSSEL=b.s.id;buildSysChips();drawOV(0);}}});
+hz.style.cursor='pointer';
+var chips=$('chips'),pc=null,pctx=null;
+CANDS.forEach(function(c){var b=document.createElement('button');b.className='chip-b';b.dataset.id=c.p.id;b.textContent=c.p.n;b.onclick=function(){pick(c);};chips.appendChild(b);});
+function renderCard(){var c=SEL,p=c.p,s=c.s,sc=E.score(p,s),S=sc.S,T=E.teq(S),esiv=E.esi(p.R,S),g=p.M?(p.M/(p.R*p.R)):Math.pow(p.R,1.7),stars=sc.total>=7?'★★★★':(sc.total>=5?'★★★':(sc.total>=3?'★★':'★'));
+  $('plCard').innerHTML='<div class="pl-head"><canvas id="pcv" width="300" height="300"></canvas><div><small>'+s.star+'・'+s.type+(s.kepler?'・Kepler 發現':'')+'</small><h3>'+p.n+'</h3><span class="tag-w">'+(p.lookNote||'藝術想像')+'</span></div></div><p class="pl-note">'+p.note+'</p>'+
+   '<div class="kvs"><span>半徑<br><b>'+fmt(p.R,2)+' 倍地球'+(p.estR?'（估計）':'')+'（約 '+fmt(p.R*E.REARTH_KM,0)+' km）</b></span><span>軌道週期<br><b>'+fmt(p.P,p.P<100?1:0)+' 天</b></span>'+
+   '<span>軌道半徑<br><b>'+fmt(p.a,3)+' AU</b></span><span>接收的光<br><b>地球的 '+fmt(S,2)+' 倍</b></span>'+
+   '<span>平衡溫度（無溫室效應）<br><b>約 '+Math.round(T)+' K（'+Math.round(T-273.15)+' °C）</b></span><span>'+(p.M?(p.minMass?'質量下限':'質量')+'<br><b>'+fmt(p.M,1)+' 倍地球・重力約 '+fmt(g,2)+' g</b>':'若成分與地球相同，重力約<br><b>'+fmt(g,2)+' g</b>')+'</span>'+
+   '<span>距離<br><b>'+fmt(s.dist,s.dist<100?2:0)+' 光年</b></span><span>簡化類地相似度<br><b>'+fmt(esiv,2)+'（僅比大小與受光）</b></span>'+
+   '<span>簡化移居適合度<br><b style="color:var(--gold)">'+stars+'　'+sc.total+' / 8</b></span><span>潮汐鎖定風險<br><b>'+(sc.locked?'高（紅矮星宜居帶）':(s.type.charAt(0)==='M'?'中':'較低'))+'</b></span></div>';
+  pc=$('pcv');pctx=pc.getContext('2d');}
+var skc=$('skc');
+function drawSkyView(){var c=SEL,p=c.p,s=c.s,S=E.sOf(p,s),cw=setup(skc,230),x=cw.x,W=cw.w,H=cw.h,rgb=E.starRGB(s.teff),ang=E.angDiam(s,p.a),ppd=H/12,r=Math.max(2,ang*ppd/2),br=Math.max(.3,Math.min(1,.28+.72*Math.sqrt(S))),sx=W*.5,sy=H*.4;
+  var top=[8+rgb[0]*.04,12+rgb[1]*.04,30+rgb[2]*.05].map(Math.round),hor=[Math.round(rgb[0]*.5*br+25),Math.round(rgb[1]*.42*br+20),Math.round(rgb[2]*.38*br+22)];
+  var g=x.createLinearGradient(0,0,0,H*.78);g.addColorStop(0,'rgb('+top+')');g.addColorStop(1,'rgb('+hor+')');x.fillStyle=g;x.fillRect(0,0,W,H);
+  var gl=x.createRadialGradient(sx,sy,r*.8,sx,sy,r*7+30);gl.addColorStop(0,'rgba('+rgb+','+(.5*br)+')');gl.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=gl;x.beginPath();x.arc(sx,sy,r*7+30,0,PI*2);x.fill();
+  var sib=s.planets.filter(function(q){return q!==p;}).map(function(q){var d=Math.abs(q.a-p.a)*E.AU_KM,a2=2*Math.atan(q.R*E.REARTH_KM/d)*180/PI;return {q:q,a2:a2,d:Math.abs(q.a-p.a)};}).sort(function(a,b){return a.d-b.d;}).slice(0,2);
+  sib.forEach(function(o,i){if(o.a2*ppd<3)return;var rr=o.a2*ppd/2,px=W*(i?.82:.18),py=H*.3;var gg=x.createRadialGradient(px+(sx<px?-rr*.4:rr*.4)*-1,py,rr*.1,px,py,rr);gg.addColorStop(0,'rgba('+rgb+',.9)');gg.addColorStop(1,'rgba(30,26,34,.95)');x.fillStyle=gg;x.beginPath();x.arc(px,py,rr,0,PI*2);x.fill();x.fillStyle='rgba(230,235,255,.8)';x.font='10px '+ff;x.textAlign='center';x.fillText(o.q.n+'（最近時 '+fmt(o.a2,2)+'°）',px,py+rr+13);});
+  x.fillStyle='rgb('+rgb.map(function(v){return Math.min(255,v+30);})+')';x.beginPath();x.arc(sx,sy,r,0,PI*2);x.fill();
+  var rs=0.533*ppd/2;x.setLineDash([3,4]);x.strokeStyle='rgba(255,255,255,.55)';x.beginPath();x.arc(sx,sy,rs,0,PI*2);x.stroke();x.setLineDash([]);x.fillStyle='rgba(255,255,255,.7)';x.font='10px '+ff;x.textAlign='center';x.fillText('虛線圈＝從地球看到的太陽大小',sx,sy+Math.max(r,rs)+16);
+  x.fillStyle='#07090f';x.beginPath();x.moveTo(0,H);for(var i=0;i<=W;i+=6){var y=H*.8-Math.sin(i/70+1)*8-Math.sin(i/23)*3-Math.sin(i/190+2)*10;x.lineTo(i,y);}x.lineTo(W,H);x.closePath();x.fill();
+  $('skCap').textContent=s.star+' 在 '+p.n+' 的天空中的視直徑約 '+fmt(ang,2)+'°，是我們看太陽（0.53°）的 '+fmt(ang/.533,1)+' 倍；接收的光是地球的 '+fmt(S,2)+' 倍。天空顏色假設有類似地球的大氣，實際未知。';}
+function renderBars(){var p=SEL.p,s=SEL.s,S=E.sOf(p,s);
+  function row(n,v,txt,pct,mark){return '<div class="brow"><span>'+n+'</span><div class="bt"><i style="width:'+Math.max(2,Math.min(100,pct))+'%"></i>'+(mark!=null?'<u style="left:'+mark+'%"></u>':'')+'</div><b>'+txt+'</b></div>';}
+  var lg=function(v,a,b){return (Math.log10(v)-Math.log10(a))/(Math.log10(b)-Math.log10(a))*100;};
+  $('bars').innerHTML=row('半徑',p.R,fmt(p.R,2)+' ×地球',p.R/3*100,1/3*100)+row('接收的光',S,fmt(S,2)+' ×地球',S/2*100,50)+row('軌道週期',p.P,fmt(p.P,p.P<100?1:0)+' 天',lg(p.P,1,1000),lg(365.25,1,1000))+row('距離（對數）',s.dist,fmt(s.dist,s.dist<100?2:0)+' 光年',lg(s.dist,1,2000))+'<div class="cap" style="margin:0">黃線＝地球（半徑、光量、週期）。</div>';}
+function pick(c){SEL=c;SYSSEL=c.s.id;chips.querySelectorAll('.chip-b').forEach(function(b){b.classList.toggle('on',b.dataset.id===c.p.id);});renderCard();renderBars();drawSkyView();buildSysChips();drawOV(0);drawHZ();$('dest').value=c.p.id;travel();}
+var ovc=$('ovc'),ovT=0,sysC=$('sysChips');
+function buildSysChips(){sysC.innerHTML='';SYS.forEach(function(s){var b=document.createElement('button');b.className='chip-b'+(s.id===SYSSEL?' on':'');b.textContent=s.n;b.onclick=function(){SYSSEL=s.id;buildSysChips();};sysC.appendChild(b);});}
+function drawOV(dt){var s=SYS.filter(function(k){return k.id===SYSSEL;})[0],c=setup(ovc,360),x=c.x,W=c.w,H=c.h,cx=W/2,cy=H/2,amax=0,pmin=1e9;s.planets.forEach(function(p){amax=Math.max(amax,p.a);pmin=Math.min(pmin,p.P);});
+  var z=E.hz(s.L),span=Math.max(amax*1.15,z.oout*1.05),sc=Math.min(W,H)*.46/span,spv=parseFloat($('ovSp').value),rate=pmin/5*spv;ovT+=dt*rate;
+  function ring(a,col,w,dash){x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.beginPath();x.arc(cx,cy,a*sc,0,PI*2);x.stroke();x.setLineDash([]);}
+  x.fillStyle='rgba(94,234,212,.12)';x.beginPath();x.arc(cx,cy,z.oout*sc,0,PI*2);x.arc(cx,cy,z.oin*sc,0,PI*2,true);x.fill();x.fillStyle='rgba(94,234,212,.2)';x.beginPath();x.arc(cx,cy,z.cout*sc,0,PI*2);x.arc(cx,cy,z.cin*sc,0,PI*2,true);x.fill();
+  if(span>=.7)ring(1,'rgba(255,255,255,.35)',1,[4,5]);
+  var rgb=E.starRGB(s.teff),sr=Math.max(4,Math.min(16,5+4*s.R));var g=x.createRadialGradient(cx,cy,0,cx,cy,sr*3);g.addColorStop(0,'rgba('+rgb+',.9)');g.addColorStop(1,'rgba('+rgb+',0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,sr*3,0,PI*2);x.fill();x.fillStyle='rgb('+rgb+')';x.beginPath();x.arc(cx,cy,sr,0,PI*2);x.fill();
+  s.planets.forEach(function(p,i){ring(p.a,'rgba(165,178,255,.22)',1);var an=2*PI*(ovT/p.P)+i*1.7,px=cx+Math.cos(an)*p.a*sc,py=cy+Math.sin(an)*p.a*sc,r=Math.max(2.5,Math.min(9,2.2+2.6*Math.sqrt(p.R)));
+    x.fillStyle=p.cand?'#fde7a5':'#a99bff';x.beginPath();x.arc(px,py,r,0,PI*2);x.fill();if(SEL&&p===SEL.p){x.strokeStyle='#5eead4';x.lineWidth=2;x.beginPath();x.arc(px,py,r+4,0,PI*2);x.stroke();x.lineWidth=1;}
+    x.fillStyle='rgba(230,235,255,.85)';x.font='10px '+ff;x.textAlign='left';x.fillText(p.n.replace(s.star+' ','').replace(s.star,''),px+r+4,py+3);});
+  x.fillStyle='rgba(165,178,255,.75)';x.font='11px '+ff;x.textAlign='left';x.fillText(s.n+'・'+s.type+'・光度 '+fmt(s.L,s.L<.01?4:3)+' 倍太陽・最外軌道 '+fmt(amax,3)+' AU',10,H-10);
+  $('ovTxt').textContent=spv===0?'暫停':'最內側行星約每 '+fmt(5/Math.max(spv,.01),1)+' 秒繞一圈';}
+var dest=$('dest');CANDS.forEach(function(c){var o=document.createElement('option');o.value=c.p.id;o.textContent=c.p.n+'（'+fmt(c.s.dist,c.s.dist<100?2:0)+' 光年）';dest.appendChild(o);});
+function human(y){if(y<1)return fmt(y*12,1)+' 個月';if(y<1000)return fmt(y,y<10?1:0)+' 年';if(y<1e6)return fmt(y,0)+' 年';return fmt(y/1e6,1)+' 百萬年';}
+function travel(){var c=CANDS.filter(function(k){return k.p.id===dest.value;})[0]||SEL,ly=c.s.dist;$('destInfo').textContent=c.s.star+'，'+fmt(ly,ly<100?2:0)+' 光年';
+  var h='<tr><th>交通工具</th><th>速度</th><th>單程時間</th><th>相當於</th></tr>';E.SPEEDS.forEach(function(sp){var y=E.travelYears(ly,sp[1]);h+='<tr><td>'+sp[0]+'</td><td>'+fmt(sp[1],0)+' km/s</td><td class="big-y" style="font-size:1rem">'+human(y)+'</td><td>'+(y>5000?'約 '+fmt(y/5000,1)+' 倍的人類文明史':(y>80?'約 '+fmt(y/80,0)+' 個人類壽命':(y>1?'約 '+fmt(y/18,1)+' 個成長到成年的時間':'')))+'</td></tr>';});$('trv').innerHTML=h;}
+dest.onchange=function(){var c=CANDS.filter(function(k){return k.p.id===dest.value;})[0];if(c)pick(c);};
+function drawRank(){var rows=CANDS.map(function(c){var sc=E.score(c.p,c.s);return {c:c,sc:sc,e:E.esi(c.p.R,sc.S)};}).sort(function(a,b){return b.sc.total-a.sc.total||b.e-a.e;});
+  var h='<tr><th>行星</th><th>恆星</th><th>距離</th><th>①宜居帶</th><th>②大小</th><th>③恆星</th><th>④距離</th><th>總分</th></tr>';
+  rows.forEach(function(r){var t=r.sc.total,st=t>=7?'★★★★':(t>=5?'★★★':(t>=3?'★★':'★'));h+='<tr class="row" data-id="'+r.c.p.id+'"><td>'+r.c.p.n+(r.sc.locked?' 🔒':'')+'</td><td>'+r.c.s.type+'</td><td>'+fmt(r.c.s.dist,r.c.s.dist<100?1:0)+' ly</td><td>'+r.sc.hz+'</td><td>'+r.sc.size+'</td><td>'+r.sc.star+'</td><td>'+r.sc.dist+'</td><td class="st">'+st+' '+t+'/8</td></tr>';});
+  $('rank').innerHTML=h+'<tr><td colspan="8" class="cap" style="border:0">🔒＝紅矮星宜居帶內，行星很可能被潮汐鎖定。</td></tr>';}
+$('rank').addEventListener('click',function(e){var tr=e.target.closest('tr.row');if(!tr)return;var c=CANDS.filter(function(k){return k.p.id===tr.dataset.id;})[0];if(c){pick(c);chips.scrollIntoView({behavior:'smooth',block:'center'});}});
+var kfc=$('kfc');
+function drawKF(){var c=setup(kfc,330),x=c.x,W=c.w,H=c.h,RA0=17.6,RA1=21.4,D0=26,D1=57,pad=30;
+  function X(ra){return pad+(RA1-ra)/(RA1-RA0)*(W-2*pad);}function Y(d){return H-pad-(d-D0)/(D1-D0)*(H-2*pad);}
+  x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,W,H);x.strokeStyle='rgba(165,178,255,.12)';x.font='10px '+ff;x.fillStyle='rgba(165,178,255,.6)';x.textAlign='center';
+  for(var r=18;r<=21;r++){x.beginPath();x.moveTo(X(r),pad-8);x.lineTo(X(r),H-pad+4);x.stroke();x.fillText(r+'h',X(r),H-10);}x.textAlign='left';for(var d=30;d<=55;d+=10){x.beginPath();x.moveTo(pad-6,Y(d));x.lineTo(W-pad+6,Y(d));x.stroke();x.fillText('+'+d+'°',2,Y(d)+3);}
+  var ST={vega:[18.6156,38.784,'織女星'],deneb:[20.6905,45.28,'天津四'],sadr:[20.3705,40.2567,'天津一'],albireo:[19.512,27.96,'輦道增七'],delta:[19.7496,45.1308,'天津二'],gienah:[20.7702,33.97,'天津九']};
+  [['deneb','sadr'],['sadr','albireo'],['delta','sadr'],['sadr','gienah']].forEach(function(l){x.strokeStyle='rgba(140,170,255,.45)';x.beginPath();x.moveTo(X(ST[l[0]][0]),Y(ST[l[0]][1]));x.lineTo(X(ST[l[1]][0]),Y(ST[l[1]][1]));x.stroke();});
+  Object.keys(ST).forEach(function(k){var s=ST[k];x.fillStyle='#e8ecff';x.beginPath();x.arc(X(s[0]),Y(s[1]),k==='vega'||k==='deneb'?3.5:2.5,0,PI*2);x.fill();x.fillStyle='rgba(205,215,255,.75)';x.fillText(s[2],X(s[0])+6,Y(s[1])-5);});
+  x.fillStyle='rgba(165,178,255,.6)';x.fillText('天鵝座',X(20.2),Y(52));x.fillText('天琴座',X(18.7),Y(42.5));
+  var cx=X(19.378),cy=Y(44.5),sz=10.7/(D1-D0)*(H-2*pad);x.save();x.translate(cx,cy);x.rotate(.3);x.strokeStyle='#fde7a5';x.fillStyle='rgba(253,231,165,.1)';x.lineWidth=1.6;x.strokeRect(-sz/2,-sz/2,sz,sz);x.fillRect(-sz/2,-sz/2,sz,sz);x.restore();x.lineWidth=1;
+  x.fillStyle='#fde7a5';x.font='500 11px '+ff;x.fillText('Kepler 視野（約 115 平方度，示意）',cx+sz*.55,cy-sz*.4);
+  SYS.filter(function(s){return s.kepler&&s.ra;}).forEach(function(s){var px=X(s.ra),py=Y(s.dec);x.strokeStyle='#5eead4';x.beginPath();x.arc(px,py,5,0,PI*2);x.stroke();x.fillStyle='#5eead4';x.font='10px '+ff;x.fillText(s.n,px+8,py+3);});}
+var last=0,spin=0;
+function loop(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;if(!window.COSMOS||COSMOS.anim)spin+=dt;
+  if(pctx){var look=SEL.p.look||'earth';pctx.clearRect(0,0,300,300);PTEX.sphere(pctx,look,150,150,130,{lx:-.55,ly:-.35,spin:spin*.4,atm:look==='earth'?[110,170,255]:(look==='neptune'?[110,150,255]:(look==='mars'?[230,150,110]:null))});}
+  if(!window.COSMOS||COSMOS.anim){drawOV(dt);}
+  requestAnimationFrame(loop);}
+$('ovSp').oninput=function(){drawOV(0);};
+function all(){drawHZ();drawSkyView();drawOV(0);drawKF();}
+addEventListener('resize',all);QUALITY.onChange(all);
+buildSysChips();drawRank();drawKF();pick(SEL);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -58,7 +58,7 @@ input[type=range]{width:100%;accent-color:#8b7cf6}
   <a href="index.html" class="logo-link"></a>
   <nav class="menu">
     <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a>
-    <a href="SEother.html" class="menu-item active">星座</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+    <a href="SEother.html" class="menu-item active">星座</a><a href="spacetime.html" class="menu-item">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
   </nav>
 </header>
 <div class="stage" id="stage">
@@ -87,18 +87,19 @@ input[type=range]{width:100%;accent-color:#8b7cf6}
 <script src="cosmos/cosmos.js"></script>
 <script src="cosmos/astro.js"></script>
 <script src="cosmos/starmap-data.js"></script>
+<script src="cosmos/exo-data.js"></script>
 <script>
 (function(){
 'use strict';
 var SM=STARMAP,cv=document.getElementById('sky'),ctx=cv.getContext('2d'),stage=document.getElementById('stage'),FONT=getComputedStyle(document.body).fontFamily,PI=Math.PI,D2R=PI/180;
 var W,H,dpr,cx,cy,R,mob;
-var S={place:1,date:'',min:0,play:false,sign:'',tg:{lines:1,names:1,ecl:1,mw:1,grid:1,show:1},hits:[]};
+var S={place:1,date:'',min:0,play:false,sign:'',tg:{lines:1,names:1,ecl:1,mw:1,grid:1,show:1,exo:1},hits:[]};
 var V={az:180,alt:90,half:90,taz:180,talt:90,thalf:90};
 var ZH={aries:'白羊座',taurus:'金牛座',gemini:'雙子座',cancer:'巨蟹座',leo:'獅子座',virgo:'處女座',libra:'天秤座',scorpio:'天蠍座',sagittarius:'射手座',capricorn:'摩羯座',aquarius:'水瓶座',pisces:'雙魚座',ophiuchus:'蛇夫座'};
 var ZODIAC=['aries','taurus','gemini','cancer','leo','virgo','libra','scorpio','sagittarius','capricorn','aquarius','pisces'];
 var placeSel=document.getElementById('place');SM.PLACES.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent=p[0];placeSel.appendChild(o);});placeSel.value=S.place;
 var mySel=document.getElementById('mySign');mySel.innerHTML='<option value="">（不指定）</option>'+ZODIAC.map(function(z){return '<option value="'+z+'">'+ZH[z]+'</option>';}).join('');
-var TG=[['lines','星座連線'],['names','名稱'],['ecl','黃道'],['mw','銀河'],['grid','高度圈'],['show','流星雨']];
+var TG=[['lines','星座連線'],['names','名稱'],['ecl','黃道'],['mw','銀河'],['grid','高度圈'],['show','流星雨'],['exo','系外行星']];
 var tgs=document.getElementById('tgs');TG.forEach(function(t){var b=document.createElement('button');b.className='sb on';b.textContent=t[1];b.onclick=function(){S.tg[t[0]]=!S.tg[t[0]];b.classList.toggle('on',S.tg[t[0]]);};tgs.appendChild(b);});
 [['頭頂',180,90],['北',0,32],['東',90,32],['南',180,32],['西',270,32]].forEach(function(v){var b=document.createElement('button');b.className='sb';b.textContent=v[0];b.onclick=function(){V.taz=v[1];V.talt=v[2];V.thalf=v[0]==='頭頂'?90:70;};document.getElementById('views').appendChild(b);});
 function pad(n){return String(n).padStart(2,'0');}
@@ -134,7 +135,7 @@ function conOf(lonDeg){var sl=((lonDeg%360)+360)%360,r=null;SM.SUNCON.forEach(fu
 var sel=document.getElementById('sel');
 function showInfo(o){var h='<button class="sel-x" aria-label="關閉">✕</button><div class="tp">'+o.type+'</div><h3>'+o.title+'</h3>';
   if(o.kv&&o.kv.length){h+='<div class="kv">'+o.kv.map(function(k){return '<span>'+k[0]+'：<b>'+k[1]+'</b></span>';}).join('')+'</div>';}
-  if(o.note)h+='<p>'+o.note+'</p>';if(o.go)h+='<p><a style="color:var(--teal)" href="'+o.go+'">看運勢 →</a></p>';
+  if(o.note)h+='<p>'+o.note+'</p>';if(o.go)h+='<p><a style="color:var(--teal)" href="'+o.go+'">'+(o.goLabel||'看運勢 →')+'</a></p>';
   sel.innerHTML=h;sel.hidden=false;sel.querySelector('.sel-x').onclick=function(){sel.hidden=true;};}
 /* ---------- 流星雨 ---------- */
 function dayDiff(s,y,mo,da){var cur=Date.UTC(y,mo-1,da),best=1e9,pk=0;[-1,0,1].forEach(function(o){var p=Date.UTC(y+o,s.m-1,s.d),df=(cur-p)/864e5;if(Math.abs(df)<Math.abs(best)){best=df;pk=p;}});return best;}
@@ -182,6 +183,15 @@ function frame(t){
   SM.BRIGHT.forEach(function(s){var h=altaz(s.ra,s.dec,d);if(h.alt<0)return;var o=proj(h);if(!o.ok)return;var r=Math.max(1,3.6-s.mag*.5);ctx.fillStyle='rgba(235,240,255,'+starA+')';ctx.beginPath();ctx.arc(o.x,o.y,r,0,PI*2);ctx.fill();
     var inf=SM.INFO[s.zh]||[0,''];S.hits.push({x:o.x,y:o.y,r:12,n:s.zh,info:{type:'亮星',title:s.zh,kv:[['星等',s.mag.toFixed(1)],['距離',inf[0]?'約 '+inf[0].toLocaleString('en-US')+' 光年':'—'],['高度',(h.alt/D2R).toFixed(0)+'°'],['方位',dirName(h.az)+'方']],note:inf[1]}});
     if(S.tg.names&&starA>.4){ctx.fillStyle='rgba(205,215,255,.65)';ctx.textAlign='left';ctx.font='11px '+FONT;ctx.fillText(s.zh,o.x+6,o.y-5);ctx.textAlign='center';}});
+  // 系外行星宿主星與 Kepler 視野
+  if(S.tg.exo&&window.EXO){
+    var kc=19.378,kd=44.5,kh=5.35,rot=.3,pts=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(c){var dx=(c[0]*Math.cos(rot)-c[1]*Math.sin(rot))*kh,dy=(c[0]*Math.sin(rot)+c[1]*Math.cos(rot))*kh,dec=kd+dy,ra=kc+dx/Math.cos(dec*D2R)/15,h=altaz(ra*PI/12,dec*D2R,d);return {h:h,o:proj(h)};});
+    if(pts.every(function(q){return q.o.ok&&q.h.alt>-.02;})){ctx.strokeStyle='rgba(253,231,165,'+(.75*Math.max(.35,starA))+')';ctx.fillStyle='rgba(253,231,165,'+(.06*starA)+')';ctx.lineWidth=1.3;ctx.beginPath();pts.forEach(function(q,i){if(i)ctx.lineTo(q.o.x,q.o.y);else ctx.moveTo(q.o.x,q.o.y);});ctx.closePath();ctx.fill();ctx.stroke();
+      var kh2=altaz(kc*PI/12,kd*D2R,d),ko=proj(kh2);if(ko.ok&&starA>.3){ctx.fillStyle='rgba(253,231,165,.9)';ctx.font='500 12px '+FONT;ctx.textAlign='center';ctx.fillText('Kepler 視野',ko.x,ko.y);}
+      S.hits.push({x:(pts[0].o.x+pts[2].o.x)/2,y:(pts[0].o.y+pts[2].o.y)/2,r:40,n:'Kepler 太空望遠鏡視野',pri:-2,info:{type:'Kepler 太空望遠鏡視野',title:'Kepler 視野',kv:[['範圍','約 115 平方度（示意）'],['任務','2009–2018'],['方法','凌日法']],note:'Kepler 持續盯著這片天區約 15 萬顆恆星，找到約 2,700 顆行星。下面的圈圈標出其中幾個知名的宿主星。',go:'exoplanets.html',goLabel:'系外行星與宜居帶 →'}});}
+    EXO.SYS.forEach(function(s){if(!s.ra)return;var h=altaz(s.ra*PI/12,s.dec*D2R,d);if(h.alt<-.02)return;var o=proj(h);if(!o.ok)return;
+      ctx.strokeStyle='rgba(94,234,212,'+(.9*Math.max(.4,starA))+')';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(o.x,o.y,6,0,PI*2);ctx.stroke();if(S.tg.names&&starA>.3){ctx.fillStyle='rgba(94,234,212,.9)';ctx.font='11px '+FONT;ctx.textAlign='left';ctx.fillText(s.n,o.x+9,o.y+4);ctx.textAlign='center';}
+      S.hits.push({x:o.x,y:o.y,r:12,n:s.n+'（有行星的恆星）',pri:3,info:{type:'系外行星系統',title:s.star,kv:[['距離','約 '+(s.dist<100?s.dist:Math.round(s.dist).toLocaleString('en-US'))+' 光年'],['光譜型',s.type],['已知行星',s.planets.length+' 顆'],['高度',(h.alt/D2R).toFixed(0)+'°']],note:'肉眼看不到這顆恆星（太暗），圈圈只標出位置。'+(s.planets.filter(function(p){return p.cand;}).length?'這裡有宜居帶候選行星。':''),go:'exoplanets.html',goLabel:'看系外行星與宜居帶 →'}});});}
   // 流星雨輻射點
   if(S.tg.show)SM.SHOWERS.forEach(function(s){var df=dayDiff(s,Y,MO,DA),act=Math.max(0,1-Math.abs(df)/Math.max(s.hw,3)),pk=Math.abs(df)<=s.hw;if(!pk&&Math.abs(df)>25)return;var h=altaz(s.ra,s.dec,d);if(h.alt<-.02)return;var o=proj(h);if(!o.ok)return;
     var a=pk?(.55+.45*act):.22;ctx.save();ctx.translate(o.x,o.y);ctx.strokeStyle='rgba(255,220,150,'+a*Math.max(.3,starA)+')';ctx.lineWidth=1.3;for(var i=0;i<8;i++){var an=i*PI/4;ctx.beginPath();ctx.moveTo(Math.cos(an)*4,Math.sin(an)*4);ctx.lineTo(Math.cos(an)*(pk?13:8),Math.sin(an)*(pk?13:8));ctx.stroke();}ctx.restore();
