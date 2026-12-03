@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="即時光線追蹤的黑洞、吸積盤與引力透鏡，加上構造示意圖與質量計算器。">
+<title>黑洞 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<link rel="stylesheet" href="cosmos/spacetime.css">
+<meta name="theme-color" content="#060818">
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item active">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+
+  <div class="crumb"><a href="spacetime.html">← 時空</a><span>/</span><span>黑洞</span></div>
+  <section class="st-hero">
+    <span class="eyebrow">BLACK HOLE</span>
+    <h1><span class="grad-text">黑洞：連光都逃不出的地方</span></h1>
+    <p>下面是即時計算的畫面：每個像素都追蹤一條光線在黑洞周圍的彎曲路徑（史瓦西幾何）。拖曳可以繞黑洞轉，滾輪可以靠近或遠離。你會看到吸積盤被扭曲成「上方與下方的光弧」，以及中間完全黑暗的陰影。</p>
+  </section>
+  <section>
+    <div class="st-stage" id="stage" style="background:#000">
+      <canvas id="gl" aria-label="即時光線追蹤的黑洞"></canvas>
+      <div class="st-ctrl glass">
+        <div class="row"><button class="st-b on" id="tDisk">吸積盤</button><button class="st-b on" id="tLens">引力彎曲光線</button><button class="st-b" id="tJet">噴流</button><button class="st-b" id="tSpin">⏸ 暫停轉動</button></div>
+        <label>觀看角度（0° = 正側面）</label><input type="range" id="el" min="0" max="85" step="1" value="11">
+        <label>與黑洞的距離（史瓦西半徑 r<sub>s</sub> 的倍數）</label><input type="range" id="dist" min="4" max="60" step=".5" value="20">
+        <div class="row"><button class="st-b" id="bFall">▶ 靠近黑洞</button><button class="st-b" id="bFar">回到遠處</button></div>
+      </div>
+      <div class="st-read glass" id="read"></div>
+      <div class="st-hint">拖曳旋轉 · 滾輪縮放</div>
+    </div>
+    <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0">不旋轉的史瓦西黑洞（吸積盤內緣取最內穩定圓軌道 3 r<sub>s</sub>，外緣 13 r<sub>s</sub>）；盤的亮度與顏色是示意，已包含都卜勒增亮（朝向我們的一側較亮）與重力紅移。真實黑洞通常會旋轉，形狀會略有不同。</p>
+    <div class="st-note"><b>試試看：</b>① 把視角調到 0°：吸積盤變成一條線，但上下仍有彎過黑洞後方的光弧。② 關掉「引力彎曲光線」：你會看到沒有相對論時的樣子（黑洞只是一個盤中央的洞）。③ 按「靠近黑洞」：越靠近，天空越被擠到前方。</div>
+  </section>
+  <section>
+    <div class="section-head"><h2>黑洞的構造示意圖</h2><span>Anatomy</span></div>
+    <div class="st-two">
+      <div class="glass" style="padding:14px;border-radius:22px"><div id="anat" style="width:100%"></div><p class="cap" style="color:var(--dim);font-size:.74rem;margin:6px 0 0">以史瓦西半徑 r<sub>s</sub> 為單位，依比例繪製（不旋轉黑洞）。把滑鼠移到各圈上可以看說明。</p></div>
+      <div class="glass" style="padding:18px 20px;border-radius:22px"><div id="anatInfo" style="color:#d3dbff;line-height:1.9;font-size:.9rem"></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>黑洞有多大？質量計算器</h2><span>Calculator</span></div>
+    <div class="glass" style="padding:18px 22px;border-radius:22px">
+      <div class="row" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px" id="mpre"></div>
+      <label class="cap" style="color:var(--dim);font-size:.7rem;letter-spacing:.14em">質量（太陽質量，對數刻度）</label><input type="range" id="lm" min="-5.6" max="10.5" step=".01" value="0" style="width:100%;accent-color:#8b7cf6">
+      <div class="st-cards" id="calc" style="margin-top:12px"></div>
+      <div class="st-two" style="margin-top:14px"><div>
+        <label class="cap" style="color:var(--dim);font-size:.7rem;letter-spacing:.14em">你離黑洞多遠？（r / r<sub>s</sub>）</label><input type="range" id="lr" min="0" max="2" step=".005" value="1" style="width:100%;accent-color:#8b7cf6"><div class="st-card" id="dil" style="padding:10px 0 0"></div></div>
+        <div class="st-note" style="margin:0">潮汐力：一個 2 公尺高的人，在事件視界處頭腳之間的加速度差約為 c²·L/r<sub>s</sub>²；恆星質量黑洞會把人「拉成麵條」，超大質量黑洞在視界處卻幾乎感覺不到。</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>黑洞的種類與真實例子</h2><span>Types</span></div>
+    <div class="glass" style="padding:8px 20px;border-radius:20px;overflow-x:auto">
+      <table class="st-tbl"><tr><th>種類</th><th>質量（太陽＝1）</th><th>例子</th><th>距離</th></tr>
+      <tr><td>恆星質量黑洞</td><td>約 3–100</td><td>天鵝座 X-1（約 21）</td><td>約 7,200 光年</td></tr>
+      <tr><td>中等質量黑洞</td><td>約 10²–10⁵</td><td>候選：半人馬座 ω 球狀星團（約 8,000）</td><td>約 17,000 光年</td></tr>
+      <tr><td>超大質量黑洞</td><td>約 10⁶–10¹⁰</td><td>人馬座 A*（約 430 萬）、M87*（約 65 億）</td><td>約 26,000 光年／5,500 萬光年</td></tr>
+      <tr><td>原初黑洞</td><td>假說</td><td>尚未發現</td><td>—</td></tr></table>
+    </div>
+    <div class="st-cards" style="margin-top:14px">
+      <div class="glass st-card"><h3>人類第一張黑洞照片</h3><p>2019 年 4 月，事件視界望遠鏡（EHT）公布 M87* 的陰影；2022 年 5 月公布銀河系中心人馬座 A*。影像中的光環就是被彎曲的吸積盤光線。</p></div>
+      <div class="glass st-card"><h3>黑洞會蒸發嗎？</h3><p>霍金預言黑洞會緩慢地發出輻射（霍金輻射）；一個太陽質量的黑洞溫度只有約 6×10⁻⁸ K，要約 10⁶⁷ 年才會蒸發，目前還沒有觀測到。</p></div>
+      <div class="glass st-card"><h3>「看不見」卻能偵測</h3><p>我們靠它周圍的氣體發出的 X 射線、恆星繞行的軌道，以及它合併時的重力波來發現黑洞。</p></div>
+    </div>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/st3d.js"></script>
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('gl'),stage=document.getElementById('stage'),gl=cv.getContext('webgl',{antialias:false});
+if(!gl){stage.innerHTML='<div style="padding:40px;color:var(--muted)">你的瀏覽器不支援 WebGL，無法顯示即時黑洞。</div>';return;}
+var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+var FS='precision highp float;uniform vec2 uRes;uniform float uTime,uTan,uDisk,uLens,uSteps,uJet;uniform vec3 uCam,uRight,uUp,uFwd;'+
+'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float hash3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}'+
+'float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}'+
+'vec3 stars(vec3 d){vec3 col=vec3(0.);for(int k=0;k<2;k++){float s=k==0?70.:150.;vec3 q=d*s;vec3 id=floor(q);vec3 f=fract(q)-.5;float hh=hash3(id+float(k)*17.);if(hh>.972){vec3 o=(vec3(hash3(id+1.),hash3(id+2.),hash3(id+3.))-.5)*.6;float m=smoothstep(.4,.0,length(f-o));col+=m*(.35+1.1*hash3(id+4.))*mix(vec3(.75,.85,1.),vec3(1.,.82,.62),hash3(id+5.));}}'+
+'float band=exp(-pow(d.y*3.+.3*sin(d.x*2.4),2.));col+=vec3(.6,.62,.85)*.13*band*(.35+.9*noise(d.xz*7.+d.y*5.));return col;}'+
+'vec3 palette(float T){vec3 c=mix(vec3(.38,.07,.03),vec3(1.,.42,.1),smoothstep(.05,.45,T));c=mix(c,vec3(1.,.8,.5),smoothstep(.4,.75,T));return mix(c,vec3(1.,.97,.92),smoothstep(.72,1.,T));}'+
+'vec3 diskCol(vec3 p,vec3 rd,out float a){float r=length(p.xz);float ang=atan(p.z,p.x);float om=1.25/(r*sqrt(r));float a2=ang-uTime*om*.8;'+
+'float t1=noise(vec2(a2*2.6,r*1.6)),t2=noise(vec2(a2*7.,r*4.5)),t3=noise(vec2(a2*18.,r*11.));float turb=.5*t1+.3*t2+.2*t3;float streak=.75+.5*turb;'+
+'float rin=3.;float edge=smoothstep(rin,rin+.35,r)*smoothstep(13.,10.5,r);float base=1.9*pow(rin/r,2.1)*edge;float T=clamp(pow(rin/r,.8)*1.05,0.,1.);vec3 c=palette(T);'+
+'vec3 tg=normalize(vec3(-p.z,0.,p.x));float beta=min(.62,sqrt(.5/r)*1.12);vec3 to=-normalize(rd);float dop=sqrt(1.-beta*beta)/(1.-beta*dot(tg,to));float grav=sqrt(max(1.-1./r,.02));float D=dop*grav;'+
+'c*=pow(D,3.2);c=mix(c,c*vec3(.82,.95,1.3),clamp((D-1.)*.7,0.,1.));c=mix(c,c*vec3(1.2,.6,.4),clamp((1.-D)*.9,0.,1.));float inten=base*streak;a=clamp(inten*.75,0.,.93);return c*inten*1.7;}'+
+'void main(){vec2 uv=(gl_FragCoord.xy-.5*uRes)/uRes.y*2.*uTan;vec3 ray=normalize(uFwd+uv.x*uRight+uv.y*uUp);vec3 pos=uCam;vec3 L=cross(pos,ray);float h2=dot(L,L);vec3 col=vec3(0.);float trans=1.;bool esc=false;'+
+'for(int i=0;i<320;i++){if(float(i)>=uSteps)break;float r=length(pos);float dt=clamp(.055*(r-.8),.012,.7);vec3 old=pos;pos+=ray*dt;vec3 acc=-1.5*h2*pos/pow(length(pos),5.)*uLens;ray+=acc*dt;float nr=length(pos);'+
+'if(nr<1.){trans=0.;break;}'+
+'if(uDisk>.5){float rr=length(pos.xz);if(rr>2.6&&rr<14.){float hh=pos.y/(.055*rr+.05);float gl=exp(-hh*hh)*pow(3./rr,1.7);vec3 gc=palette(clamp(pow(3./rr,.8),0.,1.));float gdop=1.+.35*dot(normalize(vec3(-pos.z,0.,pos.x)),-normalize(ray))*sqrt(.5/rr)*2.;col+=trans*gc*gl*dt*.3*pow(gdop,2.);}}'+
+'if(uJet>.5){float ay=abs(pos.y);if(ay>1.4&&ay<42.){float w=.1*ay+.4;float dj=length(pos.xz)/w;float fl=exp(-dj*dj)/(1.+.07*ay);col+=trans*vec3(.5,.72,1.)*fl*dt*.09*(.7+.6*noise(vec2(ay*.5-uTime*3.,atan(pos.z,pos.x)*2.)));}}'+
+'if(uDisk>.5&&old.y*pos.y<0.){float t=old.y/(old.y-pos.y);vec3 ip=mix(old,pos,t);float rr=length(ip.xz);if(rr>3.&&rr<13.){float a;vec3 dc=diskCol(ip,ray,a);col+=trans*dc;trans*=(1.-a);}}'+
+'if(nr>48.){esc=true;break;}}'+
+'if(esc)col+=trans*stars(normalize(ray));col*=1.15;col=col/(1.+col*.55);col=pow(col,vec3(.86));gl_FragColor=vec4(col,1.);}';
+function sh(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o;}
+var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);var lp=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+var U={};['uRes','uTime','uTan','uDisk','uLens','uSteps','uJet','uCam','uRight','uUp','uFwd'].forEach(function(k){U[k]=gl.getUniformLocation(pr,k);});
+var C={az:.6,el:.2,r:20,tr:20,disk:1,lens:1,jet:0,spin:true,t:0,fall:0},drag=null;
+function size(){var q=QUALITY.cfg,sc=q.neb,dpr=QUALITY.dpr();cv.width=Math.max(160,Math.round(stage.clientWidth*dpr*sc));cv.height=Math.max(90,Math.round(stage.clientHeight*dpr*sc));gl.viewport(0,0,cv.width,cv.height);}
+addEventListener('resize',size);QUALITY.onChange(size);size();
+cv.style.touchAction='none';cv.style.cursor='grab';
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};});
+cv.addEventListener('pointermove',function(e){if(!drag)return;C.az-=(e.clientX-drag.x)*.006;C.el=Math.max(0,Math.min(1.48,C.el+(e.clientY-drag.y)*.004));drag.x=e.clientX;drag.y=e.clientY;document.getElementById('el').value=Math.round(C.el*57.3);});
+cv.addEventListener('pointerup',function(){drag=null;});
+cv.addEventListener('wheel',function(e){e.preventDefault();C.tr=Math.max(4,Math.min(60,C.tr*(e.deltaY>0?1.08:.92)));document.getElementById('dist').value=C.tr;C.fall=0;},{passive:false});
+document.getElementById('el').oninput=function(){C.el=this.value/57.3;};
+document.getElementById('dist').oninput=function(){C.tr=+this.value;C.fall=0;};
+function tog(id,key,on){var b=document.getElementById(id);b.onclick=function(){C[key]=C[key]?0:1;b.classList.toggle('on',!!C[key]);};}
+tog('tDisk','disk');tog('tLens','lens');tog('tJet','jet');
+document.getElementById('tSpin').onclick=function(){C.spin=!C.spin;this.textContent=C.spin?'⏸ 暫停轉動':'▶ 繼續轉動';};
+document.getElementById('bFall').onclick=function(){C.fall=1;};document.getElementById('bFar').onclick=function(){C.fall=0;C.tr=20;document.getElementById('dist').value=20;};
+var last=0;
+function frame(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;if(C.spin&&(!window.COSMOS||COSMOS.anim))C.t+=dt;
+  if(C.fall){C.tr=Math.max(2.2,C.tr-(C.tr-1.8)*dt*.35);document.getElementById('dist').value=Math.min(60,C.tr);}C.r+=(C.tr-C.r)*Math.min(1,dt*6);
+  var q=QUALITY.cfg,steps=q.neb>=1?280:(q.neb>=.7?210:150),cp=Math.cos(C.el),cam=[C.r*cp*Math.cos(C.az),C.r*Math.sin(C.el),C.r*cp*Math.sin(C.az)],cl=Math.hypot(cam[0],cam[1],cam[2]),f=[-cam[0]/cl,-cam[1]/cl,-cam[2]/cl];
+  var rx=[-f[2],0,f[0]],rl=Math.hypot(rx[0],rx[2])||1;rx=[rx[0]/rl,0,rx[2]/rl];var up=[rx[1]*f[2]-rx[2]*f[1],rx[2]*f[0]-rx[0]*f[2],rx[0]*f[1]-rx[1]*f[0]];
+  gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uTime,C.t);gl.uniform1f(U.uTan,C.r<9?.9:.5);gl.uniform1f(U.uDisk,C.disk);gl.uniform1f(U.uLens,C.lens);gl.uniform1f(U.uSteps,steps);gl.uniform1f(U.uJet,C.jet);
+  gl.uniform3fv(U.uCam,cam);gl.uniform3fv(U.uRight,rx);gl.uniform3fv(U.uUp,up);gl.uniform3fv(U.uFwd,f);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  var k=Math.sqrt(Math.max(1e-6,1-1/C.r));document.getElementById('read').innerHTML='距離：<b>'+C.r.toFixed(1)+' r<sub>s</sub></b><br>該處時鐘速率：<b>'+(k*100).toFixed(1)+'%</b><br>光線彎曲：<b>'+(C.lens?'開（廣義相對論）':'關（平直空間）')+'</b>'+(C.r<2.5?'<br><span style="color:var(--gold)">已非常接近事件視界</span>':'');
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+/* ---------- 構造示意圖 ---------- */
+var LY=[{r:1,n:'事件視界',c:'#000',s:'#ff7a50',t:'半徑 = 史瓦西半徑 r<sub>s</sub> = 2GM/c²。越過這個界線，連光都逃不出來；從外面看，掉進去的東西會越來越暗、越來越紅，時間看起來也越來越慢。'},
+ {r:1.5,n:'光子球',c:'none',s:'#ffd27a',t:'半徑 1.5 r<sub>s</sub>。光可以在這裡繞黑洞轉圈（不穩定軌道）。你看到的明亮「光環」就是繞了一圈或多圈才逃出來的光。'},
+ {r:2.6,n:'陰影（我們看到的黑洞大小）',c:'none',s:'#ffffff',t:'黑洞的「陰影」半徑約 2.6 r<sub>s</sub>（√27/2），比事件視界大，因為光線被彎曲。EHT 拍到的就是這個陰影。'},
+ {r:3,n:'最內穩定圓軌道（ISCO）',c:'none',s:'#5eead4',t:'半徑 3 r<sub>s</sub>（6GM/c²）。再靠近，物質就無法維持穩定軌道，會直接落入黑洞；吸積盤的內緣大致在這裡。'},
+ {r:13,n:'吸積盤（外緣）',c:'rgba(255,150,70,.18)',s:'#ff9a50',t:'氣體與塵埃繞行並摩擦生熱，溫度可達數百萬度以上，發出 X 射線。這張圖的吸積盤取 3–13 r<sub>s</sub>，實際大小依系統而異。'}];
+function anat(){var el=document.getElementById('anat'),S=32,sc=196/S,h='<svg viewBox="-205 -205 410 410" style="width:100%;height:auto;display:block">';
+  LY.slice().reverse().forEach(function(l,i){var idx=LY.indexOf(l);h+='<circle class="ly" data-i="'+idx+'" cx="0" cy="0" r="'+l.r*sc*(l.r>=13?1:1)+'" fill="'+l.c+'" stroke="'+l.s+'" stroke-width="'+(l.r===1?2:1.4)+'" '+(l.n.indexOf('光子')>=0||l.n.indexOf('陰影')>=0?'stroke-dasharray="4 4"':'')+' style="cursor:pointer"/>';});
+  h+='<circle cx="0" cy="0" r="2.4" fill="#fff"/><text x="8" y="4" fill="#fff" font-size="10">奇異點</text>';
+  [[1,'r_s'],[3,'3 r_s'],[13,'13 r_s']].forEach(function(a){h+='<text x="'+(a[0]*sc+4)+'" y="-4" fill="rgba(200,210,255,.7)" font-size="9">'+a[1]+'</text>';});
+  h+='</svg>';el.innerHTML=h;var info=document.getElementById('anatInfo');function show(i){var l=LY[i];info.innerHTML='<b style="color:#fff;font-size:1.05rem">'+l.n+'</b><br>'+l.t;}
+  el.addEventListener('mousemove',function(e){var c=e.target.closest('.ly');if(c)show(+c.dataset.i);});el.addEventListener('click',function(e){var c=e.target.closest('.ly');if(c)show(+c.dataset.i);});show(0);}
+anat();
+/* ---------- 計算器 ---------- */
+var PRE=[['地球',3.003e-6],['太陽',1],['天鵝座 X-1（21）',21],['人馬座 A*（430 萬）',4.3e6],['M87*（65 億）',6.5e9]];
+PRE.forEach(function(p){var b=document.createElement('button');b.className='st-b';b.textContent=p[0];b.onclick=function(){document.getElementById('lm').value=Math.log10(p[1]);calc();};document.getElementById('mpre').appendChild(b);});
+function fmtLen(m){if(m<1e-3)return (m*1e3).toFixed(2)+' 毫米';if(m<1)return (m*100).toFixed(1)+' 公分';if(m<1e4)return m.toFixed(m<10?2:0)+' 公尺';if(m<1e9)return (m/1e3).toLocaleString('en-US',{maximumFractionDigits:0})+' 公里';var au=m/1.496e11;if(au<1e5)return au.toFixed(au<10?2:0)+' AU';return (m/9.4607e15).toFixed(2)+' 光年';}
+function sci(x){if(x===0)return '0';var e=Math.floor(Math.log10(Math.abs(x)));var m=x/Math.pow(10,e);return m.toFixed(2)+'×10^'+e;}
+function calc(){var M=Math.pow(10,+document.getElementById('lm').value),rs=2953.25*M,G=6.674e-11,c=2.998e8,MS=1.989e30,rho=3*Math.pow(c,6)/(32*Math.PI*Math.pow(G,3)*Math.pow(M*MS,2)),dA=c*c*2/(rs*rs),T=6.17e-8/M,tev=2.1e67*Math.pow(M,3),cmp=rs<1?'':(rs<1e4?'比一座城市小':(rs<7e8?(rs<6.4e6?'比地球小':'介於地球與太陽之間'):(rs<1.5e11?'比太陽大（小於地球軌道）':'比地球軌道還大')));
+  document.getElementById('calc').innerHTML='<div class="glass st-card"><h3>質量</h3><div class="big">'+(M<1e3?M.toPrecision(3):sci(M))+' M☉</div><p>'+(M<.001?'約 '+(M*333000).toPrecision(2)+' 個地球質量':'')+'</p></div>'+
+   '<div class="glass st-card"><h3>史瓦西半徑 r<sub>s</sub></h3><div class="big">'+fmtLen(rs)+'</div><p>事件視界的半徑（直徑是它的 2 倍）。'+cmp+'</p></div>'+
+   '<div class="glass st-card"><h3>平均密度</h3><div class="big">'+sci(rho)+' kg/m³</div><p>'+(rho>1e17?'比原子核（約 2×10¹⁷）還密或相近':(rho>1e3?'比水（1,000）還密':'比水稀薄得多'))+'；質量越大，平均密度反而越低。</p></div>'+
+   '<div class="glass st-card"><h3>視界處的潮汐（2 公尺的人）</h3><div class="big">'+sci(dA/9.8)+' g</div><p>'+(dA/9.8>10?'致命：身體會被拉長撕裂（「麵條化」）。':'很小：掉進去時幾乎感覺不到，視界仍是單向的。')+'</p></div>'+
+   '<div class="glass st-card"><h3>霍金溫度</h3><div class="big">'+sci(T)+' K</div><p>蒸發時間約 '+sci(tev)+' 年；比宇宙年齡（1.4×10¹⁰ 年）長得多。</p></div>';}
+document.getElementById('lm').oninput=calc;calc();
+function dil(){var r=Math.pow(10,+document.getElementById('lr').value*1)*1.0;r=1+ (Math.pow(10,+document.getElementById('lr').value)-1)*1.0*(100/99)*0.99;if(r<1.0001)r=1.0001;var k=Math.sqrt(1-1/r);document.getElementById('dil').innerHTML='距離 <b style="color:#fff">'+r.toFixed(r<10?3:1)+' r<sub>s</sub></b>：你的 1 小時，在遠處的人看來是 <b style="color:var(--teal)">'+(1/k).toFixed(k<.5?2:3)+' 小時</b>。<br><span style="color:var(--dim);font-size:.76rem">這是「引力時間膨脹」：越靠近質量，時間越慢。GPS 衛星也有這個效應，只是小得多。</span>';}
+document.getElementById('lr').oninput=dil;dil();
+})();
+</script>
+</body>
+</html>

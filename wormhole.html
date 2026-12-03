@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="蟲洞（愛因斯坦–羅森橋）的 3D 懸鏈面示意與即時計算的穿越喉部視角。">
+<title>蟲洞 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<link rel="stylesheet" href="cosmos/spacetime.css">
+<meta name="theme-color" content="#060818">
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item active">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+
+  <div class="crumb"><a href="spacetime.html">← 時空</a><span>/</span><span>蟲洞</span></div>
+  <section class="st-hero">
+    <span class="eyebrow">WORMHOLE</span>
+    <h1><span class="grad-text">蟲洞：連接兩個宇宙的隧道？</span></h1>
+    <p>蟲洞（愛因斯坦–羅森橋）是廣義相對論方程式允許的一種時空形狀：兩片遙遠的空間，被一條「喉部」連在一起。<b>它只存在於理論，沒有任何觀測證據</b>，維持它開啟還需要不存在已知的「負能量」物質。下面左邊是它的 3D 立體示意，右邊是即時計算的「穿越喉部」視角。</p>
+  </section>
+  <section>
+    <div class="st-two">
+      <div>
+        <div class="st-stage" id="stage" style="height:clamp(340px,56vh,520px)">
+          <canvas id="cv" aria-label="蟲洞的 3D 懸鏈面示意圖"></canvas>
+          <div class="st-ctrl glass"><label>喉部半徑 a</label><input type="range" id="ra" min=".5" max="1.8" step=".05" value="1"><div class="row"><button class="st-b on" id="bTrav">旅行者</button></div></div>
+          <div class="st-hint">拖曳旋轉 · 滾輪縮放</div>
+        </div>
+        <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0">這是只保留「赤道面」的嵌入示意：兩片平坦的空間（上、下）在中間被一條喉部連起來，形狀是懸鏈面（catenoid）。真實的空間是三維，喉部是一個球面。</p>
+      </div>
+      <div>
+        <div class="st-stage" id="lensStage" style="height:clamp(340px,56vh,520px);background:#000">
+          <canvas id="lens" aria-label="穿越蟲洞的視角"></canvas>
+          <div class="st-ctrl glass" style="max-width:min(260px,calc(100% - 28px))"><label>你的位置（0 = 喉部）</label><input type="range" id="L" min="-10" max="10" step=".05" value="7"><div class="row"><button class="st-b" id="bFly">▶ 飛過喉部</button><button class="st-b on" id="bRing">喉部邊緣</button></div></div>
+          <div class="st-read glass" id="read" style="max-width:220px"></div>
+          <div class="st-hint">拖曳改變觀看方向</div>
+        </div>
+        <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0">依 Ellis 蟲洞的光線軌跡即時計算（對每個像素積分光線偏折）。圓形視窗裡看到的是<b>另一端宇宙的天空</b>（暖色星雲與環狀行星），視窗外是我們這邊的天空（藍色星雲），它們被喉部強烈扭曲。</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>蟲洞的種類</h2><span>Kinds of Wormholes</span></div>
+    <div class="glass" style="padding:8px 20px;border-radius:20px;overflow-x:auto">
+      <table class="st-tbl"><tr><th>名稱</th><th>提出</th><th>特色</th><th>能穿越嗎？</th></tr>
+      <tr><td>愛因斯坦–羅森橋</td><td>1935</td><td>史瓦西黑洞解的「完整延伸」：連接黑洞與白洞</td><td>不能：喉部會在光也來不及通過前就夾斷</td></tr>
+      <tr><td>Ellis「排水洞」</td><td>1973</td><td>最簡單的可穿越蟲洞幾何（本頁使用）</td><td>理論上能，需要奇異物質</td></tr>
+      <tr><td>Morris–Thorne 蟲洞</td><td>1988</td><td>為可旅行而設計的蟲洞，為科幻小說《接觸未來》提供科學依據</td><td>理論上能，需要負能量</td></tr></table>
+    </div>
+    <div class="st-cards" style="margin-top:14px">
+      <div class="glass st-card"><h3>為什麼要「奇異物質」？</h3><p>要讓喉部不塌陷，必須有負的能量密度（違反零能量條件）。目前沒有發現這樣的物質；卡西米爾效應能產生極微小的負能量，但遠遠不夠。</p></div>
+      <div class="glass st-card"><h3>會不會有時間旅行？</h3><p>若一端的時間流得和另一端不同，理論上可能出現「封閉類時曲線」。許多物理學家認為自然會有機制阻止（時序保護猜想），這仍是活躍的研究。</p></div>
+      <div class="glass st-card"><h3>《星際效應》</h3><p>電影中的蟲洞是球形，由 Kip Thorne 的方程式與 DNEG 視覺特效重現；而旁邊的黑洞「Gargantua」是另一個東西，兩者不要混淆。</p></div>
+      <div class="glass st-card"><h3>有人找過嗎？</h3><p>有論文提出過找蟲洞的方法（例如看是否有恆星繞著「看不見的另一端」運動），但到目前為止沒有任何發現。</p></div>
+    </div>
+    <div class="st-note"><b>誠實的結論：</b>蟲洞是數學上可行、物理上未證實的結構。我們不知道它存不存在、能不能穩定，也沒有任何已知技術可以製造。</div>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/st3d.js"></script>
+<script>
+(function(){
+'use strict';
+var cv=document.getElementById('cv'),g=ST3D(cv,{yaw:.7,pitch:.32,dist:15,minD:7,maxD:34,auto:.1}),a=1,TT=Math.acosh(6.5),trav=true,T=0;
+document.getElementById('ra').oninput=function(){a=+this.value;};
+document.getElementById('bTrav').onclick=function(){trav=!trav;this.classList.toggle('on',trav);};
+function surf(u,v){var t=(u*2-1)*TT,rho=a*Math.cosh(t),ph=v*6.2832;return [rho*Math.cos(ph),a*t,rho*Math.sin(ph)];}
+function fill(q,sh){var up=q[1]>0,k=.6+.5*sh;return up?'rgba('+Math.round(22*k)+','+Math.round(46*k+10)+','+Math.round(120*k+30)+',.92)':'rgba('+Math.round(130*k+20)+','+Math.round(62*k+10)+','+Math.round(30*k)+',.92)';}
+/* ---------- 穿越視角（CPU 光線計算） ---------- */
+var lc=document.getElementById('lens'),lx=lc.getContext('2d'),LW=0,LH=0,img=null,off=document.createElement('canvas'),ox=off.getContext('2d');
+function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function vnoise(x,y,s){var xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi;fx=fx*fx*(3-2*fx);fy=fy*fy*(3-2*fy);function h(i,j){return rnd(i*57+j*131+s*17);}return h(xi,yi)*(1-fx)*(1-fy)+h(xi+1,yi)*fx*(1-fy)+h(xi,yi+1)*(1-fx)*fy+h(xi+1,yi+1)*fx*fy;}
+function mkSky(k){var W=512,H=256,d=new Uint8ClampedArray(W*H*4),x,y;
+  for(y=0;y<H;y++)for(x=0;x<W;x++){var lon=x/W*6.2832,lat=(y/H-.5)*3.1416,sx=Math.cos(lon)*Math.cos(lat),sz=Math.sin(lon)*Math.cos(lat),sy=Math.sin(lat);
+    var n=vnoise(sx*3.2+4,sz*3.2+sy*2,k)*.6+vnoise(sx*7+9,sz*7,k+3)*.3+vnoise(sx*16,sz*16+sy*9,k+5)*.2;n=Math.max(0,n-.42)*2.2;
+    var r,gg,b;if(k===0){r=8+n*70;gg=12+n*80;b=26+n*190;}else{r=20+n*230;gg=10+n*110;b=22+n*70;}
+    var band=Math.exp(-Math.pow(sy*2.6,2))*(.4+.6*vnoise(sx*9,sz*9,k+7));r+=band*(k?70:50);gg+=band*(k?50:60);b+=band*(k?40:90);
+    var p=(y*W+x)*4;d[p]=r;d[p+1]=gg;d[p+2]=b;d[p+3]=255;}
+  for(var i=0;i<1100;i++){var sx2=Math.floor(rnd(i*3+k)*W),sy2=Math.floor(rnd(i*3+k+1)*H),br=80+rnd(i*3+k+2)*175,col=k?[1,.86,.7]:[.8,.9,1];[[0,0,1],[1,0,.45],[-1,0,.45],[0,1,.45],[0,-1,.45]].forEach(function(o){var xx=(sx2+o[0]+W)%W,yy=Math.min(H-1,Math.max(0,sy2+o[1])),p=(yy*W+xx)*4;d[p]=Math.min(255,d[p]+br*col[0]*o[2]);d[p+1]=Math.min(255,d[p+1]+br*col[1]*o[2]);d[p+2]=Math.min(255,d[p+2]+br*col[2]*o[2]);});}
+  // 識別用的大天體：另一端的環狀行星 / 我們這邊的亮星
+  var cx=k?150:380,cy=k?96:130,R=k?20:9;
+  for(y=-60;y<=60;y++)for(x=-60;x<=60;x++){var dd=Math.hypot(x,y),xx=(cx+x+W)%W,yy=cy+y;if(yy<0||yy>=H)continue;var p=(yy*W+xx)*4;
+    if(k&&dd<R){var sh=.5+.5*(x*-.5+y*-.5)/R;d[p]=230*sh+20;d[p+1]=150*sh+10;d[p+2]=90*sh;}
+    else if(k){var ex=x,ey=y*2.6,e=Math.hypot(ex,ey);if(e>R*1.4&&e<R*2.2&&dd>R){d[p]=Math.min(255,d[p]+160);d[p+1]=Math.min(255,d[p+1]+120);d[p+2]=Math.min(255,d[p+2]+70);}}
+    else if(dd<R){var f=1-dd/R;d[p]=Math.min(255,d[p]+240*f);d[p+1]=Math.min(255,d[p+1]+240*f);d[p+2]=Math.min(255,d[p+2]+255*f);}}
+  return d;}
+var SKY=[mkSky(0),mkSky(1)];
+function samp(S,dx,dy,dz){var lon=Math.atan2(dz,dx),lat=Math.asin(Math.max(-1,Math.min(1,dy))),u=((lon/6.2832+1)%1)*512,v=(.5+lat/3.1416)*255,x=Math.floor(u)%512,y=Math.max(0,Math.min(255,Math.floor(v))),p=(y*512+x)*4;return [S[p],S[p+1],S[p+2]];}
+var NT=140,UMAX=8,T1=new Float32Array(NT),T2=new Float32Array(NT),uMin=0,tabL=null,tabB=0;
+function simpson(f,a0,b0,N){var h=(b0-a0)/N,s=f(a0)+f(b0),i;for(i=1;i<N;i++)s+=f(a0+i*h)*(i%2?4:2);return s*h/3;}
+function build(L,bmax){var s0=Math.asinh(Math.abs(L)),S=13,i;tabL=L;tabB=bmax;
+  for(i=0;i<NT;i++){var b=1-Math.exp(-UMAX*i/(NT-1));T1[i]=simpson(function(s){var c=Math.cosh(s);return b/Math.sqrt(c*c-b*b);},-S,s0,360);}
+  uMin=bmax>1.001?-Math.log(Math.max(1e-3,bmax-1)):UMAX;
+  for(i=0;i<NT;i++){var u=uMin+(UMAX-uMin)*i/(NT-1),b2=1+Math.exp(-u),st=Math.acosh(b2),f2=function(q){if(q<1e-7)return Math.sqrt(2*b2)/Math.pow(b2*b2-1,.25);var c=Math.cosh(st+q*q);return 2*q*b2/Math.sqrt(Math.max(1e-12,c*c-b2*b2));};
+    var v=simpson(f2,0,Math.sqrt(Math.max(0,S-st)),360);if(s0>st)v+=simpson(f2,0,Math.sqrt(s0-st),240);T2[i]=v;}}
+var C={az:.4,el:.25,L:7,fly:false,ring:true};
+document.getElementById('L').oninput=function(){C.L=+this.value;C.fly=false;};
+document.getElementById('bFly').onclick=function(){C.fly=true;C.L=9;};
+document.getElementById('bRing').onclick=function(){C.ring=!C.ring;this.classList.toggle('on',C.ring);};
+var drag=null;lc.style.touchAction='none';lc.style.cursor='grab';
+lc.addEventListener('pointerdown',function(e){lc.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY};});
+lc.addEventListener('pointermove',function(e){if(!drag)return;C.az-=(e.clientX-drag.x)*.008;C.el=Math.max(-1.4,Math.min(1.4,C.el+(e.clientY-drag.y)*.006));drag.x=e.clientX;drag.y=e.clientY;});
+lc.addEventListener('pointerup',function(){drag=null;});
+function sizeL(){var q=QUALITY.cfg,w=lc.clientWidth,h=lc.clientHeight;LW=Math.max(140,Math.round(Math.min(420,w*.72)*(q.neb>=1?1:(q.neb>=.7?.8:.6))));LH=Math.round(LW*h/w);off.width=LW;off.height=LH;img=ox.createImageData(LW,LH);lc.width=w;lc.height=h;}
+addEventListener('resize',sizeL);QUALITY.onChange(sizeL);
+var FOV=1.45;
+function renderLens(){var L=C.L,AL=Math.abs(L),R0=Math.sqrt(AL*AL+1),f=(LH/2)/Math.tan(FOV/2),amax=Math.atan(Math.hypot(LW/2,LH/2)/f),bmax=R0*Math.sin(Math.min(amax,1.5));
+  if(tabL===null||Math.abs(AL-Math.abs(tabL))>.004||Math.abs(bmax-tabB)>.01)build(L,bmax);
+  var ce=Math.cos(C.el),cc=[ce*Math.cos(C.az),Math.sin(C.el),ce*Math.sin(C.az)],fw=[-cc[0],-cc[1],-cc[2]],rt=[-fw[2],0,fw[0]],rl=Math.hypot(rt[0],rt[2])||1;rt=[rt[0]/rl,0,rt[2]/rl];var up=[rt[1]*fw[2]-rt[2]*fw[1],rt[2]*fw[0]-rt[0]*fw[2],rt[0]*fw[1]-rt[1]*fw[0]];
+  var d=img.data,x,y,sgn=L>=0?0:1;
+  for(y=0;y<LH;y++)for(x=0;x<LW;x++){var xs=x-LW/2+.5,ys=-(y-LH/2+.5),rr=Math.hypot(xs,ys),al=Math.atan(rr/f),b=R0*Math.sin(al),th,through=false,v;
+    if(b<1){var uu=-Math.log(Math.max(1e-9,1-b)),k=Math.min(NT-1.001,uu/UMAX*(NT-1)),i0=Math.floor(k),fr=k-i0;v=T1[i0]*(1-fr)+T1[i0+1]*fr;through=true;}
+    else{var u2=-Math.log(Math.max(1e-9,b-1)),k2=Math.max(0,Math.min(NT-1.001,(u2-uMin)/(UMAX-uMin)*(NT-1))),j0=Math.floor(k2),fr2=k2-j0;v=T2[j0]*(1-fr2)+T2[j0+1]*fr2;}
+    var psi=Math.atan2(ys,xs);th=v%6.2832;if(th>3.1416){th=6.2832-th;psi+=3.1416;}
+    var cp=Math.cos(psi),sp=Math.sin(psi),ct=Math.cos(th),st=Math.sin(th),dx=cc[0]*ct+(rt[0]*cp+up[0]*sp)*st,dy=cc[1]*ct+(rt[1]*cp+up[1]*sp)*st,dz=cc[2]*ct+(rt[2]*cp+up[2]*sp)*st;
+    var col=samp(SKY[through?(1-sgn):sgn],dx,dy,dz),p=(y*LW+x)*4;
+    var edge=through?Math.exp(-(1-b)*60):Math.exp(-(b-1)*60);var glow=edge*70;d[p]=Math.min(255,col[0]+glow*.9);d[p+1]=Math.min(255,col[1]+glow*.9);d[p+2]=Math.min(255,col[2]+glow);d[p+3]=255;}
+  ox.putImageData(img,0,0);lx.imageSmoothingEnabled=true;lx.drawImage(off,0,0,lc.width,lc.height);
+  if(C.ring&&R0>1.001){var rr2=f*Math.tan(Math.asin(1/R0))*(lc.width/LW);lx.strokeStyle='rgba(253,231,165,.55)';lx.setLineDash([5,5]);lx.beginPath();lx.arc(lc.width/2,lc.height/2,rr2,0,6.2832);lx.stroke();lx.setLineDash([]);lx.fillStyle='rgba(253,231,165,.85)';lx.font='11px '+getComputedStyle(document.body).fontFamily;lx.fillText('喉部邊緣',lc.width/2+rr2*.72+4,lc.height/2-rr2*.72);}
+  document.getElementById('read').innerHTML='位置 l：<b>'+(L>=0?'+':'')+L.toFixed(1)+' a</b><br>所在宇宙：<b>'+(Math.abs(L)<.15?'喉部':(L>0?'我們這邊':'另一端'))+'</b>';}
+/* ---------- 迴圈 ---------- */
+var last=0,lastRender=0;
+function frame(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;T+=dt;
+  if(C.fly){C.L-=dt*1.25;if(C.L<-9){C.fly=false;C.L=-9;}document.getElementById('L').value=C.L;}
+  if(!drag&&(!window.COSMOS||COSMOS.anim))C.az+=dt*.05;
+  g.tick(dt);g.begin();g.param(surf,{nu:34,nv:46,fill:fill,line:'rgba(150,175,255,.4)'});
+  // 喉部圓環
+  var ring=[];for(var k=0;k<=60;k++){var ph=k/60*6.2832;ring.push([a*Math.cos(ph),0,a*Math.sin(ph)]);}g.line(ring,'rgba(253,231,165,.95)',2);
+  g.label(a,0,0,'喉部','rgba(253,231,165,.95)');g.label(0,a*TT+.2,0,'我們的宇宙','rgba(160,200,255,.95)');g.label(0,-a*TT-.2,0,'另一端的宇宙','rgba(255,190,140,.95)');
+  if(trav){var tt=((T*.12)%1)*2-1,t2=tt*TT*.98,rho=a*Math.cosh(t2),ph=1.2;g.ball(rho*Math.cos(ph),a*t2,rho*Math.sin(ph),.16*a+.05,'rgba(255,255,230,1)',3);}
+  if(t-lastRender>55){lastRender=t;renderLens();}
+  requestAnimationFrame(frame);}
+sizeL();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

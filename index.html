@@ -202,7 +202,7 @@
     async function updateDailySpacePhoto() {
         var img = document.getElementById('nasa-img'), title = document.getElementById('nasa-title'), link = document.getElementById('nasa-link');
         try {
-            var apiKey = 'bbnI97f3gYfi5VjW3flIMexoyBF18Ca86rbJDXh5';
+            var apiKey = 'CJkfP7mKkCD6BqBjmtDWhKfRgWwF9RtpKkkJnThB';
             var ctrl = new AbortController(), to = setTimeout(function () { ctrl.abort(); }, 8000);
             var res = await fetch('https://api.nasa.gov/planetary/apod?api_key=' + apiKey + '&thumbs=true', { signal: ctrl.signal });
             clearTimeout(to);

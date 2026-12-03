@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="折疊空間抄近路的類比，以及 Alcubierre 曲速泡的 3D 時空形狀與限制。">
+<title>空間折疊與曲速引擎 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<link rel="stylesheet" href="cosmos/spacetime.css">
+<meta name="theme-color" content="#060818">
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item active">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+
+  <div class="crumb"><a href="spacetime.html">← 時空</a><span>/</span><span>空間折疊與曲速</span></div>
+  <section class="st-hero">
+    <span class="eyebrow">SPACE FOLDING · WARP DRIVE</span>
+    <h1><span class="grad-text">空間折疊與曲速引擎</span></h1>
+    <p>科幻作品常把「折疊空間」當成快速旅行的方法。物理上最接近的兩個點子是：<b>蟲洞</b>（把空間連成捷徑）與 <b>Alcubierre 曲速泡</b>（讓前方的空間收縮、後方的空間膨脹）。<b>兩者都只是理論，沒有已知的製造方法。</b></p>
+  </section>
+  <section>
+    <div class="st-two">
+      <div>
+        <div class="st-stage" style="height:clamp(340px,56vh,520px)">
+          <canvas id="fold" aria-label="折疊空間抄近路的示意圖"></canvas>
+          <div class="st-ctrl glass"><label>折疊程度</label><input type="range" id="fd" min="0" max="100" step="1" value="0"><div class="row"><button class="st-b" id="bFold">▶ 自動折疊</button></div></div>
+          <div class="st-read glass" id="foldRead" style="max-width:230px"></div>
+        </div>
+        <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0"><b>類比：</b>把一張紙對折，紙上相距很遠的兩個點就會靠在一起，抄捷徑只要「跳」過去。但折紙需要「第三個維度」；要折疊三維的空間，需要一個額外的維度或像蟲洞那樣的結構，目前沒有任何證據。</p>
+      </div>
+      <div>
+        <div class="st-stage" id="stage" style="height:clamp(340px,56vh,520px)">
+          <canvas id="cv" aria-label="Alcubierre 曲速泡的 3D 時空形狀"></canvas>
+          <div class="st-ctrl glass"><label>曲速泡半徑</label><input type="range" id="rb" min=".8" max="2.2" step=".05" value="1.4"><label>強度（相對於光速）</label><input type="range" id="vv" min="1" max="6" step=".1" value="3"><div class="row"><button class="st-b on" id="bShip">太空船</button></div></div>
+          <div class="st-read glass" id="read" style="max-width:240px"></div>
+          <div class="st-hint">拖曳旋轉 · 滾輪縮放</div>
+        </div>
+        <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0">曲面高度代表空間的膨脹／收縮：<span style="color:#9fc0ff">凹下去（藍）</span>是前方空間被壓縮，<span style="color:#ffb98a">凸起來（橘）</span>是後方空間被拉開；中間的泡泡內部是平坦的，太空船安靜地待在裡面。</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>曲速泡是怎麼「超光速」的？</h2><span>How It Would Work</span></div>
+    <div class="st-cards">
+      <div class="glass st-card"><h3>不是船比光快</h3><p>在泡泡裡，太空船沒有加速、不比任何光快；是泡泡「載著」船，因為泡泡前方的空間收縮、後方的空間膨脹。這和宇宙膨脹讓遙遠星系的退行速度超過光速是類似的概念，並沒有違反「局部不超光速」。</p></div>
+      <div class="glass st-card"><h3>船裡的人很舒服</h3><p>泡泡內部是平坦的時空：沒有時間膨脹、沒有巨大的加速度。這是這個構想最吸引人的地方。</p></div>
+      <div class="glass st-card"><h3>Alcubierre，1994</h3><p>墨西哥物理學家 Miguel Alcubierre 在 1994 年提出這個廣義相對論的解，他說靈感來自《星艦迷航記》的曲速引擎。</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-head"><h2>為什麼還只是理論？</h2><span>The Problems</span></div>
+    <div class="st-cards">
+      <div class="glass st-card"><h3>需要負能量</h3><p>要產生這個形狀，需要「負能量密度」的物質，目前沒有發現。早期估計所需能量比整個可觀測宇宙的質量還大；後來有研究提出降低需求的修改版，但仍需要未知的物質或能量形式，是否可行仍有爭議。</p></div>
+      <div class="glass st-card"><h3>無法從船內操控</h3><p>泡泡前方與船在因果上是斷開的，船裡的人沒辦法啟動、轉向或停下泡泡（Krasnikov 等人指出）。</p></div>
+      <div class="glass st-card"><h3>可能的危險</h3><p>有研究指出，泡泡行進時會把前方的粒子堆積起來，停下時可能釋放出高能輻射；其他問題如穩定性也尚未解決。</p></div>
+      <div class="glass st-card"><h3>蟲洞 vs 曲速泡 vs 「折疊」</h3><p>蟲洞是固定的捷徑，需要兩端；曲速泡是帶著自己走的移動時空；《沙丘》等小說裡的「空間折疊」是虛構的設定，物理上最接近蟲洞。</p></div>
+    </div>
+    <div class="st-note"><b>誠實的結論：</b>這是數學與思想實驗，不是工程計畫。研究它的價值，在於幫我們理解廣義相對論允許什麼、不允許什麼。以現有科技，探測器到最近恆星仍需要數萬年。</div>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/st3d.js"></script>
+<script>
+(function(){
+'use strict';
+/* ---------- 折疊類比（2D） ---------- */
+var fc=document.getElementById('fold'),fx=fc.getContext('2d'),fd=document.getElementById('fd'),auto=false,fT=0;
+document.getElementById('bFold').onclick=function(){auto=!auto;this.classList.toggle('on',auto);this.textContent=auto?'⏸ 停止':'▶ 自動折疊';};
+function drawFold(dt){var dpr=QUALITY.dpr(),w=fc.clientWidth,h=fc.clientHeight;if(fc.width!==Math.round(w*dpr)){fc.width=w*dpr;fc.height=h*dpr;}fx.setTransform(dpr,0,0,dpr,0,0);fx.clearRect(0,0,w,h);
+  if(auto){fT+=dt*.22;var ph=(fT%2);fd.value=Math.round((ph<1?ph:2-ph)*100);}
+  var f=fd.value/100,D=10,phi=Math.max(1e-3,f*Math.PI*.985),R=D/(2*phi),chord=D*Math.sin(phi)/phi,sc=(w*.72)/D,base=h*.72,yc=base+R*Math.cos(phi)*sc,cx=w/2,pts=[],i;
+  for(i=0;i<=120;i++){var th=-phi+2*phi*i/120;pts.push([cx+R*Math.sin(th)*sc,yc-R*Math.cos(th)*sc]);}
+  // 空間本體：沿弧的格線
+  fx.strokeStyle='rgba(120,150,255,.8)';fx.lineWidth=3;fx.beginPath();pts.forEach(function(p,k){if(k)fx.lineTo(p[0],p[1]);else fx.moveTo(p[0],p[1]);});fx.stroke();
+  for(i=0;i<=10;i++){var th2=-phi+2*phi*i/10,px=cx+R*Math.sin(th2)*sc,py=yc-R*Math.cos(th2)*sc;fx.fillStyle='rgba(200,215,255,.8)';fx.beginPath();fx.arc(px,py,2.4,0,6.2832);fx.fill();}
+  var A=pts[0],B=pts[pts.length-1];
+  // 捷徑（穿過折疊處）
+  fx.setLineDash([6,5]);fx.strokeStyle='rgba(253,231,165,.9)';fx.lineWidth=1.8;fx.beginPath();fx.moveTo(A[0],A[1]);fx.lineTo(B[0],B[1]);fx.stroke();fx.setLineDash([]);
+  var k2=((fT*3)%1),sx2=A[0]+(B[0]-A[0])*k2,sy2=A[1]+(B[1]-A[1])*k2;if(f>.04){fx.fillStyle='#fff';fx.beginPath();fx.arc(sx2,sy2,4.5,0,6.2832);fx.fill();}
+  fx.font='500 13px '+getComputedStyle(document.body).fontFamily;fx.textAlign='center';
+  fx.fillStyle='#8fd0ff';fx.beginPath();fx.arc(A[0],A[1],8,0,6.2832);fx.fill();fx.fillStyle='#fff';fx.fillText('地球',A[0],A[1]+24);
+  fx.fillStyle='#ffb98a';fx.beginPath();fx.arc(B[0],B[1],8,0,6.2832);fx.fill();fx.fillStyle='#fff';fx.fillText('目的地',B[0],B[1]+24);
+  document.getElementById('foldRead').innerHTML='沿著空間走：<b>'+D.toFixed(1)+' 光年</b><br>直接穿過：<b>'+chord.toFixed(2)+' 光年</b><br>縮短：<b style="color:var(--teal)">'+Math.round((1-chord/D)*100)+'%</b>';}
+/* ---------- Alcubierre 曲速泡（3D） ---------- */
+var cv=document.getElementById('cv'),g=ST3D(cv,{yaw:.45,pitch:.62,dist:14.5,minD:8,maxD:34,auto:.05}),R=1.4,V=3,ship=true,SIG=2.2,xs=-6,T=0;
+document.getElementById('rb').oninput=function(){R=+this.value;};document.getElementById('vv').oninput=function(){V=+this.value;};
+document.getElementById('bShip').onclick=function(){ship=!ship;this.classList.toggle('on',ship);};
+function sech2(x){var c=Math.cosh(x);return 1/(c*c);}
+function H(x,z){var dx=x-xs,rs=Math.hypot(dx,z)+1e-6,df=SIG/(2*Math.tanh(SIG*R))*(sech2(SIG*(rs+R))-sech2(SIG*(rs-R)));return 1.25*V*(dx/rs)*df/SIG;}
+var last=0;
+function frame(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;if(!window.COSMOS||COSMOS.anim)T+=dt;xs=-4.6+((T*1.1)%9.2);
+  drawFold(dt);g.tick(dt);g.begin();
+  g.surface(H,{ext:10,n:64,hc:2,fill:function(h,sh){var d=Math.max(-1,Math.min(1,h/2));var k=.55+.55*sh;return d>0.02?'rgba('+Math.round(70*k+90*d)+','+Math.round(40*k+34*d)+','+Math.round(30*k)+',.93)':'rgba('+Math.round(20*k)+','+Math.round(36*k+20*-d*0)+','+Math.round(70*k+90*-d)+',.93)';}});
+  // 泡泡位置：圓環
+  var ring=[];for(var k=0;k<=60;k++){var a=k/60*6.2832;ring.push([xs+Math.cos(a)*R,H(xs+Math.cos(a)*R,Math.sin(a)*R)+.06,Math.sin(a)*R]);}g.line(ring,'rgba(253,231,165,.9)',1.6);
+  if(ship){g.ball(xs,.28,0,.2,'rgba(255,255,255,1)',3);g.label(xs,.55,0,'太空船','rgba(255,245,210,.95)');}
+  g.label(xs+R+1.5,H(xs+R+1.5,0)+.4,0,'前方：空間收縮','rgba(160,200,255,.95)');g.label(xs-R-3.3,H(xs-R-1.5,0)+.4,0,'後方：空間膨脹','rgba(255,190,140,.95)');
+  document.getElementById('read').innerHTML='強度：<b>'+V.toFixed(1)+'</b>（泡泡相對遠方的「視速度」約 '+V.toFixed(1)+' c，示意）<br>泡泡內部：<b>平坦（無時間膨脹）</b><br><span style="color:var(--dim)">需要負能量，尚無已知來源。</span>';
+  requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
