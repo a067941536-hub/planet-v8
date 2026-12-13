@@ -440,6 +440,8 @@
     else { var ly2 = LAYERS.filter(function (x) { return L >= x[0] && L < x[1]; })[0] || LAYERS[1]; title = ly2[2] || '行星近景'; text = ly2[3] || '點選下方的天體，或繼續放大／縮小。'; }
     document.getElementById('moonLink').style.display = (S.focus === 'moon' && L < 9.5) ? '' : 'none';
     document.getElementById('marsLink').style.display = (S.focus === 'mars' && L < 9.5) ? '' : 'none';
+    document.getElementById('jupiterLink').style.display = (S.focus === 'jupiter' && L < 10.5) ? '' : 'none';
+    document.getElementById('uranusLink').style.display = (S.focus === 'uranus' && L < 10.2) ? '' : 'none';
     var key = title; if (key !== lastKey) { lastKey = key; els.title.textContent = title; els.text.textContent = text; var c = document.getElementById('layerCard'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
     var r = (LMAX - L) / (LMAX - LMIN); els.thumb.style.top = (r * 100) + '%';
   }

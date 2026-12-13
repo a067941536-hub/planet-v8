@@ -128,20 +128,48 @@
                     <div class="g-model"><div class="n6822-open"><i></i><b></b></div></div>
                     <p class="g-sub">NGC 6822 · 160 萬光年</p><span class="g-go">進入 →</span>
                 </div>
-            <h3 class="gm-head">其他星系群 <small>離我們更遠的星系鄰居</small></h3>
+            <div class="gcard glass" onclick="location.href='ic1613.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='ic1613.html'}">
+                    <h2 class="g-name">IC 1613</h2>
+                    <div class="g-model"><div class="ic-open"><i></i><b></b><u></u></div></div>
+                    <p class="g-sub">孤立的矮星系 · 240 萬光年</p><span class="g-go">進入 →</span>
+                </div>
+                <div class="gcard glass is-locked" aria-disabled="true">
+                    <span class="g-badge">待開發</span>
+                    <h2 class="g-name">獅子座 A</h2>
+                    <div class="g-model"><div class="ic-open locked"><i></i><b></b><u></u></div></div>
+                    <p class="g-sub">Leo A · 250 萬光年</p><span class="g-go">敬請期待</span>
+                </div>
+                <h3 class="gm-head">其他星系群 <small>離我們更遠的星系鄰居</small></h3>
                 <div class="gcard glass" onclick="location.href='m81group.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='m81group.html'}">
                     <h2 class="g-name">M81 星系群</h2>
                     <div class="g-model"><div class="grp-open"><i></i><i></i><i></i><b></b></div></div>
                     <p class="g-sub">約 1,200 萬光年 · 34 個成員</p><span class="g-go">進入 →</span>
                 </div>
+                <div class="gcard glass" onclick="location.href='sculptor-group.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='sculptor-group.html'}">
+                    <h2 class="g-name">玉夫座星系群</h2>
+                    <div class="g-model"><div class="grp-open sc"><i></i><i></i><i></i><b></b></div></div>
+                    <p class="g-sub">約 1,100 萬光年 · NGC 253</p><span class="g-go">進入 →</span>
+                </div>
                 <div class="gcard glass is-locked" aria-disabled="true">
                     <span class="g-badge">待開發</span>
-                    <h2 class="g-name">玉夫座星系群</h2>
+                    <h2 class="g-name">半人馬座 A／M83</h2>
                     <div class="g-model"><div class="grp-open locked"><i></i><i></i><i></i><b></b></div></div>
+                    <p class="g-sub">約 1,200–1,400 萬光年</p><span class="g-go">敬請期待</span>
+                </div>
                     <p class="g-sub">約 1,100 萬光年 · NGC 253</p><span class="g-go">敬請期待</span>
                 </div>
             </div>
 
+            <a class="journey-banner glass" id="giantBanner" href="jupiter.html">
+                <span class="jb-ico">🪐</span>
+                <span><b>站上木星與天王星（第一人稱）</b><small>漂浮在雲頂上方：大紅斑、閃電、橫躺的季節，也可以潛入雲層</small></span>
+                <span class="jb-go">出發 →</span>
+            </a>
+            <div class="journey-banner glass" id="soonBanner" style="opacity:.62;cursor:default">
+                <span class="jb-ico">⏳</span>
+                <span><b>預告：土星（環與泰坦）、海王星（海衛一）第一人稱</b><small>即將推出，敬請期待</small></span>
+                <span class="jb-go">COMING SOON</span>
+            </div>
             <a class="journey-banner glass" id="exoBanner" href="exoplanets.html">
                 <span class="jb-ico">🪐</span>
                 <span><b>系外行星與宜居帶</b><small>Kepler 發現的類地行星、TRAPPIST-1、比鄰星 b，並比較誰最適合移居</small></span>
@@ -360,6 +388,8 @@
             document.getElementById('moonBanner').style.display = 'none';
             document.getElementById('marsBanner').style.display = 'none';
             document.getElementById('exoBanner').style.display = 'none';
+            document.getElementById('giantBanner').style.display = 'none';
+            document.getElementById('soonBanner').style.display = 'none';
             document.getElementById('nebBanner').style.display = 'none';
             document.getElementById('solar-detail-grid').style.display = 'block';
         }
@@ -370,6 +400,8 @@
             document.getElementById('moonBanner').style.display = '';
             document.getElementById('marsBanner').style.display = '';
             document.getElementById('exoBanner').style.display = '';
+            document.getElementById('giantBanner').style.display = '';
+            document.getElementById('soonBanner').style.display = '';
             document.getElementById('nebBanner').style.display = '';
             document.getElementById('solar-detail-grid').style.display = 'none';
         }
