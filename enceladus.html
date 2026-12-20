@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="第一人稱土衛二（恩賽勒斯）：站在南極的虎斑紋裂縫邊，看冰噴泉與天上的土星。">
+<title>土衛二・第一人稱 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--ink:#e9edff;--muted:#a9b3dc;--dim:#6c78a8;--line:rgba(165,178,255,.22);--teal:#5eead4;--gold:#fde7a5;--font:'Noto Sans TC','Space Grotesk','PingFang TC',sans-serif;--fd:'Space Grotesk','Noto Sans TC',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+#sky{z-index:1}#gl{z-index:2;touch-action:none}#hud{z-index:3;pointer-events:none}
+.glass{background:rgba(8,10,28,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+.top{position:fixed;left:14px;top:14px;z-index:10;display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-size:.82rem;color:var(--ink);text-decoration:none;background:rgba(8,10,28,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.25s}
+.btn:hover{background:rgba(139,124,246,.35)}.btn.on{background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}
+.panel{position:fixed;right:14px;top:14px;z-index:10;width:270px;padding:14px 16px;max-height:calc(100vh - 120px);overflow:auto}
+.panel::-webkit-scrollbar{width:5px}
+.panel h2{margin:0 0 8px;font-family:var(--fd);font-size:1rem;letter-spacing:.08em}
+.row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);padding:3px 0}.row b{color:#fff;font-weight:500}
+.panel label{display:block;color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin:10px 0 4px}
+.panel input[type=range]{width:100%;accent-color:#8b7cf6}
+.panel select{width:100%;font:inherit;font-size:.8rem;color:#fff;background:rgba(139,124,246,.14);border:1px solid var(--line);border-radius:10px;padding:6px 8px;color-scheme:dark}
+.panel select option{background:#10143a}
+.quest{position:fixed;left:14px;bottom:14px;z-index:10;width:300px;padding:12px 16px;font-size:.82rem}
+.quest h3{margin:0 0 6px;font-size:.78rem;letter-spacing:.2em;color:var(--teal);font-weight:500}
+.quest li{list-style:none;padding:3px 0;color:var(--muted)}.quest li.done{color:#fff}.quest li::before{content:"○ ";color:var(--dim)}.quest li.done::before{content:"● ";color:var(--teal)}
+.quest ul{margin:0;padding:0}
+.fact{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;max-width:min(520px,calc(100% - 700px));padding:10px 18px;font-size:.84rem;color:#dfe6ff;text-align:center;line-height:1.7;transition:opacity .8s;pointer-events:none}
+.help{position:fixed;right:14px;bottom:14px;z-index:10;padding:10px 14px;font-size:.75rem;color:var(--muted);line-height:1.8}
+.help kbd{background:rgba(255,255,255,.1);border-radius:5px;padding:1px 6px;font-family:inherit;color:#fff}
+.cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.55);z-index:5;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.2),rgba(0,0,0,.88) 75%);transition:opacity 1.2s}
+.intro.hide{opacity:0;pointer-events:none}.intro .in{max-width:620px;animation:rise 1.6s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.intro small{color:var(--teal);letter-spacing:.5em;font-size:.72rem}.intro h1{margin:14px 0 12px;font-family:var(--fd);font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.1em;background:linear-gradient(120deg,#fff,#c9d4ff 50%,#9ff3e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:#cfd8ff;line-height:1.95;margin:0 0 26px}.intro .go{font:inherit;font-size:1.05rem;color:#fff;border:0;border-radius:99px;padding:15px 40px;cursor:pointer;background:linear-gradient(120deg,#7c6cf0,#3b9eff 60%,#2dd4bf);box-shadow:0 12px 40px rgba(76,150,245,.45);transition:.3s}.intro .go:hover{transform:translateY(-3px)}
+.intro .sub{margin-top:16px;color:var(--dim);font-size:.78rem;letter-spacing:.1em}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:12;padding:10px 20px;border-radius:99px;font-size:.88rem;background:rgba(8,10,28,.75);border:1px solid var(--line);opacity:0;transition:opacity .5s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1}
+.stick{position:fixed;left:24px;bottom:150px;width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:rgba(8,10,28,.35);z-index:11;display:none;touch-action:none}
+.stick i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(139,124,246,.6)}
+.jump{position:fixed;right:24px;bottom:150px;width:78px;height:78px;border-radius:50%;border:1px solid var(--line);background:rgba(139,124,246,.35);color:#fff;z-index:11;display:none;font:inherit;font-size:.85rem}
+.nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;z-index:60;background:#05061a;color:var(--muted);padding:30px}
+@media(max-width:900px){.panel{width:210px;padding:10px 12px}.quest,.help{display:none}.fact{max-width:calc(100% - 28px);bottom:90px;font-size:.78rem}.stick,.jump{display:block}.row{font-size:.74rem}}
+.q-seg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}.q-seg .q-lab{color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin-right:4px}
+.q-seg button{font:inherit;font-size:.78rem;color:var(--muted);background:rgba(139,124,246,.08);border:1px solid var(--line);border-radius:99px;padding:4px 13px;cursor:pointer}.q-seg button:hover{color:#fff}
+.q-seg button.on{color:#fff;background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}.q-seg .q-desc{flex:1 1 100%;color:var(--dim);font-size:.7rem;line-height:1.6;margin-top:4px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="hud"></canvas><div class="cross"></div>
+<div class="top"><a class="btn" href="firstperson.html">← 第一人稱專區</a><a class="btn" href="index.html">主頁</a><button class="btn" id="bSound">🔇 環境音</button></div>
+<aside class="panel glass">
+  <h2 id="siteName">⛲ 土衛二</h2>
+  <label style="margin-top:0">地點</label><div id="spawns" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px"></div>
+  <div class="row"><span>位置</span><b><span id="rLat">—</span>　<span id="rLon">—</span></b></div>
+  <div class="row"><span>海拔</span><b id="rAlt">—</b></div>
+  <div class="row"><span>氣壓</span><b id="rP" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>氣溫</span><b id="rT">—</b></div>
+  <div class="row"><span>地表</span><b id="rLayer" style="text-align:right;max-width:150px">—</b></div>
+  <div class="row"><span>風／輻射</span><b id="rWind" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>重力</span><b id="rG">—</b></div>
+  <div class="row"><span>太陽高度</span><b id="rSun">—</b></div>
+  <div class="row"><span>當地時間</span><b id="rTime">—</b></div>
+  <div class="row"><span>天上的天體</span><b id="rMoons" style="text-align:right;max-width:170px">—</b></div>
+  <label>當地時間（小時）</label><input type="range" id="tloc" min="0" max="24" step=".02" value="12">
+  <label>季節（太陽赤緯）</label><input type="range" id="decl" min="-3" max="3" step=".1" value="0"><div id="declTxt" style="margin:4px 0 0;font-size:.7rem;color:var(--dim)"></div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bFly">🛩 飛行模式 (F)</button><button class="btn" id="bMoon">🔭 看天體 (M)</button><button class="btn" id="bLapse">▶ 快轉時間</button></div>
+</aside>
+<aside class="quest glass"><h3>任務</h3><ul id="qs"><li id="q1">走遍四個地點</li><li id="q2">跳到 8 公尺高</li><li id="q3">注視土星 2 秒</li><li id="q4">走進虎斑紋裂縫（低於 −300 公尺）</li></ul></aside>
+<div class="fact glass" id="fact"></div>
+<div class="help glass"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動　<kbd>Shift</kbd> 加速　<kbd>空白</kbd> 跳躍／上升　<kbd>F</kbd> 飛行　<kbd>C</kbd> 下降<br>滑鼠看四周　滾輪 / <kbd>Z</kbd> 拉近　<kbd>M</kbd> 看天體</div>
+<div class="toast" id="toast"></div>
+<div class="stick" id="stick"><i></i></div><button class="btn" id="jumpBtn" style="position:fixed;right:18px;bottom:88px;z-index:9;display:none">⤴ 跳</button>
+<div class="intro" id="intro"><div class="in"><small>FIRST PERSON · ENCELADUS</small><h1>站上土衛二</h1><p>土衛二是一顆被白色冰雪包裹的小衛星。南極有四道巨大的「虎斑紋」裂縫，把海洋的水汽與冰粒噴向太空，落下時像一場安靜的雪。<br>重力只有地球的 1/90，用力一跳就會飛得很高。</p><button class="go" id="goBtn">▶ 出發</button><div class="sub">🎧 建議戴耳機 · 可隨時按 ESC 釋放滑鼠</div></div></div>
+<div class="nogl" id="nogl"><div><h2>你的瀏覽器不支援 WebGL</h2><p>3D 場景需要 WebGL。請改用較新的瀏覽器並開啟硬體加速。</p></div></div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/surface.js"></script>
+<script>
+(function(){var U=SURFACE.U,TAU=Math.PI*2,D2R=Math.PI/180;
+
+function mkPlace(R,day,n,lat,lon,H0,yaw,note,extra){var loc=((day/2+((H0*D2R-lon*D2R)/TAU)*day)%day+day)%day;var p={n:n,x:R*lon*D2R,z:-R*lat*D2R,yaw:yaw,note:note,hours:loc,H0:H0};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+
+var R=252.1e3,zc=R*80*D2R;
+function stripe(x,z){var best=1e9;for(var k=0;k<4;k++){var zk=zc+(k-1.5)*30e3+(U.fbm(x/40e3,k*5,2,17)-.5)*9e3;best=Math.min(best,Math.abs(z-zk));}return best;}
+function smk(x,z){return U.sm(95e3,60e3,Math.abs(x))*U.sm(160e3,90e3,Math.abs(z-zc));}
+function height(x,z,lod){var h=(U.fbm(x/30e3,z/30e3,3,3)-.5)*220+U.craters(x,z,24e3,31,.5,.4,.13);if(lod<3000)h+=U.craters(x,z,6e3,37,.5,.4,.13)*.8;if(lod<600)h+=U.craters(x,z,1.4e3,43,.5,.4,.12)*.7;
+  var d=stripe(x,z),mk=smk(x,z);h-=mk*(450*Math.exp(-Math.pow(d/900,2))-90*Math.exp(-Math.pow((d-2200)/900,2)));h-=U.sm(.04,0,Math.abs(U.noise(x/16e3+3,z/16e3,21)*2-1))*60;return h;}
+function color(x,z,h,sl,cs){var c=U.mixc([.96,.97,1],[.88,.94,1],U.fbm(x/20e3,z/20e3,2,5)),d=stripe(x,z),mk=smk(x,z);c=U.mixc(c,[.62,.95,.93],mk*U.sm(1700,500,d)*.9);c=U.mixc(c,[.8,.9,.97],U.sm(.05,0,Math.abs(U.noise(x/16e3+3,z/16e3,21)*2-1))*.6);var dk=1-Math.min(.22,sl*.4);return [c[0]*dk,c[1]*dk,c[2]*dk];}
+function terrainName(x,z){var mk=smk(x,z),d=stripe(x,z);return mk>.5&&d<1500?'虎斑紋裂縫（噴流來源）':(mk>.3?'南極地區：被裂縫切割的冰原':'冰雪覆蓋的撞擊坑平原');}
+var JETS=[];for(var _k=0;_k<4;_k++)for(var _i=-4;_i<=4;_i++)JETS.push({x:_i*15e3+(U.hash2(_i,_k,3)-.5)*8e3,k:_k,h:(25+45*U.hash2(_i,_k,5))*1e3});
+function skyExtra(c,H){var S=H.S;JETS.forEach(function(j){var zk=zc+(j.k-1.5)*30e3,dx=j.x-S.x,dz=zk-S.z,d=Math.hypot(dx,dz);if(d<400||d>220e3)return;var b=H.pt(dx,0,dz),t=H.pt(dx,j.h,dz);if(!b||!t)return;var g=c.createLinearGradient(b[0],b[1],t[0],t[1]);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(1,'rgba(220,240,255,0)');c.strokeStyle=g;c.lineWidth=Math.max(1.2,60*H.f/d*.06);c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(t[0],t[1]);c.stroke();[-1,1].forEach(function(sg){var q=H.pt(dx+sg*j.h*.35,j.h*.8,dz);if(q){c.strokeStyle='rgba(230,243,255,.25)';c.beginPath();c.moveTo(t[0],t[1]);c.lineTo(q[0],q[1]);c.stroke();}});});
+  var bi=H.bodies&&H.bodies[0];if(bi&&bi.p&&bi.fb.alt>-1){var fb=bi.fb,az=Math.atan2(fb.dir[0],-fb.dir[2]),alt=Math.asin(fb.dir[1]),ra=2.27*(116460e3/2)/fb.dist,da=ra/Math.max(.2,Math.cos(alt));var A=H.proj([Math.sin(az-da)*Math.cos(alt),Math.sin(alt),-Math.cos(az-da)*Math.cos(alt)]),B=H.proj([Math.sin(az+da)*Math.cos(alt),Math.sin(alt),-Math.cos(az+da)*Math.cos(alt)]);if(A&&B){var rg=c.createLinearGradient(A[0],A[1],B[0],B[1]);rg.addColorStop(0,'rgba(245,230,200,0)');rg.addColorStop(.25,'rgba(245,230,200,.85)');rg.addColorStop(.75,'rgba(245,230,200,.85)');rg.addColorStop(1,'rgba(245,230,200,0)');c.strokeStyle=rg;c.lineWidth=2.4;c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke();}}}
+function hudExtra(c,H){var near=Math.exp(-Math.abs(H.S.z-zc)/70e3)*(Math.abs(H.S.x)<140e3?1:.3);if(near<.05)return;var n=Math.round(90*near);for(var i=0;i<n;i++){var x=((U.hash2(i,1,1)*H.W)+H.t*6*(U.hash2(i,2,2)-.4))%H.W,y=((U.hash2(i,3,3)*H.H)+H.t*(18+22*U.hash2(i,4,4)))%H.H,r=.8+1.8*U.hash2(i,5,5);c.fillStyle='rgba(245,250,255,'+(.35+.45*U.hash2(i,6,6))*near+')';c.beginPath();c.arc(x<0?x+H.W:x,y,r,0,TAU);c.fill();}}
+var CFG={id:'enceladus',name:'土衛二',R:R,g:.113,day:32.9,decMax:26.7,decl0:3,hours0:0,eye:1.7,jumpV:1.4,walk:1.4,flySpeed:25,ext:[500,9e3,100e3,600e3],
+ height:height,color:color,terrainName:terrainName,sunAng:.0553,sunGlow:10,sunC:[1,.98,.95],sunI:2.2,ambD:[.05,.055,.065],ambN:[.03,.032,.04],fogD:1e12,fogCol:[0,0,0],detail:1.1,
+ sky:{hor:[.005,.006,.012],zen:[.002,.003,.008],night:[.002,.003,.007]},stars:1,starsDay:true,
+ bodies:[{n:'土星',dist:237948e3,D:116460e3,lon0:0,col:[.92,.82,.6],bands:[{y:.28,h:.06,c:[.7,.55,.35],a:.35},{y:.42,h:.08,c:[.97,.92,.78],a:.3},{y:.58,h:.07,c:[.72,.58,.38],a:.3},{y:.7,h:.05,c:[.95,.9,.76],a:.3}]}],noBodyMsg:'土星只在朝向它的那半球看得到；這裡是背對土星的一面。',noBodyText:'無（這一面看不到土星）',
+ pressure:'近乎真空（噴流區有水蒸氣）',temp:function(){return '約 75 K（−198 °C）；虎斑紋熱點更暖';},windText:'輻射低；南極附近冰粒緩緩落下像雪',audioG:0,skyExtra:skyExtra,hudExtra:hudExtra,
+ places:[mkPlace(R,32.9,'虎斑紋（南極）',-80,0,-35,0,'四道平行的巨大裂縫，噴出水蒸氣與冰粒，冰粒落下像雪',{}),
+  mkPlace(R,32.9,'朝向土星',0,0,-40,0,'土星直徑約 28°，環只是一條細線橫跨天空',{pitch:1.2}),
+  mkPlace(R,32.9,'撞擊坑平原',20,100,-40,Math.PI/2,'古老、被撞擊坑覆蓋的北半球地形',{}),
+  mkPlace(R,32.9,'背對土星',0,180,-40,0,'這一面永遠看不到土星',{})],
+ facts:['土衛二是直徑只有約 500 公里的小衛星，卻是太陽系反照率最高的天體之一，表面像新雪一樣白。','卡西尼號 2005 年發現它南極的「虎斑紋」裂縫噴出水蒸氣與冰粒，噴出量約每秒數百公斤。','噴流物質補給了土星的 E 環，所以 E 環在土衛二軌道附近最濃。','冰殼之下有一個全球性的液態水海洋（2015 年由天平動量測確認），冰殼厚約 20–25 公里，在南極只有幾公里。','噴流裡偵測到氫氣、有機分子與矽酸鹽奈米粒子，顯示海底可能有熱液活動，被視為尋找生命的目標。','土衛二的重力只有地球的約 1.1%：用平常的力氣跳起來可以跳到十幾公尺高。','土衛二被潮汐鎖定：土星永遠掛在天上同一處，直徑約 28°；環因為位在環面上，看起來是一條細線。','卡西尼號在 2017 年墜入土星前，多次飛過土衛二的噴流。']};
+CFG.quests=[{f:function(){return false;}},{f:function(S){return S.jumpMax>=8;}},{f:function(S,H){return S.look>2&&H.bodies&&H.bodies.some(function(b){return b.fb.alt>1;});}},{f:function(S,H){return H.ground<-300;}}];
+SURFACE.start(CFG);
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('jumpBtn').style.display='block';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="第一人稱海衛一（崔頓）：站在氮冰的南極冰帽與哈密瓜地形上，看冰間歇泉與天上的海王星。">
+<title>海衛一・第一人稱 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--ink:#e9edff;--muted:#a9b3dc;--dim:#6c78a8;--line:rgba(165,178,255,.22);--teal:#5eead4;--gold:#fde7a5;--font:'Noto Sans TC','Space Grotesk','PingFang TC',sans-serif;--fd:'Space Grotesk','Noto Sans TC',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+#sky{z-index:1}#gl{z-index:2;touch-action:none}#hud{z-index:3;pointer-events:none}
+.glass{background:rgba(8,10,28,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+.top{position:fixed;left:14px;top:14px;z-index:10;display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-size:.82rem;color:var(--ink);text-decoration:none;background:rgba(8,10,28,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.25s}
+.btn:hover{background:rgba(139,124,246,.35)}.btn.on{background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}
+.panel{position:fixed;right:14px;top:14px;z-index:10;width:270px;padding:14px 16px;max-height:calc(100vh - 120px);overflow:auto}
+.panel::-webkit-scrollbar{width:5px}
+.panel h2{margin:0 0 8px;font-family:var(--fd);font-size:1rem;letter-spacing:.08em}
+.row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);padding:3px 0}.row b{color:#fff;font-weight:500}
+.panel label{display:block;color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin:10px 0 4px}
+.panel input[type=range]{width:100%;accent-color:#8b7cf6}
+.panel select{width:100%;font:inherit;font-size:.8rem;color:#fff;background:rgba(139,124,246,.14);border:1px solid var(--line);border-radius:10px;padding:6px 8px;color-scheme:dark}
+.panel select option{background:#10143a}
+.quest{position:fixed;left:14px;bottom:14px;z-index:10;width:300px;padding:12px 16px;font-size:.82rem}
+.quest h3{margin:0 0 6px;font-size:.78rem;letter-spacing:.2em;color:var(--teal);font-weight:500}
+.quest li{list-style:none;padding:3px 0;color:var(--muted)}.quest li.done{color:#fff}.quest li::before{content:"○ ";color:var(--dim)}.quest li.done::before{content:"● ";color:var(--teal)}
+.quest ul{margin:0;padding:0}
+.fact{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;max-width:min(520px,calc(100% - 700px));padding:10px 18px;font-size:.84rem;color:#dfe6ff;text-align:center;line-height:1.7;transition:opacity .8s;pointer-events:none}
+.help{position:fixed;right:14px;bottom:14px;z-index:10;padding:10px 14px;font-size:.75rem;color:var(--muted);line-height:1.8}
+.help kbd{background:rgba(255,255,255,.1);border-radius:5px;padding:1px 6px;font-family:inherit;color:#fff}
+.cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.55);z-index:5;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.2),rgba(0,0,0,.88) 75%);transition:opacity 1.2s}
+.intro.hide{opacity:0;pointer-events:none}.intro .in{max-width:620px;animation:rise 1.6s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.intro small{color:var(--teal);letter-spacing:.5em;font-size:.72rem}.intro h1{margin:14px 0 12px;font-family:var(--fd);font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.1em;background:linear-gradient(120deg,#fff,#c9d4ff 50%,#9ff3e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:#cfd8ff;line-height:1.95;margin:0 0 26px}.intro .go{font:inherit;font-size:1.05rem;color:#fff;border:0;border-radius:99px;padding:15px 40px;cursor:pointer;background:linear-gradient(120deg,#7c6cf0,#3b9eff 60%,#2dd4bf);box-shadow:0 12px 40px rgba(76,150,245,.45);transition:.3s}.intro .go:hover{transform:translateY(-3px)}
+.intro .sub{margin-top:16px;color:var(--dim);font-size:.78rem;letter-spacing:.1em}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:12;padding:10px 20px;border-radius:99px;font-size:.88rem;background:rgba(8,10,28,.75);border:1px solid var(--line);opacity:0;transition:opacity .5s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1}
+.stick{position:fixed;left:24px;bottom:150px;width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:rgba(8,10,28,.35);z-index:11;display:none;touch-action:none}
+.stick i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(139,124,246,.6)}
+.jump{position:fixed;right:24px;bottom:150px;width:78px;height:78px;border-radius:50%;border:1px solid var(--line);background:rgba(139,124,246,.35);color:#fff;z-index:11;display:none;font:inherit;font-size:.85rem}
+.nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;z-index:60;background:#05061a;color:var(--muted);padding:30px}
+@media(max-width:900px){.panel{width:210px;padding:10px 12px}.quest,.help{display:none}.fact{max-width:calc(100% - 28px);bottom:90px;font-size:.78rem}.stick,.jump{display:block}.row{font-size:.74rem}}
+.q-seg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}.q-seg .q-lab{color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin-right:4px}
+.q-seg button{font:inherit;font-size:.78rem;color:var(--muted);background:rgba(139,124,246,.08);border:1px solid var(--line);border-radius:99px;padding:4px 13px;cursor:pointer}.q-seg button:hover{color:#fff}
+.q-seg button.on{color:#fff;background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}.q-seg .q-desc{flex:1 1 100%;color:var(--dim);font-size:.7rem;line-height:1.6;margin-top:4px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="hud"></canvas><div class="cross"></div>
+<div class="top"><a class="btn" href="firstperson.html">← 第一人稱專區</a><a class="btn" href="index.html">主頁</a><button class="btn" id="bSound">🔇 環境音</button></div>
+<aside class="panel glass">
+  <h2 id="siteName">🌊 海衛一</h2>
+  <label style="margin-top:0">地點</label><div id="spawns" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px"></div>
+  <div class="row"><span>位置</span><b><span id="rLat">—</span>　<span id="rLon">—</span></b></div>
+  <div class="row"><span>海拔</span><b id="rAlt">—</b></div>
+  <div class="row"><span>氣壓</span><b id="rP" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>氣溫</span><b id="rT">—</b></div>
+  <div class="row"><span>地表</span><b id="rLayer" style="text-align:right;max-width:150px">—</b></div>
+  <div class="row"><span>風／輻射</span><b id="rWind" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>重力</span><b id="rG">—</b></div>
+  <div class="row"><span>太陽高度</span><b id="rSun">—</b></div>
+  <div class="row"><span>當地時間</span><b id="rTime">—</b></div>
+  <div class="row"><span>天上的天體</span><b id="rMoons" style="text-align:right;max-width:170px">—</b></div>
+  <label>當地時間（小時）</label><input type="range" id="tloc" min="0" max="24" step=".02" value="12">
+  <label>季節（太陽赤緯）</label><input type="range" id="decl" min="-3" max="3" step=".1" value="0"><div id="declTxt" style="margin:4px 0 0;font-size:.7rem;color:var(--dim)"></div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bFly">🛩 飛行模式 (F)</button><button class="btn" id="bMoon">🔭 看天體 (M)</button><button class="btn" id="bLapse">▶ 快轉時間</button></div>
+</aside>
+<aside class="quest glass"><h3>任務</h3><ul id="qs"><li id="q1">走遍四個地點</li><li id="q2">跳到 6 公尺高</li><li id="q3">在朝向海王星的那面，注視海王星 2 秒</li><li id="q4">走進哈密瓜地形</li></ul></aside>
+<div class="fact glass" id="fact"></div>
+<div class="help glass"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動　<kbd>Shift</kbd> 加速　<kbd>空白</kbd> 跳躍／上升　<kbd>F</kbd> 飛行　<kbd>C</kbd> 下降<br>滑鼠看四周　滾輪 / <kbd>Z</kbd> 拉近　<kbd>M</kbd> 看天體</div>
+<div class="toast" id="toast"></div>
+<div class="stick" id="stick"><i></i></div><button class="btn" id="jumpBtn" style="position:fixed;right:18px;bottom:88px;z-index:9;display:none">⤴ 跳</button>
+<div class="intro" id="intro"><div class="in"><small>FIRST PERSON · TRITON</small><h1>站上海衛一</h1><p>海衛一是被海王星抓來的「偷渡客」：表面溫度只有 38 K，有氮冰間歇泉、哈密瓜般的凹陷地形，天上掛著一顆藍色的海王星。<br>它逆著海王星的自轉方向繞轉。</p><button class="go" id="goBtn">▶ 出發</button><div class="sub">🎧 建議戴耳機 · 可隨時按 ESC 釋放滑鼠</div></div></div>
+<div class="nogl" id="nogl"><div><h2>你的瀏覽器不支援 WebGL</h2><p>3D 場景需要 WebGL。請改用較新的瀏覽器並開啟硬體加速。</p></div></div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/surface.js"></script>
+<script>
+(function(){var U=SURFACE.U,TAU=Math.PI*2,D2R=Math.PI/180;
+
+function mkPlace(R,day,n,lat,lon,H0,yaw,note,extra){var loc=((day/2+((H0*D2R-lon*D2R)/TAU)*day)%day+day)%day;var p={n:n,x:R*lon*D2R,z:-R*lat*D2R,yaw:yaw,note:note,hours:loc,H0:H0};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+
+var R=1353.4e3,xV=900e3,zV=-120e3;
+function capM(z){return U.sm(500e3,900e3,z);}
+function height(x,z,lod){var cap=capM(z),h=(U.fbm(x/60e3,z/60e3,3,3)-.5)*160;
+  var cs=U.cell(x/32e3,z/32e3,5),can=(1-cap)*U.sm(900e3,500e3,x);h+=can*(-170*(1-U.sm(0,.7,cs[0]))+50*U.sm(.15,0,cs[1]-cs[0])+(lod<2000?(U.fbm(x/3e3,z/3e3,2,9)-.5)*40:0));
+  var dv=Math.hypot(x-xV,z-zV)/50e3;if(dv<1.2)h-=900*U.sm(1.1,.8,dv);if(lod<500)h+=(U.fbm(x/200,z/200,3,6)-.5)*5;return h;}
+function color(x,z,h,sl,cs){var cap=capM(z),c=U.mixc([.82,.76,.74],[.95,.9,.86],cap);var cs2=U.cell(x/32e3,z/32e3,5),can=(1-cap)*U.sm(900e3,500e3,x);c=U.mixc(c,[.64,.6,.66],can*.9);c=U.mixc(c,[.55,.58,.66],can*(1-U.sm(0,.7,cs2[0]))*.6);
+  var sk=U.sm(.6,.72,U.fbm(x/140e3,z/3.5e3,2,9))*cap;c=U.mixc(c,[.2,.17,.17],sk*.85);var dv=Math.hypot(x-xV,z-zV)/50e3;if(dv<1.05)c=U.mixc(c,[.45,.4,.42],.6);var dk=1-Math.min(.22,sl*.4);return [c[0]*dk,c[1]*dk,c[2]*dk];}
+function terrainName(x,z){var cap=capM(z),dv=Math.hypot(x-xV,z-zV)/50e3;return dv<1.05?'Leviathan Patera（冰火山口）':(cap>.55?'南極冰帽（氮冰，有深色條紋）':(U.sm(900e3,500e3,x)>.5?'哈密瓜地形（凹陷的冰）':'平坦的氮冰平原'));}
+var GY=[];for(var _i=0;_i<14;_i++)GY.push({x:(U.hash2(_i,1,1)-.5)*500e3,z:(700e3+U.hash2(_i,2,2)*300e3),h:8e3});
+function skyExtra(c,H){var S=H.S;GY.forEach(function(g){var dx=g.x-S.x,dz=g.z-S.z,d=Math.hypot(dx,dz);if(d<800||d>90e3)return;var b=H.pt(dx,0,dz),t=H.pt(dx,g.h,dz),e=H.pt(dx+55e3,g.h,dz);if(!b||!t)return;c.strokeStyle='rgba(40,34,36,.8)';c.lineWidth=Math.max(1.4,3500*H.f/d*.05);c.beginPath();c.moveTo(b[0],b[1]);c.lineTo(t[0],t[1]);c.stroke();if(e){c.strokeStyle='rgba(50,44,46,.45)';c.lineWidth=Math.max(1,c.lineWidth*.7);c.beginPath();c.moveTo(t[0],t[1]);c.lineTo(e[0],e[1]);c.stroke();}});}
+var CFG={id:'triton',name:'海衛一',R:R,g:.779,day:141,decMax:50,decl0:-20,hours0:0,eye:1.7,jumpV:2.8,walk:1.4,flySpeed:50,ext:[500,9e3,160e3,1.2e6],
+ height:height,color:color,terrainName:terrainName,sunAng:.0177,sunGlow:10,sunC:[1,.97,.93],sunI:2.8,ambD:[.07,.075,.09],ambN:[.03,.033,.05],fogD:1e12,fogCol:[0,0,0],detail:.9,
+ sky:{hor:[.04,.05,.09],zen:[.01,.012,.03],night:[.003,.004,.009]},stars:1,starsDay:true,haze:[.5,.55,.8],hazeNight:.15,
+ bodies:[{n:'海王星',dist:354759e3,D:49244e3,lon0:0,col:[.35,.55,1],bands:[{y:.3,h:.07,c:[.9,.95,1],a:.3},{y:.52,h:.08,c:[.15,.25,.7],a:.35},{y:.68,h:.05,c:[.9,.95,1],a:.25}]}],noBodyMsg:'海王星只在朝向它的那半球看得到；這裡是背對海王星的一面。',noBodyText:'無（這一面看不到海王星）',
+ pressure:'約 1.4 Pa（極稀薄的氮氣）',temp:function(){return '約 38 K（−235 °C），已知最冷的表面之一';},windText:'稀薄；風會把噴流物質吹成數百公里的深色條紋',audioG:0,skyExtra:skyExtra,
+ places:[mkPlace(R,141,'南極冰帽與間歇泉',-45,0,-40,Math.PI/2,'氮冰間歇泉把深色物質噴到約 8 公里高，再被風吹成條紋',{}),
+  mkPlace(R,141,'哈密瓜地形',5,10,-45,Math.PI/2,'像哈密瓜皮的凹陷，每個約 30–40 公里寬',{}),
+  mkPlace(R,141,'Leviathan 冰火山口',-5,40,-40,Math.PI,'一座冰火山：噴出的是冰與氮而不是岩漿',{}),
+  mkPlace(R,141,'朝向海王星',0,0,-30,0,'海王星永遠掛在天上同一處，直徑約 8°',{pitch:1.2})],
+ facts:['海衛一繞海王星的方向與海王星自轉相反（逆行），而且軌道傾斜，幾乎可以確定是被捕獲的古老柯伊伯帶天體。','表面溫度只有約 38 K（−235 °C），是太陽系已知最冷的天體表面之一。','旅行者 2 號 1989 年看到它南極冰帽上有深色條紋，是氮冰間歇泉把深色物質噴到約 8 公里高，再被風吹散。','「哈密瓜地形」是一片布滿 30–40 公里寬凹陷的區域，成因未明，可能與冰的對流或融化有關。','海衛一的氮大氣只有地球的約十萬分之一，但風夠強，能把噴流物質吹成數百公里的條紋。','它的軌道正在縮小，約 36 億年後會越過洛希極限，被海王星撕成一圈環。','從海衛一看，太陽的視直徑只有約 0.018°，是一顆很亮的小點；海王星直徑約 8°，永遠掛在同一處。','海衛一的南半球夏季是 165 年一輪的季節，太陽直射點在南北緯約 50° 之間擺盪。']};
+CFG.places[0].x=0;CFG.places[0].z=-R*-45*D2R;CFG.places[2].x=xV-60e3;CFG.places[2].z=zV;
+CFG.quests=[{f:function(){return false;}},{f:function(S){return S.jumpMax>=6;}},{f:function(S,H){return S.look>2&&H.bodies&&H.bodies.some(function(b){return b.fb.alt>1;});}},{f:function(S){return terrainName(S.x,S.z).indexOf('哈密瓜')>=0;}}];
+SURFACE.start(CFG);
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('jumpBtn').style.display='block';
+})();
+</script>
+</body>
+</html>

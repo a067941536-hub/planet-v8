@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="太陽、行星、月球、小行星帶、柯伊伯帶與彗星的形成理論與可信度標籤，以及冷知識。">
+<title>各天體的形成理論 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<link rel="stylesheet" href="cosmos/spacetime.css">
+<meta name="theme-color" content="#060818">
+<style>
+.ev-stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:1000px){.ev-stage{grid-template-columns:1fr}}
+.ev-main{position:relative;aspect-ratio:1/1;max-height:82vh;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#10154a,#04061a 72%);width:100%;margin:0 auto}
+.ev-main canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ev-hud{position:absolute;left:14px;top:12px;z-index:3;font-size:.78rem;color:var(--muted);line-height:1.8;pointer-events:none}.ev-hud b{color:#fff;font-weight:500}
+.ev-big{position:absolute;right:16px;top:10px;z-index:3;text-align:right;pointer-events:none}.ev-big b{display:block;font-family:var(--font-display);font-size:clamp(1.3rem,3vw,2rem);color:#fff}.ev-big span{color:var(--dim);font-size:.72rem;letter-spacing:.14em}
+.ev-card{padding:20px 22px;border-radius:22px}.ev-card h2{margin:0 0 4px;font-size:1.3rem;border:0!important;padding:0!important;font-family:var(--font-display)}.ev-card .sub{color:var(--teal);font-size:.84rem;margin:0 0 10px}
+.ev-card p{color:#d3dbff;line-height:1.95;font-size:.9rem;margin:0 0 10px}.ev-card ul{margin:6px 0 0;padding-left:1.2em;color:var(--muted);font-size:.84rem;line-height:1.9}.ev-card li{margin-bottom:4px}
+.ev-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.ev-badges span{font-size:.68rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.cf-共識{color:#7ee7c0!important;border-color:rgba(126,231,192,.5)!important}.cf-主流假說{color:#9fc0ff!important;border-color:rgba(159,192,255,.5)!important}.cf-有爭議{color:#ffcf8a!important;border-color:rgba(255,207,138,.5)!important}.cf-假說{color:#f3a8ff!important;border-color:rgba(243,168,255,.5)!important}
+.ev-close{margin-top:14px;padding:12px;border-radius:22px}.ev-close canvas{width:100%;aspect-ratio:6/5;display:block;border-radius:14px;background:radial-gradient(circle at 50% 40%,#0d1240,#03051a)}.ev-close .cap{margin:8px 4px 0;color:var(--muted);font-size:.78rem;line-height:1.7;min-height:2.6em}
+.ev-ctl{margin-top:18px;padding:16px 20px;border-radius:22px}.ev-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ev-row input[type=range]{flex:1 1 280px;accent-color:#8b7cf6}
+.ev-axis{position:relative;height:8px;border-radius:8px;background:linear-gradient(90deg,#6a5cf0,#5eead4);opacity:.5;margin:12px 0 4px}.ev-axis i{position:absolute;top:-5px;width:4px;height:18px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff;transform:translateX(-50%)}
+.ev-axislab{display:flex;justify-content:space-between;color:var(--dim);font-size:.68rem}
+.ev-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}.ev-chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(139,124,246,.08);color:var(--muted);border-radius:14px;padding:7px 12px;font:inherit;font-size:.74rem;cursor:pointer;text-align:left;min-width:108px}.ev-chip:hover,.ev-chip.on{color:#fff;border-color:var(--line-strong);background:rgba(139,124,246,.3)}.ev-chip small{display:block;color:var(--dim);font-size:.64rem}
+.ev-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.ev-stat div{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(10,12,40,.4);font-size:.76rem;color:var(--muted)}.ev-stat b{display:block;color:#fff;font-size:1rem;margin-top:2px;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a><a href="firstperson.html" class="menu-item">第一人稱</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item">時空</a><a href="evolution.html" class="menu-item active">演化</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+
+  <div class="crumb"><a href="evolution.html">← 太陽系演化</a><span>/</span><span>各天體的形成理論</span></div>
+  <section class="st-hero">
+    <span class="eyebrow">FORMATION THEORIES</span>
+    <h1><span class="grad-text">各天體是怎麼形成的？</span></h1>
+    <p>每個天體都有好幾種形成理論，有些已是共識，有些仍在激烈爭論。展開卡片可以看每個理論的提出者、內容與可信度標籤，也能一鍵跳到時間軸上對應的事件。</p>
+    <div class="st-note"><b>標籤說明：</b><span class="cf-共識" style="padding:1px 8px;border:1px solid;border-radius:99px">共識</span> 證據很強；<span class="cf-主流假說" style="padding:1px 8px;border:1px solid;border-radius:99px">主流假說</span> 多數研究者接受；<span class="cf-有爭議" style="padding:1px 8px;border:1px solid;border-radius:99px">有爭議</span> 不同證據互相矛盾；<span class="cf-假說" style="padding:1px 8px;border:1px solid;border-radius:99px">假說</span> 尚待檢驗；已被否定的也會標出來。</div>
+  </section>
+  <section>
+    <div class="ev-chips" id="flt" style="flex-wrap:wrap;overflow:visible"></div>
+    <div class="st-cards" id="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));margin-top:14px;align-items:start"></div>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/deco.js"></script>
+
+<script src="cosmos/evo-data.js"></script>
+<script>
+(function(){
+'use strict';
+var E=EVO,B=E.bodies,$=function(i){return document.getElementById(i);};
+var EVB={nebula:['cloud','disk','cai','pebble','gas'],sun:['cloud','disk','now'],merc:['merc'],venus:['venus','venus2'],earth:['moon','earth','life','goe','snow','cam','chic','human'],moon:['moon','maria'],mars:['mars','mars2','marswet'],belt:['belt'],jupiter:['jcore','tack'],saturn:['giants','rings'],uranus:['uranus'],neptune:['nice','triton'],pluto:['pluto'],kuiper:['nice'],comets:['nice','earth']};
+var groups=['全部'];B.forEach(function(b){if(groups.indexOf(b.group)<0)groups.push(b.group);});
+var cur='全部';
+function evT(id){for(var i=0;i<E.events.length;i++)if(E.events[i].id===id)return E.events[i];}
+function draw(){$('grid').innerHTML='';B.forEach(function(b){if(cur!=='全部'&&b.group!==cur)return;var d=document.createElement('details');d.className='glass st-card';d.id=b.id;d.style.padding='16px 18px';
+  var sum='<summary style="cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center"><span style="font-size:1.9rem">'+b.icon+'</span><span style="flex:1"><b style="font-size:1.08rem;color:#fff">'+b.name+'</b><br><span style="color:var(--dim);font-size:.78rem">'+b.line+'</span></span><span class="ev-badges" style="margin:0"><span>'+b.tag+'</span><span>'+b.theory.length+' 個理論</span></span></summary>';
+  var th=b.theory.map(function(t){return '<div style="margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line)"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="color:#fff;font-size:.92rem">'+t[0]+'</b><span class="ev-badges" style="margin:0"><span class="cf-'+t[2]+'">'+t[2]+'</span></span></div><p style="margin:6px 0 0;color:#d3dbff;font-size:.86rem;line-height:1.85">'+t[1]+'</p></div>';}).join('');
+  var tv='<div style="margin-top:14px"><b style="color:var(--teal);font-size:.8rem;letter-spacing:.14em">冷知識</b><ul style="margin:6px 0 0;padding-left:1.2em;color:var(--muted);font-size:.84rem;line-height:1.9">'+b.trivia.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';
+  var lk=(EVB[b.id]||[]).map(function(id){var e=evT(id);return e?'<a class="st-b" style="text-decoration:none;display:inline-block;margin:4px 6px 0 0" href="evolution.html#'+id+'">'+e.icon+' '+e.title+'</a>':'';}).join('');
+  d.innerHTML=sum+th+tv+(lk?'<div style="margin-top:12px"><b style="color:var(--gold);font-size:.8rem;letter-spacing:.14em">在時間軸上看</b><div>'+lk+'</div></div>':'');$('grid').appendChild(d);});
+  if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;setTimeout(function(){t.scrollIntoView({block:'center'});},120);}}}
+groups.forEach(function(g){var b=document.createElement('button');b.className='ev-chip'+(g===cur?' on':'');b.textContent=g;b.onclick=function(){cur=g;[].forEach.call($('flt').children,function(x){x.classList.toggle('on',x===b);});draw();};$('flt').appendChild(b);});
+draw();
+})();
+</script>
+</body>
+</html>

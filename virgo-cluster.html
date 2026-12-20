@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="室女座星系團：距離約 5,400 萬光年、含上千個星系的大型星系團，中心的 M87 是人類拍到第一張黑洞照片的星系。">
+<title>室女座星系團 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<meta name="theme-color" content="#060818">
+<style>
+.gx-wrap{height:clamp(420px,68vh,680px)}
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mem{padding:18px 18px;border-radius:18px;cursor:pointer;transition:.3s var(--ease)}
+.mem:hover,.mem.on{border-color:var(--line-strong)!important;box-shadow:0 0 30px rgba(139,124,246,.25)}
+.mem h3{margin:0 0 4px;font-size:1rem;font-family:var(--font-display)}.mem small{color:var(--teal);letter-spacing:.14em;font-size:.68rem}.mem p{margin:6px 0 0;color:var(--muted);font-size:.84rem;line-height:1.7}
+@media(max-width:860px){.members{grid-template-columns:1fr 1fr}}@media(max-width:520px){.members{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-q-reload>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item active">星球</a><a href="firstperson.html" class="menu-item">第一人稱</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item">時空</a><a href="evolution.html" class="menu-item">演化</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+  <div class="crumb"><a href="SEplanets.html">← 星系地圖</a><span>/</span><span>室女座星系團</span></div>
+
+  <section class="gal-wrap gx-wrap" id="galWrap">
+    <div class="gal-title"><span class="eyebrow">VIRGO CLUSTER · 約 5,400 萬光年</span><h1><span class="grad-text">室女座星系團</span></h1><p>上千個星系的大家庭：中心是巨大的橢圓星系 M87，我們也正被它的引力慢慢拉過去。</p></div>
+    <div class="gal-tools"><button id="tgLab" class="on">標示</button><button id="tgSpin" class="on">自轉</button></div>
+    <canvas id="gal" aria-label="室女座星系團互動模型"></canvas><div id="gtip"></div>
+    <div class="gal-hint">拖曳移動 · 滾輪縮放 · 點選星系</div>
+  </section>
+
+  <section><div class="poi-card glass" id="poiCard"></div></section>
+
+  <section>
+    <div class="section-head"><h2>主要成員</h2><span>Members</span></div>
+    <div class="members" id="members"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>什麼是星系群？</h2><span>Galaxy Group</span></div>
+    <div class="grid-4">
+      <div class="fact glass"><small>距離</small><b>約 5,400 萬光年</b><span>離我們最近的大型星系團。</span></div>
+      <div class="fact glass"><small>成員</small><b>約 1,300–2,000 個</b><span>估計值依計算範圍而異。</span></div>
+      <div class="fact glass"><small>質量</small><b>約 10¹⁵ 倍太陽</b><span>大部分是暗物質與熱氣體。</span></div>
+      <div class="fact glass"><small>所在星座</small><b>室女座・后髮座</b><span>春季夜晚，台灣可以觀測。</span></div>
+    </div>
+    <p class="disclaim" style="margin-top:12px">室女座星系團是離我們最近的大型星系團，是「室女座超星系團」的中心。我們所在的本星系群，正被它的引力慢慢拉向它（稱為「室女座向心流」）。團裡充滿約一千萬度的 X 射線熱氣體，這些熱氣體的質量比所有星系的恆星還多。</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>從我們這裡看過去的距離</h2><span>Distances</span></div>
+    <div class="ladder glass">
+      <p class="cap">以光年表示（單位：百萬光年）。比較成員有多「前後排開」。</p>
+      <div id="dst"></div>
+      <p class="disclaim" style="margin-top:8px">距離為近似值，不同測量方法會略有差異。最遠和最近的成員相差約一倍。</p>
+    </div>
+  </section>
+
+  <section class="tips">
+    <div class="glass-card"><h3>🔭 在台灣怎麼看？</h3><ol>
+      <li>室女座星系團在室女座與后髮座一帶，春季（約 3–6 月）夜晚最容易觀測。<span class="season" id="season"></span></li>
+      <li>用 10 公分左右的望遠鏡，在暗夜裡一個晚上就能看到十幾個明亮的成員。</li>
+      <li>M87、M84、M86 都是亮度夠高的目標；「馬卡良星系鏈」在同一視野裡可以看到一串星系。</li>
+      <li>可以用「星座星空圖」定位室女座。</li></ol></div>
+    <div class="glass-card"><h3>🕳 第一張黑洞照片</h3><p style="color:#d3dbff;margin:0">M87 中心的黑洞約 65 億個太陽質量，史瓦西半徑大約是 130 個天文單位。2019 年 4 月，EHT 公布了它的陰影與光環，是人類第一次「看到」黑洞。</p></div>
+  </section>
+
+  <section><div class="next-gal glass" style="border-style:solid!important"><div class="orb"></div><div><span class="eyebrow">NEXT STOP</span><h3 style="margin-top:8px">下一站：后髮座星系團</h3><p>約 3.2 億光年，暗物質的第一個線索。</p></div><a class="btn primary" href="coma-cluster.html" style="margin-left:auto">前往后髮座星系團 →</a></div></section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script>
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var MEM=[
+ {id:'m87',n:'M87（室女座 A）',tag:'巨橢圓星系・團中心',x:0,y:0,R:44,kind:'ell',inc:30,rot:-25,d:53.5,jet:true,
+  t:'M87 是室女座星系團中心附近的巨大橢圓星系，周圍有約一萬兩千個球狀星團。中心黑洞約 65 億個太陽質量，噴流長約 5,000 光年。2019 年事件視界望遠鏡（EHT）公布它的陰影，是人類拍到的第一張黑洞照片。',kv:[['距離','約 5,350 萬光年'],['中心黑洞','約 65 億倍太陽質量'],['特色','EHT 黑洞照片（2019）']]},
+ {id:'m49',n:'M49（NGC 4472）',tag:'團中最亮的星系',x:-1.45,y:-.55,R:38,kind:'ell',inc:40,rot:40,d:55.9,
+  t:'M49 是室女座星系團裡最亮的橢圓星系，也是人類發現的第一個「團外」的橢圓星系之一（1771 年由梅西耶發現）。它的星光向外延伸很遠，與一個小星系正在互動。',kv:[['距離','約 5,600 萬光年'],['類型','巨橢圓星系'],['發現','梅西耶 1771']]},
+ {id:'m86',n:'M86',tag:'朝我們衝來',x:.95,y:.8,R:26,kind:'ell',inc:50,rot:-10,d:52,
+  t:'M86 與 M84 同在「馬卡良星系鏈」附近。它相對於我們的速度是負的（約每秒 244 公里朝我們靠近），是少數朝我們藍移的團內星系，因為它正落向星系團中心。',kv:[['距離','約 5,200 萬光年'],['特色','藍移（朝我們接近）']]},
+ {id:'m84',n:'M84',tag:'馬卡良星系鏈',x:1.25,y:.55,R:24,kind:'ell',inc:45,rot:20,d:60,
+  t:'M84 是橢圓星系，中心有一個約 10 億太陽質量的黑洞，並向外噴出電波噴流。它與 M86 在天空上相鄰，是馬卡良星系鏈的一部分。',kv:[['距離','約 6,000 萬光年'],['中心黑洞','約 10 億倍太陽質量']]},
+ {id:'m100',n:'M100',tag:'壯麗的螺旋星系',x:-.5,y:1.0,R:30,kind:'spiral2',inc:30,rot:20,d:55,
+  t:'M100 是面向我們的「大設計螺旋星系」，旋臂對稱漂亮，是室女座星系團裡最著名的螺旋星系之一。哈伯曾用它的造父變星來校準宇宙距離尺。',kv:[['距離','約 5,500 萬光年'],['類型','大設計螺旋星系']]},
+ {id:'n4438',n:'NGC 4438（雙眼）',tag:'互動中的星系',x:1.75,y:-.2,R:22,kind:'irr',inc:55,rot:60,d:52,
+  t:'NGC 4438 與 NGC 4435 組成「雙眼」。NGC 4438 的形狀被扭曲，被認為曾與鄰居擦撞，氣體被推出星系外。它說明了星系團裡的星系並不寧靜。',kv:[['距離','約 5,200 萬光年'],['特色','互動、氣體被剝離']]}
+];
+var cv=document.getElementById('gal'),ctx=cv.getContext('2d'),wrap=document.getElementById('galWrap'),W,H,dpr;
+var C={zoom:1,tz:1,px:0,py:0,sel:'m87',hover:null,spin:(window.COSMOS?COSMOS.anim:true),lab:true,bridge:true,t:0,tl:1};
+function rnd(){return Math.random();}function gauss(){return (rnd()+rnd()+rnd()+rnd()-2)/.58;}
+function gen(kind,n){var P=[];for(var i=0;i<n;i++){var k=rnd(),r,th,c,a,s;
+  if(kind==='ell'){r=Math.abs(gauss())*.35;th=rnd()*6.283;c=[255,225,180];a=.2+rnd()*.5;s=.6+rnd();}
+  else if(kind==='irr'){var cc=(i%5)*1.2,x=Math.cos(cc)*.4+gauss()*.22,y=Math.sin(cc)*.3+gauss()*.16;r=Math.hypot(x,y);th=Math.atan2(y,x);c=rnd()<.3?[255,150,205]:[180,205,255];a=.15+rnd()*.5;s=.6+rnd();}
+  else if(kind==='edge'){var u=gauss()*.5,v=gauss()*.07;r=Math.hypot(u,v);th=Math.atan2(v,u);c=rnd()<.25?[255,130,170]:[255,225,190];a=.25+rnd()*.5;s=.6+rnd()*1.1;}
+  else if(k<.15){r=Math.abs(gauss())*.08;th=rnd()*6.283;c=[255,225,170];a=.4+rnd()*.5;s=.7+rnd();}
+  else{var arms=kind==='spiral3'?3:2,pitch=kind==='spiral3'?.3:.2;r=-Math.log(1-rnd()*.95)*.3+.05;if(r>1)r=rnd();th=Math.log(r/.05)/Math.tan(pitch)*.56+Math.floor(rnd()*arms)*(6.283/arms)+gauss()*(.12+r*.09);c=rnd()<.22?[255,150,205]:(r<.22?[255,225,170]:[175,205,255]);a=.2+rnd()*.5;s=.6+rnd()*1.1;}
+  P.push({r:r,th:th,c:c,a:a,s:s,w:1/Math.pow(.14+r,.7)});}return P;}
+MEM.forEach(function(m){m.P=gen(m.kind,Math.round((m.id==='m87'?3000:(m.id==='m49'?2600:1500))*QUALITY.cfg.galaxy));});
+var BR=[];
+function resize(){dpr=QUALITY.dpr();W=wrap.clientWidth;H=wrap.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+function sc(){return Math.min(W,H)*.34*C.zoom;}
+function sp(x,y){return {x:W/2+C.px+x*sc(),y:H/2+C.py-y*sc()};}
+var hits=[];
+function drawG(m,p,Rpx){var ci=Math.cos(m.inc*Math.PI/180),cr=Math.cos(m.rot*Math.PI/180),sr=Math.sin(m.rot*Math.PI/180),spin=C.spin&&!reduce?C.t*.04:0;
+  var gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,Rpx*1.4);gr.addColorStop(0,'rgba(255,235,200,.35)');gr.addColorStop(.4,'rgba(150,140,240,.09)');gr.addColorStop(1,'rgba(80,80,180,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,Rpx*1.4,0,6.283);ctx.fill();
+  ctx.globalCompositeOperation='lighter';var lk='';
+  m.P.forEach(function(q){var th=q.th+spin*q.w,x=Math.cos(th)*q.r*Rpx*1.3,y=Math.sin(th)*q.r*Rpx*1.3*(m.kind==='edge'?1:ci),X=x*cr-y*sr,Y=x*sr+y*cr,key=q.c[0]+','+q.c[1];if(key!==lk){ctx.fillStyle='rgba('+q.c[0]+','+q.c[1]+','+q.c[2]+',.6)';lk=key;}ctx.fillRect(p.x+X,p.y+Y,q.s*Math.max(1,Rpx/50),q.s*Math.max(1,Rpx/50));});
+  ctx.globalCompositeOperation='source-over';
+  if(m.jet){ctx.strokeStyle='rgba(28,14,10,.6)';ctx.lineWidth=Math.max(2,Rpx*.09);ctx.beginPath();ctx.moveTo(p.x-sr*Rpx*.9,p.y+cr*Rpx*.9);ctx.lineTo(p.x+sr*Rpx*.9,p.y-cr*Rpx*.9);ctx.stroke();
+    [-1,1].forEach(function(sg){var lx=p.x+sg*cr*Rpx*2.7,ly=p.y+sg*sr*Rpx*2.7,g=ctx.createRadialGradient(lx,ly,0,lx,ly,Rpx*1.5);g.addColorStop(0,'rgba(120,160,255,.3)');g.addColorStop(1,'rgba(120,160,255,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(lx,ly,Rpx*1.5,0,6.283);ctx.fill();ctx.strokeStyle='rgba(175,205,255,.55)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+sg*cr*Rpx*2.1,p.y+sg*sr*Rpx*2.1);ctx.stroke();});}}
+function frame(t){var dt=Math.min(.05,(t-(frame.t||t))/1000);frame.t=t;if(C.spin)C.t+=dt;C.zoom+=(C.tz-C.zoom)*Math.min(1,dt*7);
+  ctx.clearRect(0,0,W,H);hits=[];
+  if(C.bridge){ctx.save();ctx.globalCompositeOperation='lighter';BR.forEach(function(b){var p=sp(b[0],b[1]);ctx.fillStyle='rgba(130,200,255,'+(b[2]*.55*C.tl)+')';ctx.fillRect(p.x,p.y,1.6,1.6);});ctx.restore();}
+  MEM.forEach(function(m){var pos=sp(m.x,m.y),Rpx=m.R/45*sc()*.55;drawG(m,pos,Rpx);
+    var on=C.sel===m.id,h=C.hover===m.id;hits.push({m:m,x:pos.x,y:pos.y,r:Math.max(18,Rpx*.9)});
+    if(C.lab||on){ctx.strokeStyle=on?'rgba(94,234,212,.95)':(h?'rgba(255,255,255,.85)':'rgba(190,200,255,.4)');ctx.lineWidth=on?1.8:1.1;ctx.beginPath();ctx.arc(pos.x,pos.y,(on?13:9)*(on?1+.15*Math.sin(t/300):1),0,6.283);ctx.stroke();
+      ctx.font='500 12px '+getComputedStyle(document.body).fontFamily;ctx.textAlign='left';ctx.fillStyle=on||h?'#fff':'rgba(215,222,255,.78)';ctx.shadowColor='#000';ctx.shadowBlur=6;ctx.fillText(m.n,pos.x+16,pos.y+4);ctx.shadowBlur=0;}});
+  requestAnimationFrame(frame);}
+var drag=null,tip=document.getElementById('gtip');
+function pick(x,y){var b=null,bd=1e9;hits.forEach(function(h){var d=Math.hypot(h.x-x,h.y-y);if(d<h.r&&d<bd){bd=d;b=h;}});return b;}
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);drag={x:e.offsetX,y:e.offsetY,px:C.px,py:C.py,m:0};});
+cv.addEventListener('pointermove',function(e){if(drag){var dx=e.offsetX-drag.x,dy=e.offsetY-drag.y;drag.m=Math.max(drag.m,Math.abs(dx)+Math.abs(dy));if(drag.m>4){C.px=drag.px+dx;C.py=drag.py+dy;cv.classList.add('drag');tip.style.opacity=0;}return;}
+  var h=pick(e.offsetX,e.offsetY);C.hover=h?h.m.id:null;cv.style.cursor=h?'pointer':'grab';if(h){tip.textContent=h.m.n;tip.style.left=e.offsetX+'px';tip.style.top=e.offsetY+'px';tip.style.opacity=1;}else tip.style.opacity=0;});
+cv.addEventListener('pointerup',function(e){cv.classList.remove('drag');if(drag&&drag.m<=4){var h=pick(e.offsetX,e.offsetY);if(h)setSel(h.m.id);}drag=null;});
+cv.addEventListener('wheel',function(e){e.preventDefault();C.tz=Math.max(.5,Math.min(5,C.tz*(e.deltaY<0?1.12:1/1.12)));},{passive:false});
+cv.addEventListener('dblclick',function(){C.tz=1;C.px=C.py=0;});
+document.getElementById('tgLab').onclick=function(){C.lab=!C.lab;this.classList.toggle('on',C.lab);};
+
+document.getElementById('tgSpin').onclick=function(){C.spin=!C.spin;this.classList.toggle('on',C.spin);};
+if(window.COSMOS){COSMOS.onAnim(function(v){C.spin=v;document.getElementById('tgSpin').classList.toggle('on',v);});document.getElementById('tgSpin').classList.toggle('on',C.spin);}
+var card=document.getElementById('poiCard'),mem=document.getElementById('members');
+MEM.forEach(function(m){var d=document.createElement('div');d.className='mem glass';d.dataset.id=m.id;d.innerHTML='<small>'+m.tag+'</small><h3>'+m.n+'</h3><p>'+m.t.slice(0,46)+'…</p>';d.onclick=function(){setSel(m.id);scrollTo({top:wrap.offsetTop-90,behavior:'smooth'});};mem.appendChild(d);});
+function setSel(id){C.sel=id;var m=MEM.filter(function(x){return x.id===id;})[0];mem.querySelectorAll('.mem').forEach(function(d){d.classList.toggle('on',d.dataset.id===id);});
+  card.innerHTML='<h3>'+m.n+' <span class="tag" style="font-size:.72rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--teal);font-family:var(--font)">'+m.tag+'</span></h3><p>'+m.t+'</p><div class="kv">'+m.kv.map(function(k){return '<span>'+k[0]+'：<b>'+k[1]+'</b></span>';}).join('')+'</div>';}
+setSel('m87');
+var dst=document.getElementById('dst'),mx=65;MEM.slice().sort(function(a,b){return a.d-b.d;}).forEach(function(m){var r=document.createElement('div');r.style.cssText='display:grid;grid-template-columns:130px 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:.84rem;color:var(--muted)';r.innerHTML='<span>'+m.n.split(' ')[0]+(m.n.indexOf(' ')>0&&m.id==='n253'?' 253':'')+'</span><div style="height:9px;border-radius:9px;background:rgba(255,255,255,.07)"><i style="display:block;height:100%;width:'+(m.d/mx*100)+'%;border-radius:9px;background:var(--grad)"></i></div><b style="color:#fff;font-weight:500;text-align:right">'+m.d+'</b>';r.style.cursor='pointer';r.onclick=function(){setSel(m.id);};dst.appendChild(r);});
+var mm=new Date().getMonth()+1;document.getElementById('season').textContent=(mm>=3&&mm<=6)?'現在是觀測季':'春季最佳';
+addEventListener('resize',resize);resize();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

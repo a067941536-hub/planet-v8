@@ -83,9 +83,9 @@
             <a href="index.html" class="logo-link"></a>
             <nav class="menu">
                 <a href="index.html" class="menu-item">主頁</a>
-                <a href="SEplanets.html" class="menu-item">星球</a>
+                <a href="SEplanets.html" class="menu-item">星球</a><a href="firstperson.html" class="menu-item">第一人稱</a>
                 <a href="SEother.html" class="menu-item">星座</a>
-                <a href="spacetime.html" class="menu-item">時空</a><a href="SEfortune.html" class="menu-item">神社</a>
+                <a href="spacetime.html" class="menu-item">時空</a><a href="evolution.html" class="menu-item">演化</a><a href="SEfortune.html" class="menu-item">神社</a>
                 <a href="SEabout.html" class="menu-item">關於</a>
             </nav>
         </header>
@@ -133,11 +133,15 @@
                     <div class="g-model"><div class="ic-open"><i></i><b></b><u></u></div></div>
                     <p class="g-sub">孤立的矮星系 · 240 萬光年</p><span class="g-go">進入 →</span>
                 </div>
-                <div class="gcard glass is-locked" aria-disabled="true">
-                    <span class="g-badge">待開發</span>
+                <div class="gcard glass" onclick="location.href='leo-a.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='leo-a.html'}">
                     <h2 class="g-name">獅子座 A</h2>
-                    <div class="g-model"><div class="ic-open locked"><i></i><b></b><u></u></div></div>
-                    <p class="g-sub">Leo A · 250 萬光年</p><span class="g-go">敬請期待</span>
+                    <div class="g-model"><div class="ic-open"><i></i><b></b><u></u></div></div>
+                    <p class="g-sub">Leo A · 260 萬光年</p><span class="g-go">進入 →</span>
+                </div>
+                <div class="gcard glass" onclick="location.href='sextans-a.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='sextans-a.html'}">
+                    <h2 class="g-name">六分儀座 A</h2>
+                    <div class="g-model"><div class="ic-open"><i></i><b></b><u></u></div></div>
+                    <p class="g-sub">Sextans A · 430 萬光年</p><span class="g-go">進入 →</span>
                 </div>
                 <h3 class="gm-head">其他星系群 <small>離我們更遠的星系鄰居</small></h3>
                 <div class="gcard glass" onclick="location.href='m81group.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='m81group.html'}">
@@ -150,41 +154,39 @@
                     <div class="g-model"><div class="grp-open sc"><i></i><i></i><i></i><b></b></div></div>
                     <p class="g-sub">約 1,100 萬光年 · NGC 253</p><span class="g-go">進入 →</span>
                 </div>
+                <div class="gcard glass" onclick="location.href='centaurus-group.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='centaurus-group.html'}">
+                    <h2 class="g-name">半人馬座 A／M83</h2>
+                    <div class="g-model"><div class="grp-open sc"><i></i><i></i><i></i><b></b></div></div>
+                    <p class="g-sub">約 1,200–1,500 萬光年</p><span class="g-go">進入 →</span>
+                </div>
+                <div class="gcard glass" onclick="location.href='virgo-cluster.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='virgo-cluster.html'}">
+                    <h2 class="g-name">室女座星系團</h2>
+                    <div class="g-model"><div class="grp-open sc"><i></i><i></i><i></i><b></b></div></div>
+                    <p class="g-sub">Virgo Cluster · 5,400 萬光年</p><span class="g-go">進入 →</span>
+                </div>
+                <div class="gcard glass" onclick="location.href='coma-cluster.html'" role="link" tabindex="0" onkeydown="if(event.key==='Enter'){location.href='coma-cluster.html'}">
+                    <h2 class="g-name">后髮座星系團</h2>
+                    <div class="g-model"><div class="grp-open sc"><i></i><i></i><i></i><b></b></div></div>
+                    <p class="g-sub">Coma Cluster · 3.2 億光年</p><span class="g-go">進入 →</span>
+                </div>
                 <div class="gcard glass is-locked" aria-disabled="true">
                     <span class="g-badge">待開發</span>
-                    <h2 class="g-name">半人馬座 A／M83</h2>
+                    <h2 class="g-name">拉尼亞凱亞超星系團</h2>
                     <div class="g-model"><div class="grp-open locked"><i></i><i></i><i></i><b></b></div></div>
-                    <p class="g-sub">約 1,200–1,400 萬光年</p><span class="g-go">敬請期待</span>
-                </div>
-                    <p class="g-sub">約 1,100 萬光年 · NGC 253</p><span class="g-go">敬請期待</span>
+                    <p class="g-sub">Laniakea · 5 億光年寬</p><span class="g-go">敬請期待</span>
                 </div>
             </div>
 
-            <a class="journey-banner glass" id="giantBanner" href="jupiter.html">
-                <span class="jb-ico">🪐</span>
-                <span><b>站上木星與天王星（第一人稱）</b><small>漂浮在雲頂上方：大紅斑、閃電、橫躺的季節，也可以潛入雲層</small></span>
-                <span class="jb-go">出發 →</span>
-            </a>
-            <div class="journey-banner glass" id="soonBanner" style="opacity:.62;cursor:default">
-                <span class="jb-ico">⏳</span>
-                <span><b>預告：土星（環與泰坦）、海王星（海衛一）第一人稱</b><small>即將推出，敬請期待</small></span>
-                <span class="jb-go">COMING SOON</span>
-            </div>
+            
+            
             <a class="journey-banner glass" id="exoBanner" href="exoplanets.html">
                 <span class="jb-ico">🪐</span>
                 <span><b>系外行星與宜居帶</b><small>Kepler 發現的類地行星、TRAPPIST-1、比鄰星 b，並比較誰最適合移居</small></span>
                 <span class="jb-go">探索 →</span>
             </a>
-            <a class="journey-banner glass" id="marsBanner" href="mars.html">
-                <span class="jb-ico">🔴</span>
-                <span><b>站上火星（第一人稱）</b><small>蓋爾隕石坑、奧林帕斯山、水手號峽谷，依真實尺度、含火衛一與藍色日落</small></span>
-                <span class="jb-go">出發 →</span>
-            </a>
-            <a class="journey-banner glass" id="moonBanner" href="moon.html">
-                <span class="jb-ico">🌙</span>
-                <span><b>站上月球（第一人稱）</b><small>在靜海基地用 1/6 重力走路、跳躍，抬頭看地球</small></span>
-                <span class="jb-go">出發 →</span>
-            </a>
+            
+            
+            
             <a class="journey-banner glass" id="journeyBanner" href="universe.html">
                 <span class="jb-ico">🔭</span>
                 <span><b>宇宙尺度之旅</b><small>從地球一路縮小到星系團，也能放大看清每一顆行星</small></span>
@@ -385,11 +387,7 @@
             if (!noHash && location.hash !== '#solar') history.pushState(null, '', '#solar');
             document.getElementById('galaxy-menu').style.display = 'none';
             document.getElementById('journeyBanner').style.display = 'none';
-            document.getElementById('moonBanner').style.display = 'none';
-            document.getElementById('marsBanner').style.display = 'none';
             document.getElementById('exoBanner').style.display = 'none';
-            document.getElementById('giantBanner').style.display = 'none';
-            document.getElementById('soonBanner').style.display = 'none';
             document.getElementById('nebBanner').style.display = 'none';
             document.getElementById('solar-detail-grid').style.display = 'block';
         }
@@ -397,11 +395,7 @@
             if (!noHash && location.hash === '#solar') history.back();
             document.getElementById('galaxy-menu').style.display = '';
             document.getElementById('journeyBanner').style.display = '';
-            document.getElementById('moonBanner').style.display = '';
-            document.getElementById('marsBanner').style.display = '';
             document.getElementById('exoBanner').style.display = '';
-            document.getElementById('giantBanner').style.display = '';
-            document.getElementById('soonBanner').style.display = '';
             document.getElementById('nebBanner').style.display = '';
             document.getElementById('solar-detail-grid').style.display = 'none';
         }
@@ -410,5 +404,6 @@
     </script>
 <script src="cosmos/quality.js"></script>
 <script src="cosmos/cosmos.js"></script>
+<script src="cosmos/deco.js"></script>
 </body>
 </html>

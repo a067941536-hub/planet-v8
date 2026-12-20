@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="第一人稱冥王星：站在史普尼克平原與水冰山脈，體驗只有 1/16 的重力、近在眼前的地平線，以及朝向夏隆星那一面的天空。">
+<title>冥王星・第一人稱 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--ink:#e9edff;--muted:#a9b3dc;--dim:#6c78a8;--line:rgba(165,178,255,.22);--teal:#5eead4;--gold:#fde7a5;--font:'Noto Sans TC','Space Grotesk','PingFang TC',sans-serif;--fd:'Space Grotesk','Noto Sans TC',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+#sky{z-index:1}#gl{z-index:2;touch-action:none}#hud{z-index:3;pointer-events:none}
+.glass{background:rgba(8,10,28,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+.top{position:fixed;left:14px;top:14px;z-index:10;display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-size:.82rem;color:var(--ink);text-decoration:none;background:rgba(8,10,28,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.25s}
+.btn:hover{background:rgba(139,124,246,.35)}.btn.on{background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}
+.panel{position:fixed;right:14px;top:14px;z-index:10;width:270px;padding:14px 16px;max-height:calc(100vh - 120px);overflow:auto}
+.panel::-webkit-scrollbar{width:5px}
+.panel h2{margin:0 0 8px;font-family:var(--fd);font-size:1rem;letter-spacing:.08em}
+.row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);padding:3px 0}.row b{color:#fff;font-weight:500}
+.panel label{display:block;color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin:10px 0 4px}
+.panel input[type=range]{width:100%;accent-color:#8b7cf6}
+.panel select{width:100%;font:inherit;font-size:.8rem;color:#fff;background:rgba(139,124,246,.14);border:1px solid var(--line);border-radius:10px;padding:6px 8px;color-scheme:dark}
+.panel select option{background:#10143a}
+.quest{position:fixed;left:14px;bottom:14px;z-index:10;width:300px;padding:12px 16px;font-size:.82rem}
+.quest h3{margin:0 0 6px;font-size:.78rem;letter-spacing:.2em;color:var(--teal);font-weight:500}
+.quest li{list-style:none;padding:3px 0;color:var(--muted)}.quest li.done{color:#fff}.quest li::before{content:"○ ";color:var(--dim)}.quest li.done::before{content:"● ";color:var(--teal)}
+.quest ul{margin:0;padding:0}
+.fact{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;max-width:min(520px,calc(100% - 700px));padding:10px 18px;font-size:.84rem;color:#dfe6ff;text-align:center;line-height:1.7;transition:opacity .8s;pointer-events:none}
+.help{position:fixed;right:14px;bottom:14px;z-index:10;padding:10px 14px;font-size:.75rem;color:var(--muted);line-height:1.8}
+.help kbd{background:rgba(255,255,255,.1);border-radius:5px;padding:1px 6px;font-family:inherit;color:#fff}
+.cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.55);z-index:5;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.2),rgba(0,0,0,.88) 75%);transition:opacity 1.2s}
+.intro.hide{opacity:0;pointer-events:none}.intro .in{max-width:620px;animation:rise 1.6s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.intro small{color:var(--teal);letter-spacing:.5em;font-size:.72rem}.intro h1{margin:14px 0 12px;font-family:var(--fd);font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.1em;background:linear-gradient(120deg,#fff,#c9d4ff 50%,#9ff3e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:#cfd8ff;line-height:1.95;margin:0 0 26px}.intro .go{font:inherit;font-size:1.05rem;color:#fff;border:0;border-radius:99px;padding:15px 40px;cursor:pointer;background:linear-gradient(120deg,#7c6cf0,#3b9eff 60%,#2dd4bf);box-shadow:0 12px 40px rgba(76,150,245,.45);transition:.3s}.intro .go:hover{transform:translateY(-3px)}
+.intro .sub{margin-top:16px;color:var(--dim);font-size:.78rem;letter-spacing:.1em}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:12;padding:10px 20px;border-radius:99px;font-size:.88rem;background:rgba(8,10,28,.75);border:1px solid var(--line);opacity:0;transition:opacity .5s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1}
+.stick{position:fixed;left:24px;bottom:150px;width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:rgba(8,10,28,.35);z-index:11;display:none;touch-action:none}
+.stick i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(139,124,246,.6)}
+.jump{position:fixed;right:24px;bottom:150px;width:78px;height:78px;border-radius:50%;border:1px solid var(--line);background:rgba(139,124,246,.35);color:#fff;z-index:11;display:none;font:inherit;font-size:.85rem}
+.nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;z-index:60;background:#05061a;color:var(--muted);padding:30px}
+@media(max-width:900px){.panel{width:210px;padding:10px 12px}.quest,.help{display:none}.fact{max-width:calc(100% - 28px);bottom:90px;font-size:.78rem}.stick,.jump{display:block}.row{font-size:.74rem}}
+.q-seg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}.q-seg .q-lab{color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin-right:4px}
+.q-seg button{font:inherit;font-size:.78rem;color:var(--muted);background:rgba(139,124,246,.08);border:1px solid var(--line);border-radius:99px;padding:4px 13px;cursor:pointer}.q-seg button:hover{color:#fff}
+.q-seg button.on{color:#fff;background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}.q-seg .q-desc{flex:1 1 100%;color:var(--dim);font-size:.7rem;line-height:1.6;margin-top:4px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="hud"></canvas><div class="cross"></div>
+<div class="top"><a class="btn" href="firstperson.html">← 第一人稱專區</a><a class="btn" href="index.html">主頁</a><button class="btn" id="bSound">🔇 環境音</button></div>
+<aside class="panel glass">
+  <h2 id="siteName">🧊 冥王星</h2>
+  <label style="margin-top:0">地點</label><div id="spawns" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px"></div>
+  <div class="row"><span>位置</span><b><span id="rLat">—</span>　<span id="rLon">—</span></b></div>
+  <div class="row"><span>海拔</span><b id="rAlt">—</b></div>
+  <div class="row"><span>氣壓</span><b id="rP" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>氣溫</span><b id="rT">—</b></div>
+  <div class="row"><span>地表</span><b id="rLayer" style="text-align:right;max-width:150px">—</b></div>
+  <div class="row"><span>風／輻射</span><b id="rWind" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>重力</span><b id="rG">—</b></div>
+  <div class="row"><span>太陽高度</span><b id="rSun">—</b></div>
+  <div class="row"><span>當地時間</span><b id="rTime">—</b></div>
+  <div class="row"><span>天上的天體</span><b id="rMoons" style="text-align:right;max-width:170px">—</b></div>
+  <label>當地時間（小時）</label><input type="range" id="tloc" min="0" max="24" step=".02" value="12">
+  <label>季節（太陽赤緯）</label><input type="range" id="decl" min="-3" max="3" step=".1" value="0"><div id="declTxt" style="margin:4px 0 0;font-size:.7rem;color:var(--dim)"></div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bFly">🛩 飛行模式 (F)</button><button class="btn" id="bMoon">🔭 看天體 (M)</button><button class="btn" id="bLapse">▶ 快轉時間</button></div>
+</aside>
+<aside class="quest glass"><h3>任務</h3><ul id="qs"><li id="q1">走遍四個地點</li><li id="q2">跳到 8 公尺高（地球上約 0.5 公尺）</li><li id="q3">登上海拔 2,000 公尺以上的山脈</li><li id="q4">在朝向夏隆星的那一面，注視夏隆星 2 秒</li></ul></aside>
+<div class="fact glass" id="fact"></div>
+<div class="help glass"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動　<kbd>Shift</kbd> 加速　<kbd>空白</kbd> 跳躍／上升　<kbd>F</kbd> 飛行　<kbd>C</kbd> 下降<br>滑鼠看四周　滾輪 / <kbd>Z</kbd> 拉近　<kbd>M</kbd> 看天體</div>
+<div class="toast" id="toast"></div>
+<div class="stick" id="stick"><i></i></div><button class="btn" id="jumpBtn" style="position:fixed;right:18px;bottom:88px;z-index:9;display:none">⤴ 跳</button>
+<div class="intro" id="intro"><div class="in"><small>FIRST PERSON · PLUTO</small><h1>站上冥王星</h1><p>冥王星很小，所以地平線近得驚人：站在平地上，只能看到約 2 公里外。史普尼克平原是氮冰形成的多邊形平原，旁邊是水冰山脈。<br>可以走路、跳（會跳得很高）或用飛行模式環顧；夏隆星只在朝向它的那半球才看得到。</p><button class="go" id="goBtn">▶ 出發</button><div class="sub">🎧 建議戴耳機 · 可隨時按 ESC 釋放滑鼠</div></div></div>
+<div class="nogl" id="nogl"><div><h2>你的瀏覽器不支援 WebGL</h2><p>3D 場景需要 WebGL。請改用較新的瀏覽器並開啟硬體加速。</p></div></div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/surface.js"></script>
+<script>
+(function(){var U=SURFACE.U,TAU=Math.PI*2,D2R=Math.PI/180;
+
+function mkPlace(R,day,n,lat,lon,H0,yaw,note,extra){var loc=((day/2+((H0*D2R-lon*D2R)/TAU)*day)%day+day)%day;var p={n:n,x:R*lon*D2R,z:-R*lat*D2R,yaw:yaw,note:note,hours:loc,H0:H0};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+
+var R=1188.3e3,xS=R*178*D2R,zS=-R*20*D2R;
+function plan(x,z){var dx=x-xS,dz=z-zS,d=Math.hypot(dx,dz),w=U.fbm(x/150e3,z/150e3,3,3)-.5;return {d:d,dd:d+w*180e3,dx:dx,dz:dz};}
+function masks(x,z){var p=plan(x,z),dn=Math.max(p.d,1),pl=U.sm(560e3,480e3,p.dd),west=U.sm(.1,-.55,p.dx/dn),east=U.sm(-.1,.45,p.dx/dn);return {p:p,pl:pl,mt:U.sm(470e3,520e3,p.dd)*(1-U.sm(620e3,760e3,p.dd))*west,bl:U.sm(500e3,580e3,p.dd)*(1-U.sm(1000e3,1250e3,p.dd))*east};}
+function height(x,z,lod){var M=masks(x,z),h=-3500*M.pl+(U.fbm(x/300e3,z/300e3,3,11)-.5)*900;
+  if(M.pl>.02){var c=U.cell(x/22e3,z/22e3,5);h+=M.pl*((1-U.sm(0,.6,c[0]))*8-U.sm(.12,0,c[1]-c[0])*26);if(lod<400)h+=M.pl*(U.fbm(x/900,z/900,3,2)-.5)*3;}
+  if(M.mt>.001){h+=M.mt*(U.ridge(x/38e3,z/38e3,lod<3000?5:3,21)*4600+U.fbm(x/9e3,z/9e3,2,4)*500);}
+  if(M.bl>.001){var wob=(U.fbm(x/60e3,z/60e3,2,8)-.5)*7000,s=Math.abs(Math.sin((z+wob)/2400*Math.PI));h+=M.bl*Math.pow(s,.6)*420*(.5+U.fbm(x/20e3,z/20e3,2,9));}
+  var rest=1-M.pl;if(rest>.01){var cr=U.craters(x,z,24e3,31,.55,.42,.17);if(lod<3000)cr+=U.craters(x,z,6e3,37,.5,.4,.17)*.8;if(lod<600)cr+=U.craters(x,z,1.4e3,43,.5,.4,.16)*.7;h+=rest*(cr+(U.fbm(x/20e3,z/20e3,3,15)-.5)*700);}
+  return h;}
+function color(x,z,h,sl,cs){var M=masks(x,z),c=[.3,.13,.09],cc=U.cell(x/22e3,z/22e3,5),edge=U.sm(.14,0,cc[1]-cc[0]),ice=U.mixc([.93,.89,.82],[.88,.76,.7],U.fbm(x/80e3,z/80e3,2,3));ice=U.mixc(ice,[.52,.38,.3],edge*.8);c=U.mixc(c,ice,M.pl);
+  c=U.mixc(c,U.mixc([.62,.52,.46],[.86,.87,.9],U.sm(-500,3500,h)),M.mt);c=U.mixc(c,U.mixc([.88,.82,.62],[.95,.93,.85],U.sm(100,400,h)),M.bl);
+  var dk=1-Math.min(.35,sl*.55);return [c[0]*dk,c[1]*dk,c[2]*dk];}
+function terrainName(x,z){var M=masks(x,z);return M.pl>.5?'史普尼克平原（氮冰）':(M.mt>.35?'水冰山脈':(M.bl>.35?'刀鋒地形（甲烷冰）':'暗紅色起伏平原'));}
+var CFG={id:'pluto',name:'冥王星',R:R,g:.62,day:153.3,decMax:57.5,decl0:5,hours0:0,eye:1.7,jumpV:3.2,walk:1.4,flySpeed:70,ext:[500,9e3,160e3,1.6e6],
+ height:height,color:color,terrainName:terrainName,sunAng:.0135,sunGlow:10,sunC:[1,.97,.92],sunI:2.8,ambD:[.12,.13,.16],ambN:[.002,.002,.003],fogD:900e3,fogCol:[.1,.15,.3],detail:.7,
+ sky:{hor:[.05,.08,.15],zen:[.01,.015,.04],night:[.002,.003,.008]},stars:1,starsDay:true,haze:[.25,.45,.85],hazeNight:.3,
+ bodies:[{n:'夏隆星',dist:19591e3,D:1212e3,lon0:0,col:[.62,.6,.58]}],noBodyMsg:'夏隆星只在朝向它的那半球看得到；史普尼克平原在背對夏隆星的一面。',noBodyText:'無（這一面看不到夏隆星）',
+ pressure:'約 1 Pa（地球的十萬分之一）',temp:function(){return '約 40 K（−233 °C）';},windText:'極稀薄，幾乎無風',audioG:0,
+ places:[mkPlace(R,153.3,'史普尼克平原',20,178,-75,-Math.PI/2,'氮冰平原的西緣；往西約 80 公里外就是 3–4 公里高的水冰山脈',{}),
+  mkPlace(R,153.3,'西緣山脈',20,178,-60,Math.PI/2,'站在山脈上回望平原，比平原高出數公里',{}),
+  mkPlace(R,153.3,'刀鋒地形',20,178,-70,Math.PI/2,'甲烷冰形成的刀鋒狀山脊，高度可達數百公尺',{}),
+  mkPlace(R,153.3,'夏隆星半球',0,0,-40,0,'夏隆星永遠掛在天上同一個位置，直徑約是月亮的 7 倍',{pitch:1.2})],
+ facts:['冥王星半徑只有 1,188 公里，站在平地上地平線只在約 2 公里外；從 100 公里外看，地面會下沉約 4 公里。','冥王星一天約 6.4 個地球日，和夏隆星互相潮汐鎖定：夏隆星永遠掛在天上同一個位置，但只有朝向它的那半球看得到。','史普尼克平原是一大片約 1,000 公里寬的氮冰平原，表面被對流分成約 20–40 公里寬的多邊形，像巨大的熔岩燈。','平原邊緣的水冰山脈高達 3–6 公里；水冰在 40 K 下像岩石一樣堅硬，甚至能「漂」在氮冰上。','刀鋒地形（Tartarus Dorsa）由甲烷冰構成，山脊高約數百公尺、間距約數公里。','冥王星稀薄的氮氣大氣上方有藍色的薄霧層，最高約 200 公里，是新視野號逆光拍到的。','太陽在冥王星上只有地球的約 1/1,560 亮，但仍比滿月亮約 250 倍；太陽看起來只是一個亮點（約 0.0135°）。','新視野號在 2015 年 7 月 14 日飛掠冥王星，最近距離約 12,500 公里。','冥王星的軸傾角約 122.5°，一年約 248 個地球年，季節極端而漫長。']};
+CFG.quests=[{f:function(){return false;}},{f:function(S){return S.jumpMax>=8;}},{f:function(S,H){return H.ground>2000;}},{f:function(S,H){return S.look>2&&H.bodies&&H.bodies.some(function(b){return b.fb.alt>1;});}}];
+SURFACE.start(CFG);
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('jumpBtn').style.display='block';
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="太陽系演化專區：從分子雲塌縮到現在的 46 億年，可自由拖動時間軸，含所有行星的形成理論與冷知識。">
+<title>太陽系演化 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="stylesheet" href="SEstyle.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cosmos/cosmos.css">
+<link rel="stylesheet" href="cosmos/galaxy.css">
+<link rel="stylesheet" href="cosmos/spacetime.css">
+<meta name="theme-color" content="#060818">
+<style>
+.ev-stage{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:1000px){.ev-stage{grid-template-columns:1fr}}
+.ev-main{position:relative;aspect-ratio:1/1;max-height:82vh;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#10154a,#04061a 72%);width:100%;margin:0 auto}
+.ev-main canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ev-hud{position:absolute;left:14px;top:12px;z-index:3;font-size:.78rem;color:var(--muted);line-height:1.8;pointer-events:none}.ev-hud b{color:#fff;font-weight:500}
+.ev-big{position:absolute;right:16px;top:10px;z-index:3;text-align:right;pointer-events:none}.ev-big b{display:block;font-family:var(--font-display);font-size:clamp(1.3rem,3vw,2rem);color:#fff}.ev-big span{color:var(--dim);font-size:.72rem;letter-spacing:.14em}
+.ev-card{padding:20px 22px;border-radius:22px}.ev-card h2{margin:0 0 4px;font-size:1.3rem;border:0!important;padding:0!important;font-family:var(--font-display)}.ev-card .sub{color:var(--teal);font-size:.84rem;margin:0 0 10px}
+.ev-card p{color:#d3dbff;line-height:1.95;font-size:.9rem;margin:0 0 10px}.ev-card ul{margin:6px 0 0;padding-left:1.2em;color:var(--muted);font-size:.84rem;line-height:1.9}.ev-card li{margin-bottom:4px}
+.ev-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.ev-badges span{font-size:.68rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.cf-共識{color:#7ee7c0!important;border-color:rgba(126,231,192,.5)!important}.cf-主流假說{color:#9fc0ff!important;border-color:rgba(159,192,255,.5)!important}.cf-有爭議{color:#ffcf8a!important;border-color:rgba(255,207,138,.5)!important}.cf-假說{color:#f3a8ff!important;border-color:rgba(243,168,255,.5)!important}
+.ev-close{margin-top:14px;padding:12px;border-radius:22px}.ev-close canvas{width:100%;aspect-ratio:6/5;display:block;border-radius:14px;background:radial-gradient(circle at 50% 40%,#0d1240,#03051a)}.ev-close .cap{margin:8px 4px 0;color:var(--muted);font-size:.78rem;line-height:1.7;min-height:2.6em}
+.ev-ctl{margin-top:18px;padding:16px 20px;border-radius:22px}.ev-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ev-row input[type=range]{flex:1 1 280px;accent-color:#8b7cf6}
+.ev-axis{position:relative;height:8px;border-radius:8px;background:linear-gradient(90deg,#6a5cf0,#5eead4);opacity:.5;margin:12px 0 4px}.ev-axis i{position:absolute;top:-5px;width:4px;height:18px;border-radius:3px;background:#fff;box-shadow:0 0 10px #fff;transform:translateX(-50%)}
+.ev-axis s{position:absolute;top:-4px;width:2px;height:16px;background:rgba(255,255,255,.7)}.ev-axislab{display:flex;justify-content:space-between;color:var(--dim);font-size:.68rem}
+.ev-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}.ev-chip{flex:0 0 auto;border:1px solid var(--line);background:rgba(139,124,246,.08);color:var(--muted);border-radius:14px;padding:7px 12px;font:inherit;font-size:.74rem;cursor:pointer;text-align:left;min-width:108px}.ev-chip:hover,.ev-chip.on{color:#fff;border-color:var(--line-strong);background:rgba(139,124,246,.3)}.ev-chip small{display:block;color:var(--dim);font-size:.64rem}
+.ev-stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.ev-stat div{padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:rgba(10,12,40,.4);font-size:.76rem;color:var(--muted)}.ev-stat b{display:block;color:#fff;font-size:1rem;margin-top:2px;font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header class="top-nav">
+  <a href="index.html" class="logo-link"></a>
+  <nav class="menu">
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a><a href="firstperson.html" class="menu-item">第一人稱</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item">時空</a><a href="evolution.html" class="menu-item active">演化</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+  </nav>
+</header>
+<main class="content-area"><div class="main-container">
+
+  <div class="crumb"><a href="evolution.html">太陽系演化</a><span>/</span><span>時間軸動畫</span></div>
+  <section class="st-hero">
+    <span class="eyebrow">SOLAR SYSTEM EVOLUTION</span>
+    <h1><span class="grad-text">太陽系演化：46 億年的故事</span></h1>
+    <p>從一團冷氣體塌縮，到今天的八顆行星，再延伸到約 78 億年後的白矮星：拖動下面的時間軸，或按播放，看太陽系如何一步步長成現在的樣子。每個事件都有它的理論與冷知識，並標示是「共識」、「主流假說」還是「有爭議」。</p>
+    <div class="st-note"><b>怎麼看：</b>左圖是從上方看太陽系（距離用平方根壓縮，才能同時看到水星與海王星）；右邊是這個事件的說明與「近景動畫」。早期事件在時間上很擠，所以時間軸是「一個事件一格」，下方的細條才是真正的線性時間。</div>
+  </section>
+  <section class="ev-stage">
+    <div class="ev-main"><canvas id="mainCv" aria-label="太陽系俯視演化動畫"></canvas><div class="ev-hud" id="hud"></div><div class="ev-big"><b id="bigT">—</b><span id="bigS">距今</span></div></div>
+    <div>
+      <div class="glass ev-card" id="card"></div>
+      <div class="glass ev-close"><canvas id="closeCv" aria-label="事件近景動畫"></canvas><div class="cap" id="closeCap"></div></div>
+    </div>
+  </section>
+  <section class="glass ev-ctl">
+    <div class="ev-row"><button class="st-b" id="bPrev">⏮ 上一個</button><button class="st-b on" id="bPlay">⏸ 暫停</button><button class="st-b" id="bNext">下一個 ⏭</button><button class="st-b" id="bSpd">速度：1×</button><input type="range" id="sl" min="0" max="1000" step="1" value="0" aria-label="時間軸"></div>
+    <div class="ev-axis"><s style="left:37.1%"></s><i id="axMark" style="left:0%"></i></div><div class="ev-axislab" style="position:relative;height:1.3em"><span style="position:absolute;left:0">46 億年前</span><span style="position:absolute;left:37.1%;transform:translateX(-50%)">現在（線性時間，真實比例）</span><span style="position:absolute;right:0">78 億年後</span></div>
+    <div class="ev-chips" id="chips"></div>
+    <div class="ev-stat" id="stat"></div>
+  </section>
+  <section>
+    <div class="section-head"><h2>繼續深入</h2><span>Explore More</span></div>
+    <div class="st-hub">
+      <a class="hub-card glass" href="evolution-bodies.html" style="--glow:rgba(255,190,120,.25)"><div class="ic">🪐</div><h2>各天體的形成理論</h2><div class="tags"><span>太陽</span><span>8 大行星</span><span>衛星</span><span>小天體</span></div><p>每顆行星、月球、小行星帶、柯伊伯帶與彗星，各有哪些形成理論？哪些是共識、哪些仍在爭論。</p><span class="go">進入 →</span></a>
+      <a class="hub-card glass" href="evolution-trivia.html" style="--glow:rgba(94,234,212,.22)"><div class="ic">🧠</div><h2>未解之謎與冷知識</h2><div class="tags"><span>理論之爭</span><span>冷知識牆</span><span>數字速覽</span></div><p>12 個尚無定論的大問題，以及一整面「很冷但很有趣」的冷知識，可以搜尋。</p><span class="go">進入 →</span></a>
+      <div class="hub-card glass" style="--glow:rgba(120,200,255,.2);opacity:.62;cursor:default"><div class="ic">🪐</div><h2>預告：別的恆星怎麼長出行星？</h2><div class="tags"><span>熱木星</span><span>共振鏈</span><span>超級地球</span></div><p>把太陽系放進銀河系的大背景：多數恆星內側有「超級地球」，我們沒有，為什麼？比較各種行星系統的誕生方式。</p><span class="go" style="color:var(--dim)">待開發・敬請期待</span></div>
+    </div>
+  </section>
+</div></main>
+<footer class="bottom-footer"><div class="footer-grid"><div class="footer-item">DC: <span>yukixiyu</span></div><div class="footer-item">IG: <span>YukixiYu</span></div><div class="footer-item">Gmail: <span>b067941536@gmail.com</span></div></div><p class="footer-note">STAR EXPLORER · 願你在星空下好好放鬆</p></footer>
+</div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/cosmos.js"></script>
+<script src="cosmos/deco.js"></script>
+
+<script src="cosmos/evo-data.js"></script>
+<script>
+(function(){
+'use strict';
+var E=EVO,ev=E.events,N=ev.length,$=function(i){return document.getElementById(i);},TAU=Math.PI*2,rand=(function(){var s=11;return function(){s=(s*16807)%2147483647;return s/2147483647;};})();
+function cl(x,a,b){return x<a?a:(x>b?b:x);}function sm(a,b,x){var t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t);}function lerp(a,b,k){return a+(b-a)*k;}
+function kf(arr,t){if(t>=arr[0][0])return arr[0][1];for(var i=1;i<arr.length;i++){if(t>=arr[i][0]){var a=arr[i-1],b=arr[i];return lerp(a[1],b[1],(a[0]-t)/(a[0]-b[0]));}}return arr[arr.length-1][1];}
+var anim=function(){return !window.COSMOS||COSMOS.anim;};
+/* ---------- 行星參數 ---------- */
+var PL=[
+ {n:'水星',c:'#b8b0a8',r:2.2,full:4.54e9,birth:4.5600e9,a:[[1e10,.387]]},
+ {n:'金星',c:'#f0d9a0',r:3.2,full:4.53e9,birth:4.5600e9,a:[[1e10,.723]]},
+ {n:'地球',c:'#6fb4ff',r:3.4,full:4.45e9,birth:4.5600e9,a:[[1e10,1.0]]},
+ {n:'火星',c:'#ff7e5a',r:2.6,full:4.562e9,birth:4.5668e9,a:[[1e10,1.52]]},
+ {n:'木星',c:'#e8c9a0',r:7,full:4.560e9,birth:4.5665e9,a:[[4.5665e9,3.6],[4.564e9,3.6],[4.5632e9,1.5],[4.5628e9,1.5],[4.561e9,5.0],[4.56e9,5.4],[4.1e9,5.4],[3.8e9,5.2],[0,5.2]]},
+ {n:'土星',c:'#ecd9a2',r:6,full:4.558e9,birth:4.5640e9,a:[[4.564e9,4.6],[4.5634e9,3.0],[4.563e9,2.4],[4.561e9,6.2],[4.56e9,6.8],[4.1e9,8.3],[3.8e9,9.55],[0,9.58]]},
+ {n:'天王星',c:'#8fe6ee',r:4.4,full:4.5e9,birth:4.5600e9,a:[[4.56e9,12.0],[4.1e9,12.5],[3.95e9,17],[3.8e9,19.2],[0,19.2]]},
+ {n:'海王星',c:'#5f86ff',r:4.4,full:4.5e9,birth:4.5600e9,a:[[4.56e9,15.5],[4.1e9,16],[3.95e9,24],[3.8e9,30.1],[0,30.1]]},
+ {n:'冥王星',c:'#d9c2b0',r:1.8,full:4.43e9,birth:4.4300e9,a:[[4.43e9,26],[4.1e9,26],[3.95e9,30],[3.8e9,39.5],[0,39.5]]}
+];
+/* ---------- 粒子 ---------- */
+var q=(window.QUALITY?QUALITY.cfg.part:1);
+var CL=[],i,DS=[],EM=[],CO=[];
+for(i=0;i<Math.round(900*q);i++)CL.push({u:Math.pow(rand(),.7),a:rand()*TAU,z:rand()*2-1,s:.6+rand()*.8});
+for(i=0;i<Math.round(1100*q);i++){var r=Math.exp(lerp(Math.log(.15),Math.log(80),rand())),kind=r<2?0:(r<3.4?1:(r<14?2:(r<30?3:4)));var d=Infinity;
+  if(kind===0)d=lerp(4.55e9,4.50e9,rand());else if(kind===1)d=rand()<.8?lerp(4.56e9,4.54e9,rand()):-1;else if(kind===2)d=lerp(4.5635e9,4.558e9,rand());else if(kind===3)d=rand()<.18?-1:lerp(4.10e9,3.9e9,rand());else d=4.563e9;
+  DS.push({r:r,a:rand()*TAU,k:kind,d:d,b:.35+rand()*.65});}
+for(i=0;i<36;i++)EM.push({a:lerp(.4,3.3,rand()),ang:rand()*TAU,tm:lerp(4.5662e9,4.46e9,Math.pow(rand(),.8)),s:.7+rand()*1.3});
+for(i=0;i<Math.round(70*q);i++)CO.push({a0:rand()*TAU,off:rand(),sp:.2+rand()*.2});
+/* ---------- 時間軸 ---------- */
+var f=0,playing=anim(),spd=1,tvis=0,lastT=0,EPS=3e3;
+function sg(t){return (t<0?-1:1)*(Math.log(Math.abs(t)+EPS)-Math.log(EPS));}function isg(v){return (v<0?-1:1)*(Math.exp(Math.abs(v)+Math.log(EPS))-EPS);}
+function tAt(ff){ff=cl(ff,0,N-1);var i=Math.min(N-2,Math.floor(ff)),fr=ff-i;if(ff>=N-1)return ev[N-1].t;var k=fr*fr*(3-2*fr)*.35+fr*.65;return isg(lerp(sg(ev[i].t),sg(ev[i+1].t),k));}
+function curIdx(ff){return cl(Math.round(ff),0,N-1);}
+/* ---------- 主畫面 ---------- */
+var cv=$('mainCv'),cx=cv.getContext('2d'),W=0,dpr=1;
+function sizeMain(){dpr=(window.QUALITY?QUALITY.dpr():1);W=cv.clientWidth;cv.width=cv.height=Math.round(W*dpr);}
+addEventListener('resize',sizeMain);
+function drawMain(t){
+  var c=cx,w=W,h=W,C=w/2,K=(w*.47)/Math.sqrt(55);c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+  function pr(a){return K*Math.sqrt(a);}
+  var age=4.6e9-t,L=t>4.5685e9?1.6:1/(1+.4*(1-(4.5685e9-t)/4.57e9)),g=t>4.5685e9?0:cl((t-4.5600e9)/(4.5685e9-4.5600e9),0,1);
+  var fut=t<0,D=-t,aS=1,RS=0,wd=false;if(fut){L=D<=5.4e9?1/(1-.4*D/4.57e9):(D<=7.6e9?Math.exp(lerp(Math.log(2.4),Math.log(2700),(D-5.4e9)/2.2e9)):(D<7.78e9?2700:.3));RS=D<=5.4e9?.00465*Math.sqrt(L)*.95:(D<=7.6e9?Math.exp(lerp(Math.log(.0093),Math.log(1.19),(D-5.4e9)/2.2e9)):(D<7.7e9?1.19:(D<7.78e9?1.19*(1-sm(7.7e9,7.78e9,D))+.00005:.00004)));aS=1/(1-.46*sm(7.4e9,7.8e9,D));wd=D>=7.78e9;}
+  // 氣體盤
+  if(g>0){var gr=c.createRadialGradient(C,C,0,C,C,pr(80));gr.addColorStop(0,'rgba(255,190,120,'+(.55*g)+')');gr.addColorStop(.12,'rgba(200,140,255,'+(.22*g)+')');gr.addColorStop(1,'rgba(120,150,255,0)');c.fillStyle=gr;c.beginPath();c.arc(C,C,pr(80),0,TAU);c.fill();}
+  if(t>4.5685e9){ // 分子雲
+    var s=cl((4.60e9-t)/(.0315e9),0,1),es=s*s*(3-2*s),Rc=Math.exp(lerp(Math.log(12000),Math.log(70),es)),Rp=w*.46,sp=.15+es*2.2;
+    var cg=c.createRadialGradient(C,C,0,C,C,Rp);cg.addColorStop(0,'rgba(255,170,110,'+(.15+.5*es)+')');cg.addColorStop(1,'rgba(150,120,255,0)');c.fillStyle=cg;c.beginPath();c.arc(C,C,Rp,0,TAU);c.fill();
+    CL.forEach(function(p){var rau=Rc*p.u,rp=Rp*Math.log10(1+rau)/Math.log10(1+12000),an=p.a+tvis*sp*p.s/(.4+Math.pow(Rc/60,.35)),x=C+Math.cos(an)*rp,y=C+Math.sin(an)*rp*lerp(.98,.98,es);c.fillStyle='rgba('+(190+p.z*40|0)+','+(170+p.z*40|0)+',255,'+(.25+.5*(1-p.u))+')';c.fillRect(x,y,1.6,1.6);});
+    c.fillStyle='rgba(220,225,255,.8)';c.font='12px '+getComputedStyle(document.body).fontFamily;c.textAlign='center';c.fillText('分子雲半徑約 '+(Rc>999?Math.round(Rc).toLocaleString('en-US'):Math.round(Rc))+' AU（對數壓縮）',C,h-14);
+  }
+  // 軌道線
+  c.lineWidth=1;PL.forEach(function(p){if(t>p.birth)return;});
+  var items=[];
+  PL.forEach(function(p){if(t>p.birth)return;var a=kf(p.a,t)*aS;if(fut&&(((p.n==='水星'||p.n==='金星')&&RS>a*.85)||(p.n==='地球'&&D>7.62e9)))return;var grow=sm(p.birth,p.full,t)===0?1:1-sm(p.full,p.birth,t);grow=cl((p.birth-t)/(p.birth-p.full),0,1);var rad=p.r*(.25+.75*grow);
+    c.strokeStyle='rgba(165,178,255,'+(.1+.14*grow)+')';c.beginPath();c.arc(C,C,pr(a),0,TAU);c.stroke();items.push({p:p,a:a,rad:rad,grow:grow});});
+  // 塵與微行星
+  DS.forEach(function(p){var alive=p.d===-1||t>p.d,r=p.r,vis=alive;if(!vis)return;
+    if(p.k===3){if(t<3.9e9&&p.d===-1)r=31+(p.r-15)/15*19;else if(t<4.10e9&&t>3.9e9&&p.d!==-1){} }
+    if(p.k===4&&g<=0)return;if(p.k===3&&t>4.5685e9)return;
+    r*=aS;var fade=p.k<=2?(t>4.5673e9?cl((4.5685e9-t)/.0012e9,0,1):1):1;if(p.k===4)fade*=g;
+    var an=p.a+tvis*2.2/Math.pow(r,1.5)*(p.k===3?1:1),x=C+Math.cos(an)*pr(r),y=C+Math.sin(an)*pr(r);
+    var al=(p.k<=2?(.28+.55*(1-g*.7)):.5)*fade*p.b;c.fillStyle=p.k===3?'rgba(170,215,255,'+al+')':'rgba(235,205,170,'+al+')';c.fillRect(x,y,p.k===3?1.4:1.2,p.k===3?1.4:1.2);});
+  // 行星胚胎
+  if(t<4.5675e9)EM.forEach(function(e){if(t<e.tm)return;var an=e.ang+tvis*2.2/Math.pow(e.a,1.5),x=C+Math.cos(an)*pr(e.a),y=C+Math.sin(an)*pr(e.a);c.fillStyle='rgba(255,225,190,.8)';c.beginPath();c.arc(x,y,e.s,0,TAU);c.fill();var dm=t-e.tm;if(dm<1.2e6){c.strokeStyle='rgba(255,240,200,'+(1-dm/1.2e6)+')';c.beginPath();c.arc(x,y,3+dm/1.2e6*14,0,TAU);c.stroke();}});
+  // 後期重轟炸彗星
+  if(t<4.12e9&&t>3.78e9){var act=sm(4.12e9,4.05e9,t)*(1-sm(3.85e9,3.78e9,t));CO.forEach(function(o){var p=(tvis*o.sp+o.off)%1,r=25*Math.pow(1-p,2)+.9,an=o.a0+p*.9,x=C+Math.cos(an)*pr(r),y=C+Math.sin(an)*pr(r),r2=25*Math.pow(1-Math.max(0,p-.04),2)+.9,an2=o.a0+Math.max(0,p-.04)*.9;c.strokeStyle='rgba(190,230,255,'+(.8*act)+')';c.beginPath();c.moveTo(x,y);c.lineTo(C+Math.cos(an2)*pr(r2),C+Math.sin(an2)*pr(r2));c.stroke();});}
+  // 歐特雲光暈
+  if(t<3.9e9){c.strokeStyle='rgba(165,190,255,'+(.12*sm(3.9e9,3.6e9,t))+')';c.setLineDash([3,8]);c.beginPath();c.arc(C,C,pr(54),0,TAU);c.stroke();c.setLineDash([]);}
+  // 行星
+  items.forEach(function(it){var p=it.p,an=tvis*2.2/Math.pow(it.a,1.5)*(p.n==='水星'?1:1)+p.n.length*1.7,x=C+Math.cos(an)*pr(it.a),y=C+Math.sin(an)*pr(it.a);
+    var gl=c.createRadialGradient(x,y,0,x,y,it.rad*3);gl.addColorStop(0,p.c);gl.addColorStop(1,'rgba(0,0,0,0)');c.globalAlpha=.4;c.fillStyle=gl;c.beginPath();c.arc(x,y,it.rad*3,0,TAU);c.fill();c.globalAlpha=1;c.fillStyle=p.c;c.beginPath();c.arc(x,y,it.rad,0,TAU);c.fill();
+    if(p.n==='地球'&&t<4.51e9){var ma=tvis*7.5;c.fillStyle='#ddd';c.beginPath();c.arc(x+Math.cos(ma)*(it.rad+5),y+Math.sin(ma)*(it.rad+5),1.5,0,TAU);c.fill();}
+    if(it.grow>.4){c.fillStyle='rgba(225,230,255,.75)';c.font='11px '+getComputedStyle(document.body).fontFamily;c.textAlign='left';c.fillText(p.n,x+it.rad+4,y+3);}});
+  // 太陽
+  var sr=(t>4.5685e9?10:7)+4*L,col=t>4.5685e9?'255,160,90':'255,222,140',gm=4,giant=fut&&!wd&&D>5.4e9;
+  if(fut){sr=Math.max(wd?4:9,pr(RS));col=wd?'200,225,255':(giant?'255,120,70':'255,215,130');gm=giant?1.35:4;}
+  var sg2=c.createRadialGradient(C,C,0,C,C,sr*gm);sg2.addColorStop(0,'rgba('+col+',1)');sg2.addColorStop(.25,'rgba('+col+',.6)');sg2.addColorStop(1,'rgba('+col+',0)');c.fillStyle=sg2;c.beginPath();c.arc(C,C,sr*gm,0,TAU);c.fill();c.fillStyle=giant?'rgba(255,150,80,.9)':'#fff6d8';c.beginPath();c.arc(C,C,giant?sr:sr*.6,0,TAU);c.fill();
+  if(wd){var ph=(tvis*.28)%1;c.strokeStyle='rgba(120,230,220,'+(.6*(1-ph))+')';c.lineWidth=7*(1-ph)+1;c.beginPath();c.arc(C,C,pr(2+ph*55),0,TAU);c.stroke();c.strokeStyle='rgba(255,140,200,'+(.3*(1-ph))+')';c.lineWidth=3;c.beginPath();c.arc(C,C,pr(2+ph*55)*.92,0,TAU);c.stroke();c.lineWidth=1;}
+  return {L:L,g:g,items:items,fut:fut,D:D,RS:RS,wd:wd};
+}
+/* ---------- 近景動畫 ---------- */
+var cc=$('closeCv'),cc2=cc.getContext('2d'),CW=0,CH=0;
+function sizeClose(){var d=(window.QUALITY?QUALITY.dpr():1);CW=cc.clientWidth;CH=cc.clientHeight;cc.width=Math.round(CW*d);cc.height=Math.round(CH*d);cc2.setTransform(d,0,0,d,0,0);}
+addEventListener('resize',sizeClose);
+function ball(c,x,y,r,c1,c2){var g=c.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);g.addColorStop(0,c1);g.addColorStop(1,c2);c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();}
+function flash(c,x,y,k){if(k<=0)return;var g=c.createRadialGradient(x,y,0,x,y,40+120*(1-k));g.addColorStop(0,'rgba(255,250,220,'+k+')');g.addColorStop(1,'rgba(255,200,120,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,40+120*(1-k),0,TAU);c.fill();}
+function dots(c,n,fn){for(var i=0;i<n;i++){var p=fn(i);c.fillStyle=p[2];c.fillRect(p[0],p[1],p[3]||1.6,p[3]||1.6);}}
+function txt(c,s,x,y,col,al){c.fillStyle=col||'rgba(225,232,255,.85)';c.font='12px '+getComputedStyle(document.body).fontFamily;c.textAlign=al||'left';c.fillText(s,x,y);}
+function hs(i,s){var x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x);}
+var SCN={};
+var capText='';
+SCN.moon=function(c,w,h,u){var X=w*.5,Y=h*.5,R=40;var tilt=u>.3?sm(.3,.8,u)*23.4*Math.PI/180:0;
+  // 忒伊亞
+  var ap=cl(u/.28,0,1),tx=lerp(w*.06,X+R*.7,ap*ap),ty=lerp(h*.12,Y-R*.7,ap*ap);
+  if(u<.3)ball(c,tx,ty,24,'#e9a07a','#4a2a1a');
+  ball(c,X,Y,R*(u>.3&&u<.4?1.02:1),u<.3?'#6fb4ff':'#7fa8ff','#10264a');
+  c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.moveTo(X-Math.sin(tilt)*(R+16),Y-Math.cos(tilt)*(R+16));c.lineTo(X+Math.sin(tilt)*(R+16),Y+Math.cos(tilt)*(R+16));c.stroke();
+  flash(c,X+R*.7*.7,Y-R*.7*.7,u>.27?cl(1-(u-.27)/.12,0,1):0);
+  if(u>.3){var k=(u-.3)/.7;dots(c,240,function(i){var r0=R*(1.3+2.2*hs(i,1)),an=hs(i,2)*TAU+k*(8+6*hs(i,3))*(1.6-r0/R*.3),ra=lerp(R*1.2+hs(i,4)*R*4*(1-k),R*3.5,sm(.35,.9,k)),al=(1-sm(.5,.95,k))*.9+.1;return [X+Math.cos(an)*ra*(.9+.1*hs(i,5)),Y+Math.sin(an)*ra*.9,'rgba(255,'+(190+hs(i,6)*50|0)+',150,'+al+')',1.6];});
+    var mr=sm(.45,.85,k)*11,md=R*lerp(3.5,4.6,sm(.8,1,k)),ma=k*14;if(mr>.5)ball(c,X+Math.cos(ma)*md,Y+Math.sin(ma)*md*.9,mr,'#eee','#555');}
+  var day=u<.3?'—':(u<.6?'約 5 小時':'約 5 → 6 小時（之後越來越長）');capText=u<.28?'忒伊亞（約火星大小）以斜角接近年輕的地球。':(u<.45?'撞擊！大量熔融岩石被拋入軌道。':(u<.8?'碎屑在軌道上聚集，月球在數個月到上百年內成形。':'月球開始遠離（現在每年約 3.8 公分），地球自轉逐漸變慢。'))+'　地球一天：'+day+'。軸傾：'+(tilt*180/Math.PI).toFixed(1)+'°（示意，不依比例）';};
+SCN.uranus=function(c,w,h,u){var X=w*.5,Y=h*.5,R=44,th=u>.25?sm(.25,.6,u)*97.77*Math.PI/180:0;
+  var ap=cl(u/.25,0,1);if(u<.3)ball(c,lerp(w*.95,X+R,ap*ap),lerp(h*.12,Y-R*.5,ap*ap),20,'#d9d2c0','#403a30');
+  ball(c,X,Y,R,'#a6f0f5','#206a78');c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;c.beginPath();c.moveTo(X-Math.sin(th)*(R+34),Y-Math.cos(th)*(R+34));c.lineTo(X+Math.sin(th)*(R+34),Y+Math.cos(th)*(R+34));c.stroke();c.lineWidth=1;
+  c.save();c.translate(X,Y);c.rotate(-th);c.strokeStyle='rgba(205,225,235,.55)';[R*1.7,R*1.95,R*2.2].forEach(function(r){c.beginPath();c.ellipse(0,0,r,r*.28,0,0,TAU);c.stroke();});if(u>.55)dots(c,30,function(i){var an=i*.9+u*3;return [Math.cos(an)*R*2.5,Math.sin(an)*R*.7,'rgba(220,235,245,.8)',2.4];});c.restore();
+  flash(c,X+R*.9,Y-R*.4,u>.25?cl(1-(u-.25)/.15,0,1):0);txt(c,'自轉軸傾角 '+(th*180/Math.PI).toFixed(1)+'°',10,18);capText='一次巨大撞擊（或兩次）把天王星的自轉軸「撞倒」，剩下的碎屑盤後來形成躺著的環與衛星（也有人提出是大衛星的重力力矩慢慢翻過去的）。';};
+SCN.triton=function(c,w,h,u){var NX=w*.3,NY=h*.55;ball(c,NX,NY,36,'#6f95ff','#17286a');var k=u,bx,by;
+  var bx0=lerp(w*1.05,NX+60,Math.min(1,k/.45)),by0=lerp(h*.15,NY+60,Math.min(1,k/.45)),ph=k*40;
+  if(k<.5){var ax=bx0+Math.cos(ph)*12,ay=by0+Math.sin(ph)*12,bx2=bx0-Math.cos(ph)*12,by2=by0-Math.sin(ph)*12;ball(c,ax,ay,8,'#ddd','#665');ball(c,bx2,by2,7,'#d9b88c','#5a4630');}
+  else{var kk=(k-.5)/.5,ex=lerp(NX+60,w*.1,kk*kk),ey=lerp(NY+60,-20,kk*kk);ball(c,ex,ey,7,'#d9b88c','#5a4630');var rr=lerp(150,70,kk),an=-(.8+kk*9),tx=NX+Math.cos(an)*rr,ty=NY+Math.sin(an)*rr*.8;c.strokeStyle='rgba(255,255,255,.3)';c.beginPath();c.ellipse(NX,NY,rr,rr*.8,0,0,TAU);c.stroke();ball(c,tx,ty,8,'#e8ddd0','#6a5f55');txt(c,'崔頓（逆行）',tx+12,ty);}
+  capText='崔頓原本是一對雙小天體的其中一員；接近海王星時雙星被拆散，另一半被甩走，崔頓被留下並進入逆行、傾斜的軌道。';};
+SCN.pluto=function(c,w,h,u){var X=w*.5,Y=h*.5;if(u<.3){var ap=u/.3;ball(c,X,Y,44,'#d9c2b0','#4a3a30');ball(c,lerp(w*.06,X-36,ap*ap),lerp(h*.1,Y-30,ap*ap),22,'#aaa','#333');}else{var k=(u-.3)/.7,an=k*25;flash(c,X-30,Y-30,cl(1-(u-.3)/.1,0,1));var bx=X,by=Y;c.strokeStyle='rgba(255,255,255,.2)';c.beginPath();c.arc(bx,by,66,0,TAU);c.stroke();ball(c,bx-Math.cos(an)*9,by-Math.sin(an)*9,40,'#e3cdbb','#4a3a30');ball(c,bx+Math.cos(an)*70,by+Math.sin(an)*70,20,'#b9b5b0','#3a3835');c.fillStyle='#fff';c.fillRect(bx-2,by-2,4,4);txt(c,'質心（在冥王星外面）',bx+8,by+4);}
+  capText='冥王星與撞擊體的碎屑聚成夏隆星。夏隆星的質量約是冥王星的 12%，所以兩者的質心落在冥王星外面，更像一對雙矮行星，彼此潮汐鎖定。';};
+SCN.mercury=function(c,w,h,u){var X=w*.55,Y=h*.5,ap=cl(u/.3,0,1),k=u>.3?sm(.3,.7,u):0,R=lerp(56,44,k),core=lerp(.5,.78,k);if(u<.34)ball(c,lerp(w*.05,X-R*.9,ap*ap),lerp(h*.15,Y-R*.4,ap*ap),20,'#b0a090','#3a3028');
+  ball(c,X,Y,R,'#a8855a','#3a2a1a');ball(c,X,Y,R*core,'#d7d2c8','#6a6560');flash(c,X-R*.9,Y-R*.4,u>.3?cl(1-(u-.3)/.12,0,1):0);
+  if(u>.3)dots(c,160,function(i){var kk=(u-.3)/.7,an=-.5+hs(i,1)*1.3,d=R+kk*(40+hs(i,2)*180);return [X+Math.cos(an)*d,Y+Math.sin(an)*d*.7,'rgba(210,160,100,'+(1-kk*.7)+')',2];});
+  txt(c,'鐵核占半徑約 '+Math.round(core*100)+'%',10,18);capText='一種假說：撞擊剝掉了水星的岩石地函，剩下相對巨大的鐵核（約占質量的 70%）。但水星表面富含易揮發元素，與猛烈的撞擊矛盾，所以仍有爭議。';};
+SCN.venus=function(c,w,h,u){var X=w*.5,Y=h*.5,R=50;ball(c,X,Y,R,'#f3dca2','#8a6a30');var dir=u<.45?1:-1,sp=u<.45?7:1.2,an=(u<.45?u:(.45+(u-.45)*.35))*TAU*(u<.45?3:1);
+  c.strokeStyle=dir>0?'#7fffd4':'#ff9a7a';c.lineWidth=3;var a0=an;c.beginPath();c.arc(X,Y,R+14,a0,a0+dir*2.2,dir<0);c.stroke();var ex=X+Math.cos(a0+dir*2.2)*(R+14),ey=Y+Math.sin(a0+dir*2.2)*(R+14);c.fillStyle=c.strokeStyle;c.beginPath();c.arc(ex,ey,5,0,TAU);c.fill();c.lineWidth=1;
+  txt(c,u<.45?'早期：和其他行星一樣順行自轉':'今天：逆行，243 天才轉一圈',10,18);txt(c,'公轉一圈：225 天（一天比一年還長）',10,h-12);capText='金星為什麼逆行：可能是大撞擊，也可能是厚大氣的熱潮汐加上核幔摩擦，慢慢把自轉「翻」過去；也許還曾有一顆衛星掉回金星。';};
+SCN.venus2=function(c,w,h,u){var X=w*.5,Y=h*.5,R=52;ball(c,X,Y,R,'#e8b878','#6a3a1a');var k=(u*3)%1,ph=Math.floor(u*3);dots(c,80,function(i){var an=hs(i,1)*TAU,rr=Math.sqrt(hs(i,2))*R*.92,born=hs(i,3);var alive=born<k*.9||ph===0&&born<k;return [X+Math.cos(an)*rr,Y+Math.sin(an)*rr,'rgba(60,30,10,'+(alive?.7:0)+')',3];});
+  if(u>.66){c.fillStyle='rgba(255,120,30,'+(.35*Math.sin((u-.66)*9)*.5+.3)+')';c.beginPath();c.arc(X,Y,R,0,TAU);c.fill();}txt(c,'撞擊坑累積 → 火山重鋪 → 重新歸零',10,18);capText='金星表面的撞擊坑計數顯示整體只有約 3–8 億年。是一次全球火山重鋪，還是持續的局部活動？目前仍在爭論。';};
+SCN.borealis=function(c,w,h,u){var X=w*.5,Y=h*.5,R=58;ball(c,X,Y,R,'#e58a62','#52291a');var ap=cl(u/.25,0,1);if(u<.3)ball(c,lerp(w*.05,X-R*.3,ap*ap),lerp(h*.05,Y-R*.8,ap*ap),20,'#b5a090','#3a3028');
+  var k=u>.25?sm(.25,.6,u):0;c.save();c.beginPath();c.arc(X,Y,R,0,TAU);c.clip();c.fillStyle='rgba(60,25,15,'+(.55*k)+')';c.beginPath();c.ellipse(X,Y-R*.38,R*.9*k,R*.5*k,0,0,TAU);c.fill();c.restore();flash(c,X-R*.2,Y-R*.7,u>.25?cl(1-(u-.25)/.12,0,1):0);txt(c,'北方低地（Borealis 盆地，直徑約 1 萬公里）',10,18);capText='火星北半球低、南半球高。一派認為是單一次超級撞擊挖出的巨大盆地，另一派認為是地函對流造成。';};
+SCN.magnet=function(c,w,h,u){var X=w*.5,Y=h*.5,R=46;ball(c,X,Y,R,'#e58a62','#52291a');var a=1-sm(.2,.65,u);c.strokeStyle='rgba(120,200,255,'+(.7*a)+')';[1.6,2.1,2.7].forEach(function(m){c.beginPath();c.ellipse(X,Y,R*m,R*m*.7,0,0,TAU);c.stroke();});
+  dots(c,60,function(i){var t=((u*2.2+hs(i,1))%1),x=w*1.0-t*(w*(.5+.2*hs(i,2))),y=Y-90+hs(i,3)*180;return [x,y,'rgba(255,230,160,.7)',1.8];});
+  dots(c,50,function(i){var t=((u*1.2+hs(i,4))%1),an=hs(i,5)*TAU;return [X+Math.cos(an)*(R+t*70*(1-a*.8)),Y+Math.sin(an)*(R+t*70*(1-a*.8)),'rgba(160,210,255,'+(.8*(1-t)*(1-a)*1)+')',1.8];});txt(c,a>.5?'有全球磁場：大氣被保護':'磁場消失：太陽風剝蝕大氣',10,18);capText='約 40 億年前火星失去全球磁場，太陽風開始把大氣一點一點剝走（MAVEN 測得現在仍在流失），水不是凍結就是逃逸。';};
+SCN.tack=function(c,w,h,u){var L=36,T=h-26,Wd=w-L-12,H2=T-18;c.strokeStyle='rgba(165,178,255,.3)';c.beginPath();c.moveTo(L,10);c.lineTo(L,T);c.lineTo(w-8,T);c.stroke();for(var a=0;a<=8;a+=2){var y=T-a/8*H2;txt(c,a+' AU',2,y+4,'rgba(165,178,255,.7)');c.strokeStyle='rgba(165,178,255,.12)';c.beginPath();c.moveTo(L,y);c.lineTo(w-8,y);c.stroke();}
+  function line(arr,col,name){c.strokeStyle=col;c.lineWidth=2;c.beginPath();var t0=4.5665e9,t1=4.5590e9,n=80;for(var i=0;i<=n*u;i++){var t=lerp(t0,t1,i/n),x=L+i/n*Wd,y=T-kf(arr,t)/8*H2;if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();c.lineWidth=1;var tc=lerp(t0,t1,u),xc=L+u*Wd,yc=T-kf(arr,tc)/8*H2;ball(c,xc,yc,5,col,col);txt(c,name,xc+8,yc-6,col);}
+  line(PL[4].a,'#ffcf8a','木星');line(PL[5].a,'#9fe0ff','土星');txt(c,'時間 →（約 700 萬年）',L+4,T+16,'rgba(165,178,255,.7)');capText='木星先向內遷移到約 1.5 AU，與土星形成 2:3 共振後兩顆行星一起折返，回到 5 AU 外。這解釋了火星為何這麼小、小行星帶為何混有兩種小行星。';};
+SCN.nice=function(c,w,h,u){var L=36,T=h-26,Wd=w-L-12,H2=T-18,mx=32;c.strokeStyle='rgba(165,178,255,.3)';c.beginPath();c.moveTo(L,10);c.lineTo(L,T);c.lineTo(w-8,T);c.stroke();[0,10,20,30].forEach(function(a){var y=T-a/mx*H2;txt(c,a+' AU',2,y+4,'rgba(165,178,255,.7)');});
+  var t0=4.3e9,t1=3.7e9;c.fillStyle='rgba(255,160,120,.12)';c.fillRect(L+(4.1e9-t0)/(t1-t0)*Wd,10,(4.1e9-3.8e9)/(t0-t1)*-1*Wd*-1,T-10);txt(c,'後期重轟炸',L+(4.1e9-t0)/(t1-t0)*Wd*1+2,24,'rgba(255,190,150,.9)');
+  [[4,'#ffcf8a','木星'],[5,'#9fe0ff','土星'],[6,'#8fe6ee','天王星'],[7,'#5f86ff','海王星']].forEach(function(s){var arr=PL[s[0]+0-0>=0?(s[2]==='木星'?4:(s[2]==='土星'?5:(s[2]==='天王星'?6:7))):4].a;c.strokeStyle=s[1];c.lineWidth=2;c.beginPath();var n=80;for(var i=0;i<=n*u;i++){var t=lerp(t0,t1,i/n),x=L+i/n*Wd,y=T-kf(arr,t)/mx*H2;if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();c.lineWidth=1;var tc=lerp(t0,t1,u);txt(c,s[2],L+u*Wd+6,T-kf(arr,tc)/mx*H2+4,s[1]);});capText='尼斯模型：四顆巨行星一開始排得更緊密；木星與土星越過 1:2 共振後，天王星與海王星被甩向外，推散外面的微行星盤，一部分衝進內太陽系。';};
+SCN.rings=function(c,w,h,u){var X=w*.5,Y=h*.5,R=40;ball(c,X,Y,R,'#ecd9a2','#7a6a40');var k=u;if(k<.45){var rr=lerp(R*3.6,R*1.9,k/.45),an=k*18;ball(c,X+Math.cos(an)*rr,Y+Math.sin(an)*rr*.5,9,'#e8e0d0','#5a5348');c.strokeStyle='rgba(255,255,255,.15)';c.beginPath();c.ellipse(X,Y,rr,rr*.5,0,0,TAU);c.stroke();}
+  else{var kk=(k-.45)/.55;c.strokeStyle='rgba(255,200,150,.3)';c.setLineDash([3,6]);c.beginPath();c.ellipse(X,Y,R*2.1,R*1.05,0,0,TAU);c.stroke();c.setLineDash([]);dots(c,260,function(i){var rr=R*(1.35+hs(i,1)*1.1)*lerp(1.3,1,kk),an=hs(i,2)*TAU+k*(6-rr/R*1.4)*3;return [X+Math.cos(an)*rr,Y+Math.sin(an)*rr*.32,'rgba(240,225,200,'+(.2+.7*kk)+')',1.8];});}
+  txt(c,k<.45?'衛星向內旋近，越過洛希極限':'被潮汐撕碎，碎片攤成環',10,18);capText='一種假說：一顆衛星（Chrysalis）被潮汐撕碎，碎片形成年輕的環。是否真的如此，以及環到底多老，仍在爭論。';};
+SCN.jupiter=function(c,w,h,u){var X=w*.5,Y=h*.5;var core=lerp(8,34,Math.min(1,u/.4)),env=u>.4?lerp(0,92,sm(.4,1,u)):0;if(env>0){ball(c,X,Y,core+env,'#e8c9a0','#6a4a30');}ball(c,X,Y,core,'#7a6a58','#2a2018');
+  var m=u<.4?lerp(1,20,u/.4):lerp(20,318,sm(.4,1,u));txt(c,'質量 ≈ '+Math.round(m)+' 個地球',10,18);txt(c,u<.4?'階段一：長出岩冰核心（約 1 百萬年）':'階段二：吸入氫氦氣體，在盤消失前搶完',10,h-12);capText='核心吸積：先長出約 10–20 倍地球質量的核，再大量吸入氣體。木星在 1 百萬年內就長出 20 倍地球質量的核，是太陽系的第一顆行星。';};
+SCN.growth=function(c,w,h,u){var L=36,T=h-26,Wd=w-L-12,H2=T-18;c.strokeStyle='rgba(165,178,255,.3)';c.beginPath();c.moveTo(L,10);c.lineTo(L,T);c.lineTo(w-8,T);c.stroke();txt(c,'質量（地球＝1）',2,12,'rgba(165,178,255,.7)');var tm=100;
+  function curve(col,name,fn){c.strokeStyle=col;c.lineWidth=2;c.beginPath();var n=80;for(var i=0;i<=n*u;i++){var t=i/n*tm,y=T-fn(t)*H2;if(i===0)c.moveTo(L+i/n*Wd,y);else c.lineTo(L+i/n*Wd,y);}c.stroke();c.lineWidth=1;var tc=u*tm;txt(c,name,L+u*Wd+5,T-fn(tc)*H2,col);}
+  curve('#ff7e5a','火星',function(t){return .11*(1-Math.exp(-t/3));});curve('#6fb4ff','地球',function(t){return 1*(1-Math.exp(-t/28));});curve('#ffcf8a','木星核心',function(t){return Math.min(1,.2*(1-Math.exp(-t/1.5))*5);});
+  c.strokeStyle='rgba(255,255,255,.3)';c.setLineDash([4,5]);var xg=L+4/tm*Wd;c.beginPath();c.moveTo(xg,10);c.lineTo(xg,T);c.stroke();c.setLineDash([]);txt(c,'氣體盤消失（約 3–10 百萬年）',xg+4,22,'rgba(255,255,255,.7)');txt(c,'時間（百萬年）→',L+4,T+16,'rgba(165,178,255,.7)');capText='火星長得比地球快很多（約 200 萬年內定型），卻很早就停了，質量只有地球的 11%，更像是行星胚胎。示意曲線，非精確數據。';};
+SCN.pebble=function(c,w,h,u){var cen=[[.25,.3],[.7,.25],[.5,.6],[.2,.75],[.78,.7],[.45,.2]];dots(c,200,function(i){var ci=cen[i%6],k=sm(.1,.85,u),x=lerp(hs(i,1)*w,ci[0]*w+(hs(i,2)-.5)*30*(1-k),k),y=lerp(hs(i,3)*h,ci[1]*h+(hs(i,4)-.5)*30*(1-k),k);return [x,y,'rgba(235,205,170,.85)',1.8+k*1.2];});cen.forEach(function(ci){var r=sm(.5,1,u)*9;if(r>1)ball(c,ci[0]*w,ci[1]*h,r,'#d8c6aa','#4a3d2c');});txt(c,u<.5?'卵石雲在氣流中聚集':'直接坍縮成數十到上百公里的微行星',10,18);capText='流動不穩定性：卵石在氣體阻力下聚成濃密的團，團的自身重力讓它一口氣坍縮成微行星，跳過了「卵石長不過米大小」的障礙。';};
+SCN.belt=function(c,w,h,u){var X=w*.5,Y=h*.5,s=Math.min(w,h)*.42;c.strokeStyle='rgba(255,255,255,.08)';c.beginPath();c.arc(X,Y,s*.7,0,TAU);c.stroke();dots(c,420,function(i){var r=.52+hs(i,1)*.38,gap=Math.abs(r-.58)<.02||Math.abs(r-.66)<.015||Math.abs(r-.78)<.02;if(gap)r+=.05;var an=hs(i,2)*TAU+u*TAU*(1.2/Math.pow(r*3,1.5))*2;return [X+Math.cos(an)*r*s*1.1,Y+Math.sin(an)*r*s*1.1,'rgba(215,190,160,.7)',1.6];});
+  var ja=-u*1.2+1;ball(c,X+Math.cos(ja)*s*1.12*1.0,Y+Math.sin(ja)*s*1.12,10,'#e8c9a0','#6a4a30');ball(c,X,Y,8,'#ffe9a8','#a86');txt(c,'木星',X+Math.cos(ja)*s*1.12+14,Y+Math.sin(ja)*s*1.12+4);capText='木星的共振把小行星攪動，在某些軌道週期上出現「柯克伍德縫隙」，小行星帶總質量只剩月球的約 3–4%。';};
+SCN.icegiants=SCN.growth;
+function earthBase(c,X,Y,R,key,u){var ocean=key==='earth0'?['#ff7a30','#601000']:(key==='earth3'?['#f4fbff','#9ab5c8']:(key==='earth2'?['#6fb8ff','#16406c']:['#4a96ff','#103a78']));ball(c,X,Y,R,ocean[0],ocean[1]);
+  if(key==='earth0'){c.strokeStyle='rgba(60,10,0,.6)';for(var i=0;i<9;i++){c.beginPath();c.moveTo(X+(hs(i,1)-.5)*R*1.6,Y+(hs(i,2)-.5)*R*1.6);c.lineTo(X+(hs(i,3)-.5)*R*1.6,Y+(hs(i,4)-.5)*R*1.6);c.stroke();}return;}
+  if(key==='earth3')return;c.save();c.beginPath();c.arc(X,Y,R,0,TAU);c.clip();c.fillStyle=key==='earth1'?'#46b070':'#4aa060';for(var j=0;j<(key==='earth1'?3:6);j++){c.beginPath();c.ellipse(X+(hs(j,7)-.5)*R*1.5,Y+(hs(j,8)-.5)*R*1.4,R*(.18+hs(j,9)*.25),R*(.1+hs(j,10)*.16),hs(j,11)*3,0,TAU);c.fill();}c.restore();}
+['earth0','earth1','earth2','earth3','earth4','earth5','earth6'].forEach(function(key){SCN[key]=function(c,w,h,u){var X=w*.5,Y=h*.5,R=56;earthBase(c,X,Y,R,key,u);
+  if(key==='earth0'){var cool=sm(.2,.9,u);c.fillStyle='rgba(60,140,255,'+(.55*cool)+')';c.beginPath();c.arc(X,Y,R,0,TAU);c.fill();capText='撞擊後的地球是一整片岩漿海；冷卻後有了地殼，後來「後期增補」又帶來金、鉑等元素。最古老的礦物（鋯石）約 44 億年。';txt(c,cool<.5?'岩漿海':'冷卻、形成地殼與海洋',10,18);}
+  if(key==='earth1'){dots(c,40,function(i){var an=hs(i,1)*TAU,rr=Math.sqrt(hs(i,2))*R*.9;return [X+Math.cos(an)*rr,Y+Math.sin(an)*rr,'rgba(150,255,170,'+(.4+.4*Math.sin(u*10+i)).toFixed(2)+')',2];});txt(c,'最早的生命證據：約 35–38 億年前',10,18);capText='格陵蘭 Isua 的岩石（約 37 億年）與澳洲約 34.8 億年的疊層石，是目前最常被引用的早期生命證據；更早的證據仍有爭議。';}
+  if(key==='earth2'){dots(c,50,function(i){var t=((u*1.4+hs(i,1))%1);return [X+(hs(i,2)-.5)*R*1.8,Y-R+(1-t)*R*2.4,'rgba(200,240,255,'+(.8*(1-t))+')',3];});txt(c,'氧氣上升（約 24 億年前）',10,18);capText='藍綠菌的光合作用讓氧氣第一次明顯上升，海裡的鐵被氧化沉澱成帶狀鐵層，並引發第一次大規模冰期。';}
+  if(key==='earth3'){txt(c,'雪球地球（約 7.2–6.35 億年前）',10,18);capText='冰一路覆蓋到赤道，直到火山累積的二氧化碳把溫室效應拉回來才解凍；解凍後不久，多細胞動物出現。是否完全冰封仍有爭論。';}
+  if(key==='earth4'){txt(c,'寒武紀大爆發（約 5.4 億年前）',10,18);dots(c,26,function(i){var an=i*1.2+u*2,rr=R*(1.25+.2*hs(i,1));return [X+Math.cos(an)*rr,Y+Math.sin(an)*rr,'rgba(255,200,120,.85)',3];});capText='短時間內，大多數現存動物門都出現了。背後可能有氧氣上升、海洋化學改變與掠食者出現等多種原因。';}
+  if(key==='earth5'){var ap=cl(u/.5,0,1);if(u<.55)ball(c,lerp(w*.05,X+R*.6,ap*ap),lerp(h*.05,Y-R*.4,ap*ap),9,'#ccc','#333');flash(c,X+R*.6,Y-R*.4,u>.5?cl(1-(u-.5)/.3,0,1):0);if(u>.55){c.fillStyle='rgba(30,20,10,'+(.45*sm(.55,.9,u))+')';c.beginPath();c.arc(X,Y,R,0,TAU);c.fill();}txt(c,'希克蘇魯伯撞擊（約 6,600 萬年前）',10,18);capText='直徑約 10 公里的小行星撞上猶加敦半島，形成約 180 公里寬的撞擊坑，引發全球大滅絕，約 75% 的物種消失。';}
+  if(key==='earth6'){var ma=u*TAU*3;ball(c,X+Math.cos(ma)*(R+36),Y+Math.sin(ma)*(R+36)*.6,9,'#eee','#555');txt(c,'今日的地球與月球',10,18);capText='45.7 億歲的太陽系：太陽已走完主序星壽命的一半，亮度比剛誕生時亮約 40%，還在慢慢變亮。人類（約 30 萬年）只佔最後的約 6 秒（以一天計）。';}
+};});
+SCN.moon2=function(c,w,h,u){var X=w*.5,Y=h*.5,R=56;ball(c,X,Y,R,'#cfcfd4','#4a4a50');c.save();c.beginPath();c.arc(X,Y,R,0,TAU);c.clip();c.fillStyle='rgba(50,55,70,'+(.65*sm(.1,.8,u))+')';[[-.3,-.2,.34],[.1,-.35,.28],[-.1,.15,.4],[.35,.1,.2]].forEach(function(m){c.beginPath();c.arc(X+m[0]*R,Y+m[1]*R,m[2]*R,0,TAU);c.fill();});c.restore();txt(c,'熔岩填滿撞擊盆地 → 月海',10,18);capText='月海是被後來的玄武岩熔岩填滿的大型撞擊盆地，主要發生在約 39 億到 30 億年前；月球的背面地殼較厚，幾乎沒有月海。';};
+SCN.cloud=function(c,w,h,u){var X=w*.5,Y=h*.5,k=sm(0,1,u);dots(c,320,function(i){var r0=lerp(.95,.18,k)*Math.min(w,h)*.5*Math.pow(hs(i,1),.6),an=hs(i,2)*TAU+u*(2+k*10)/ (r0/60+.5),sq=lerp(1,.35,k);return [X+Math.cos(an)*r0,Y+Math.sin(an)*r0*sq,'rgba(200,190,255,'+(.3+.5*k)+')',1.8];});ball(c,X,Y,3+k*7,'#ffd8a0','#a05020');txt(c,'塌縮 → 變扁 → 越轉越快',10,18);capText='雲塌縮時因為角動量守恆越轉越快，最後攤成一張扁平的旋轉盤，所以行星幾乎都在同一平面公轉。';};
+SCN.disk=function(c,w,h,u){var X=w*.5,Y=h*.5,s=Math.min(w,h)*.46;dots(c,500,function(i){var r=Math.pow(hs(i,1),.7)*.95+.04,an=hs(i,2)*TAU+u*TAU*2/(r*3+.3);return [X+Math.cos(an)*r*s,Y+Math.sin(an)*r*s*.6,'rgba(255,'+(180+hs(i,3)*60|0)+',140,'+(.7-.5*r)+')',1.6];});ball(c,X,Y,9,'#ffe2a0','#b06020');var sl=(.9+u*.0)*s*.5;c.strokeStyle='rgba(160,220,255,.5)';c.setLineDash([3,5]);c.beginPath();c.ellipse(X,Y,s*.36,s*.36*.6,0,0,TAU);c.stroke();c.setLineDash([]);txt(c,'雪線（約 2.7–5 AU）：線外水凝成冰',X-s*.9,Y+s*.7,'rgba(180,225,255,.9)');capText='旋轉盤內有一條「雪線」，線外的水能凝成冰、固體多得多，所以巨行星的核心能在外側快速長大。';};
+function rsunAU(D){if(D<=5.4e9)return .00465*Math.sqrt(1/(1-.4*Math.max(0,D)/4.57e9))*.95;if(D<=7.6e9)return Math.exp(lerp(Math.log(.0093),Math.log(1.19),(D-5.4e9)/2.2e9));return 1.19;}
+SCN.sunrg=function(c,w,h,u){var L0=44,T=h-26,Wd=w-L0-12,H2=T-18,lo=Math.log(.004),hi=Math.log(2);function y(a){return T-(Math.log(a)-lo)/(hi-lo)*H2;}c.strokeStyle='rgba(165,178,255,.3)';c.beginPath();c.moveTo(L0,10);c.lineTo(L0,T);c.lineTo(w-8,T);c.stroke();
+  [[.387,'水星'],[.723,'金星'],[1,'地球']].forEach(function(o){c.strokeStyle='rgba(165,178,255,.3)';c.setLineDash([3,5]);c.beginPath();c.moveTo(L0,y(o[0]));c.lineTo(w-8,y(o[0]));c.stroke();c.setLineDash([]);txt(c,o[1]+' '+o[0]+' AU',L0+4,y(o[0])-3,'rgba(165,178,255,.8)');});
+  c.strokeStyle='#ffb070';c.lineWidth=2;c.beginPath();for(var i=0;i<=80*u;i++){var D=lerp(0,7.7e9,i/80),x=L0+i/80*Wd,yy=y(rsunAU(D));if(i===0)c.moveTo(x,yy);else c.lineTo(x,yy);}c.stroke();c.lineWidth=1;var Dc=lerp(0,7.7e9,u),xc=L0+u*Wd,rr=rsunAU(Dc),yc=y(rr);ball(c,xc,yc,5,'#ffd090','#ff7030');txt(c,'太陽半徑 ≈ '+(rr<.1?(rr/.00465).toFixed(1)+' 倍':rr.toFixed(2)+' AU'),Math.min(xc+8,w-150),yc-8,'#ffd090');txt(c,'時間：未來 0 → 77 億年（半徑為對數座標）',L0+4,T+16,'rgba(165,178,255,.7)');
+  capText='太陽半徑隨時間增長：約 54 億年後離開主序星，約 76 億年後膨脹到約 1.2 AU，水星與金星的軌道都在裡面，會被吞沒；地球的命運有爭議。';};
+SCN.pn=function(c,w,h,u){var X=w*.5,Y=h*.5;for(var k=0;k<4;k++){var ph=(u*1.6+k*.25)%1,r=10+ph*Math.min(w,h)*.5;c.strokeStyle='rgba(120,230,220,'+(.55*(1-ph))+')';c.lineWidth=6*(1-ph)+1;c.beginPath();c.arc(X,Y,r,0,TAU);c.stroke();c.strokeStyle='rgba(255,140,200,'+(.3*(1-ph))+')';c.lineWidth=3;c.beginPath();c.arc(X,Y,r*.9,0,TAU);c.stroke();}c.lineWidth=1;ball(c,X,Y,5,'#e8f0ff','#8fb0ff');dots(c,90,function(i){var an=hs(i,1)*TAU,ph=(u*1.2+hs(i,2))%1,r=10+ph*Math.min(w,h)*.52;return [X+Math.cos(an)*r,Y+Math.sin(an)*r,'rgba(160,240,230,'+(.8*(1-ph))+')',1.8];});txt(c,'中心：白矮星（約地球大小）',10,18);capText='太陽把外層氣體吹散，被中心的熱核照亮成為行星狀星雲，持續約 1–2 萬年；中心留下一顆約 0.54 倍太陽質量、約地球大小的白矮星，之後冷卻上兆年。';};
+SCN.pangea=function(c,w,h,u){var X=w*.5,Y=h*.5,R=62;ball(c,X,Y,R,'#4a96ff','#103a78');var k=sm(.1,.9,u);c.save();c.beginPath();c.arc(X,Y,R,0,TAU);c.clip();c.fillStyle='#4aa060';[[-.55,-.3,.3,.18],[.5,-.35,.28,.2],[-.5,.4,.26,.16],[.55,.35,.3,.18],[-.05,0,.22,.14]].forEach(function(p,i){var tx=(i-2)*.08,ty=(i%2?.08:-.06),x=lerp(p[0],tx,k),y=lerp(p[1],ty,k);c.beginPath();c.ellipse(X+x*R,Y+y*R,R*p[2]*(1+.5*k),R*p[3]*(1+.5*k),i,0,TAU);c.fill();});c.restore();txt(c,'板塊漂移 → 超大陸',10,18);capText='板塊每年漂移數公分，約 2.5 億年後大陸可能再次聚成一個超大陸；內部會非常乾燥炎熱。';};
+SCN.steam=function(c,w,h,u){var X=w*.5,Y=h*.5,R=60,k=sm(.1,.9,u);ball(c,X,Y,R,'#4a96ff','#103a78');c.fillStyle='rgba(190,120,60,'+(.78*k)+')';c.beginPath();c.arc(X,Y,R,0,TAU);c.fill();dots(c,80,function(i){var t=((u*1.6+hs(i,1))%1),an=hs(i,2)*TAU,r=R*(1+.08+t*.6);return [X+Math.cos(an)*r,Y+Math.sin(an)*r,'rgba(235,240,255,'+(.7*(1-t)*(.3+k))+')',2.4];});txt(c,k<.5?'海洋開始蒸發':'海洋蒸發殆盡，地表極熱',10,18);capText='太陽越來越亮：約 10 億年後越過「濕溫室」臨界點，海水蒸發、氫逃逸；約 35 億年後地表條件類似今天的金星。';};
+SCN.galmerge=function(c,w,h,u){var X=w*.5,Y=h*.5,k=sm(.1,.9,u),d=lerp(.34,.02,k)*w;[[-1,'#bcd0ff'],[1,'#ffd9a0']].forEach(function(g,gi){var cx=X+g[0]*d,cy=Y+g[0]*d*.18;dots(c,160,function(i){var r=Math.pow(hs(i,gi*3+1),.7)*48,an=hs(i,gi*3+2)*TAU+u*3+r*.05,sx=1+k*(hs(i,7)-.2)*1.4;return [cx+Math.cos(an)*r*sx*(gi?1:-1),cy+Math.sin(an)*r*.45*sx*(1+k),g[1],1.7];});ball(c,cx,cy,4,'#fff','#ffd');});txt(c,k<.4?'兩個星系靠近':'潮汐拉出星流、合併',10,18);capText='仙女座星系正在靠近銀河系；舊預測是約 40–50 億年後相撞合併，但 2025 年的新研究認為 100 億年內相撞的機率只有約 50%。就算相撞，恆星彼此相撞的機率也幾乎為零。';};
+SCN.info=function(c,w,h,u,e){ball(c,w*.5,h*.45,46+4*Math.sin(u*TAU),'#8b7cf6','#1a1250');c.font='46px sans-serif';c.textAlign='center';c.fillText(e.icon,w*.5,h*.45+16);capText=e.sub;};
+var SCENEMAP={pangea:'pangea',steam:'steam',venusearth:'steam',galmerge:'galmerge',sunrg:'sunrg',rgtip:'sunrg',massloss:'pn',pn:'pn',mars:'growth',giants:'growth',marswet:'magnet',mars2:'borealis',life:'earth1',earth:'earth0',goe:'earth2',snow:'earth3',cam:'earth4',chic:'earth5',human:'earth6',now:'earth6',cloud:'cloud',disk:'disk',cai:'disk',gas:'disk',pebble:'pebble',jcore:'jupiter',tack:'tack',belt:'belt',merc:'mercury',venus:'venus',moon:'moon',pluto:'pluto',uranus:'uranus',nice:'nice',triton:'triton',maria:'moon2',venus2:'venus2',rings:'rings'};
+/* ---------- UI ---------- */
+function badge(cf){return '<span class="cf-'+cf+'">'+cf+'</span>';}
+var lastIdx=-1;
+function renderCard(i){var e=ev[i];$('card').innerHTML='<div class="ev-badges"><span>'+e.icon+' '+e.tag+'</span>'+badge(e.conf)+'<span>'+E.fmt(e.t)+'</span></div><h2>'+e.title+'</h2><p class="sub">'+e.sub+'</p><p>'+e.text+'</p><ul>'+e.facts.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+  [].forEach.call(document.querySelectorAll('.ev-chip'),function(b,k){b.classList.toggle('on',k===i);if(k===i)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});}
+var ch=$('chips');ev.forEach(function(e,i){var b=document.createElement('button');b.className='ev-chip';b.innerHTML=e.icon+' '+e.title+'<small>'+E.fmt(e.t)+'</small>';b.onclick=function(){f=i;playing=false;ui();};ch.appendChild(b);});
+function ui(){$('bPlay').textContent=playing?'⏸ 暫停':'▶ 播放';$('bPlay').classList.toggle('on',playing);$('sl').value=Math.round(f/(N-1)*1000);}
+$('bPlay').onclick=function(){if(f>=N-1&&!playing)f=0;playing=!playing;ui();};
+$('bPrev').onclick=function(){f=Math.max(0,Math.ceil(f)-1);playing=false;ui();};$('bNext').onclick=function(){f=Math.min(N-1,Math.floor(f)+1);playing=false;ui();};
+var SPD=[.5,1,2,4];$('bSpd').onclick=function(){var k=(SPD.indexOf(spd)+1)%SPD.length;spd=SPD[k];this.textContent='速度：'+spd+'×';};
+$('sl').oninput=function(){f=this.value/1000*(N-1);playing=false;ui();};
+/* ---------- 主迴圈 ---------- */
+var statT=0,cu=0;
+function frame(ts){var dt=Math.min(.05,(ts-lastT)/1000||0);lastT=ts;if(anim())tvis+=dt;
+  if(playing){f+=dt*.32*spd;if(f>=N-1){f=N-1;playing=false;ui();}else $('sl').value=Math.round(f/(N-1)*1000);}
+  var t=tAt(f),idx=curIdx(f);if(idx!==lastIdx){lastIdx=idx;renderCard(idx);}
+  var st=drawMain(t);
+  cu=(cu+dt/9)%1;var e=ev[idx],key=SCENEMAP[e.id]||e.scene||'info',fn=SCN[key]||SCN.info;cc2.clearRect(0,0,CW,CH);capText='';fn(cc2,CW,CH,cu,e);$('closeCap').textContent=capText;
+  $('bigT').textContent=E.fmt(t);$('bigS').textContent=t<0?'未來':'距今';$('axMark').style.left=cl((4.6e9-t)/12.4e9*100,0,100)+'%';
+  statT+=dt;if(statT>.15){statT=0;$('hud').innerHTML='事件 <b>'+(idx+1)+' / '+N+'</b><br>太陽亮度：<b>'+(t>4.5685e9?'原恆星（尚未點燃氫融合）':(st.wd?'白矮星（約 0.3 倍現在）':(st.fut?'約 '+(st.L<10?st.L.toFixed(1):Math.round(st.L).toLocaleString('en-US'))+' 倍現在':(st.L*100).toFixed(0)+'%（現在＝100%）')))+'</b><br>氣體盤：<b>'+(t>4.5685e9?'尚未形成':Math.round(st.g*100)+'%')+'</b>';
+    $('stat').innerHTML='<div>太陽亮度<b>'+(t>4.5685e9?'—':(st.fut?'約 '+(st.L<10?st.L.toFixed(1):Math.round(st.L).toLocaleString('en-US'))+'×':(st.L*100).toFixed(0)+'%'))+'</b></div><div>氣體盤剩餘<b>'+(t>4.5685e9?'—':Math.round(st.g*100)+'%')+'</b></div>'+st.items.filter(function(it){return it.grow>.3;}).map(function(it){return '<div>'+it.p.n+' 軌道<b>'+it.a.toFixed(it.a<10?2:1)+' AU</b></div>';}).join('');}
+  requestAnimationFrame(frame);}
+sizeMain();sizeClose();addEventListener('resize',function(){sizeMain();sizeClose();});var _h=location.hash.slice(1),_k=-1;ev.forEach(function(x,i){if(x.id===_h)_k=i;});if(_k>=0){f=_k;playing=false;}ui();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

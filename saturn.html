@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="第一人稱土星：漂浮在雲頂上方，看寬廣的環、泰坦與北極六邊形，也可以潛入雲層。">
+<title>土星・第一人稱 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--ink:#e9edff;--muted:#a9b3dc;--dim:#6c78a8;--line:rgba(165,178,255,.22);--teal:#5eead4;--gold:#fde7a5;--font:'Noto Sans TC','Space Grotesk','PingFang TC',sans-serif;--fd:'Space Grotesk','Noto Sans TC',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+#sky{z-index:1}#gl{z-index:2;touch-action:none}#hud{z-index:3;pointer-events:none}
+.glass{background:rgba(8,10,28,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+.top{position:fixed;left:14px;top:14px;z-index:10;display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-size:.82rem;color:var(--ink);text-decoration:none;background:rgba(8,10,28,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.25s}
+.btn:hover{background:rgba(139,124,246,.35)}.btn.on{background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}
+.panel{position:fixed;right:14px;top:14px;z-index:10;width:270px;padding:14px 16px;max-height:calc(100vh - 120px);overflow:auto}
+.panel::-webkit-scrollbar{width:5px}
+.panel h2{margin:0 0 8px;font-family:var(--fd);font-size:1rem;letter-spacing:.08em}
+.row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);padding:3px 0}.row b{color:#fff;font-weight:500}
+.panel label{display:block;color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin:10px 0 4px}
+.panel input[type=range]{width:100%;accent-color:#8b7cf6}
+.panel select{width:100%;font:inherit;font-size:.8rem;color:#fff;background:rgba(139,124,246,.14);border:1px solid var(--line);border-radius:10px;padding:6px 8px;color-scheme:dark}
+.panel select option{background:#10143a}
+.quest{position:fixed;left:14px;bottom:14px;z-index:10;width:300px;padding:12px 16px;font-size:.82rem}
+.quest h3{margin:0 0 6px;font-size:.78rem;letter-spacing:.2em;color:var(--teal);font-weight:500}
+.quest li{list-style:none;padding:3px 0;color:var(--muted)}.quest li.done{color:#fff}.quest li::before{content:"○ ";color:var(--dim)}.quest li.done::before{content:"● ";color:var(--teal)}
+.quest ul{margin:0;padding:0}
+.fact{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;max-width:min(520px,calc(100% - 700px));padding:10px 18px;font-size:.84rem;color:#dfe6ff;text-align:center;line-height:1.7;transition:opacity .8s;pointer-events:none}
+.help{position:fixed;right:14px;bottom:14px;z-index:10;padding:10px 14px;font-size:.75rem;color:var(--muted);line-height:1.8}
+.help kbd{background:rgba(255,255,255,.1);border-radius:5px;padding:1px 6px;font-family:inherit;color:#fff}
+.cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.55);z-index:5;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.2),rgba(0,0,0,.88) 75%);transition:opacity 1.2s}
+.intro.hide{opacity:0;pointer-events:none}.intro .in{max-width:620px;animation:rise 1.6s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.intro small{color:var(--teal);letter-spacing:.5em;font-size:.72rem}.intro h1{margin:14px 0 12px;font-family:var(--fd);font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.1em;background:linear-gradient(120deg,#fff,#c9d4ff 50%,#9ff3e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:#cfd8ff;line-height:1.95;margin:0 0 26px}.intro .go{font:inherit;font-size:1.05rem;color:#fff;border:0;border-radius:99px;padding:15px 40px;cursor:pointer;background:linear-gradient(120deg,#7c6cf0,#3b9eff 60%,#2dd4bf);box-shadow:0 12px 40px rgba(76,150,245,.45);transition:.3s}.intro .go:hover{transform:translateY(-3px)}
+.intro .sub{margin-top:16px;color:var(--dim);font-size:.78rem;letter-spacing:.1em}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:12;padding:10px 20px;border-radius:99px;font-size:.88rem;background:rgba(8,10,28,.75);border:1px solid var(--line);opacity:0;transition:opacity .5s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1}
+.stick{position:fixed;left:24px;bottom:150px;width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:rgba(8,10,28,.35);z-index:11;display:none;touch-action:none}
+.stick i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(139,124,246,.6)}
+.jump{position:fixed;right:24px;bottom:150px;width:78px;height:78px;border-radius:50%;border:1px solid var(--line);background:rgba(139,124,246,.35);color:#fff;z-index:11;display:none;font:inherit;font-size:.85rem}
+.nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;z-index:60;background:#05061a;color:var(--muted);padding:30px}
+@media(max-width:900px){.panel{width:210px;padding:10px 12px}.quest,.help{display:none}.fact{max-width:calc(100% - 28px);bottom:90px;font-size:.78rem}.stick,.jump{display:block}.row{font-size:.74rem}}
+.q-seg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}.q-seg .q-lab{color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin-right:4px}
+.q-seg button{font:inherit;font-size:.78rem;color:var(--muted);background:rgba(139,124,246,.08);border:1px solid var(--line);border-radius:99px;padding:4px 13px;cursor:pointer}.q-seg button:hover{color:#fff}
+.q-seg button.on{color:#fff;background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}.q-seg .q-desc{flex:1 1 100%;color:var(--dim);font-size:.7rem;line-height:1.6;margin-top:4px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="hud"></canvas><div class="cross"></div>
+<div class="top"><a class="btn" href="universe.html#saturn">← 宇宙尺度</a><a class="btn" href="index.html">主頁</a><button class="btn" id="bSound">🔇 風聲</button></div>
+<aside class="panel glass">
+  <h2 id="siteName">🪐 土星・雲頂</h2>
+  <label style="margin-top:0">地點</label><div id="spawns" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px"></div>
+  <div class="row"><span>位置</span><b><span id="rLat">—</span>　<span id="rLon">—</span></b></div>
+  <div class="row"><span>高度（雲頂＝0）</span><b id="rAlt">—</b></div>
+  <div class="row"><span>氣壓</span><b id="rP">—</b></div>
+  <div class="row"><span>氣溫</span><b id="rT">—</b></div>
+  <div class="row"><span>所在層</span><b id="rLayer" style="text-align:right;max-width:150px">—</b></div>
+  <div class="row"><span>此緯度的風</span><b id="rWind">—</b></div>
+  <div class="row"><span>重力</span><b id="rG">—</b></div>
+  <div class="row"><span>太陽高度</span><b id="rSun">—</b></div>
+  <div class="row"><span>當地時間</span><b id="rTime">—</b></div>
+  <div class="row"><span>天上的衛星</span><b id="rMoons" style="text-align:right;max-width:150px">—</b></div>
+  <label>高度（km，負值＝潛入雲層）</label><input type="range" id="alt" min="-160" max="120" step=".5" value="20">
+  <label>當地時間</label><input type="range" id="tloc" min="0" max="24" step=".02" value="12">
+  <label>季節（太陽赤緯）</label><input type="range" id="decl" min="-3" max="3" step=".1" value="0"><div id="declTxt" style="margin:4px 0 0;font-size:.7rem;color:var(--dim)"></div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bDive">⬇ 潛入雲層</button><button class="btn" id="bUp">⬆ 升到高空</button><button class="btn" id="bMoon">🌙 看衛星 (M)</button><button class="btn" id="bCruise">🛩 自動巡航</button><button class="btn" id="bLapse">▶ 快轉一天</button></div>
+</aside>
+<aside class="quest glass"><h3>任務</h3><ul id="qs"><li id="q1">找到泰坦等衛星（注視 1.5 秒）</li><li id="q2">在天空看見土星環（注視 3 秒）</li><li id="q3">潛入雲層（高度低於雲頂）</li><li id="q4">飛到北極六邊形（緯度 75° 以上）</li></ul></aside>
+<div class="fact glass" id="fact"></div>
+<div class="help glass"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 飛行　<kbd>Shift</kbd> 加速　<kbd>空白</kbd> 上升　<kbd>C</kbd> 下降<br>滑鼠看四周　滾輪 / <kbd>Z</kbd> 拉近　<kbd>M</kbd> 看衛星</div>
+<div class="toast" id="toast"></div>
+<div class="stick" id="stick"><i></i></div>
+<div class="intro" id="intro"><div class="in"><small>FIRST PERSON · SATURN</small><h1>站上土星（雲頂）</h1><p>土星沒有地面。你搭乘的飛行器漂浮在氨冰雲頂上方；從赤道看，環只是一條細線，從中緯度看，環會佔滿半個天空。<br>也可以飛到北極看六邊形噴流，或潛入雲層。</p><button class="go" id="goBtn">▶ 出發</button><div class="sub">🎧 建議戴耳機 · 可隨時按 ESC 釋放滑鼠</div></div></div>
+<div class="nogl" id="nogl"><div><h2>你的瀏覽器不支援 WebGL</h2><p>3D 場景需要 WebGL。請改用較新的瀏覽器並開啟硬體加速。</p></div></div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/giant.js"></script>
+<script>
+GIANT.start({id:'saturn',name:'土星',R:60268e3,g:10.44,day:10.56,type:2,hours0:5,decl0:3,decMax:26.73,minAlt:3,diveMin:-180,speed:350,sunAng:.0553,ext:[14e3,220e3,3.6e6],fogD:420e3,lightning:false,
+ sunC:[1,.96,.88],sunI:.7,ambD:[.22,.2,.16],ambN:[.008,.008,.012],
+ sky:{hor:[.78,.7,.56],zen:[.3,.4,.58],night:[.008,.01,.02]},deep:[[.9,.82,.64],[.55,.4,.24],[.15,.1,.06]],
+ declNote:function(d){return Math.abs(d)>15?(d>0?'北半球夏季：環的北面被陽光照亮':'南半球夏季：環的南面被陽光照亮'):'接近春分／秋分：環幾乎是邊緣朝向太陽';},
+ places:[{n:'赤道',lat:0,lon:0,alt:25,yaw:1.5708,note:'赤道上空：環幾乎是一條細線橫跨天空'},{n:'北緯 35°',lat:35,lon:0,alt:25,yaw:3.1416,pitch:.3,note:'朝南看：寬廣的環佔滿半個天空'},{n:'南緯 35°',lat:-35,lon:0,alt:25,yaw:0,pitch:.3,note:'朝北看：環在北方天空'},{n:'北極六邊形',lat:78,lon:0,alt:30,yaw:0,pitch:-.12,note:'六邊形噴流環繞著北極，寬約 3 萬公里'}],
+ moons:[{n:'土衛一',a:185539,P:.942,D:396,ph:.4,col:[.8,.8,.82]},{n:'土衛二',a:237948,P:1.370,D:504,ph:1.7,col:[.95,.96,1]},{n:'土衛三',a:294619,P:1.888,D:1062,ph:2.9,col:[.9,.9,.92]},{n:'土衛四',a:377396,P:2.737,D:1123,ph:4.1,col:[.85,.85,.86]},{n:'土衛五',a:527108,P:4.518,D:1527,ph:5.0,col:[.8,.8,.8]},{n:'泰坦（土衛六）',a:1221870,P:15.945,D:5150,ph:.9,col:[.92,.66,.3]},{n:'土衛八',a:3560820,P:79.33,D:1469,ph:2.2,col:[.55,.5,.45]}],
+ rings:[{r:136775,a:0,w:0}],
+ ringBands:[{r0:66900,r1:74510,c:[.55,.5,.45],a:.06},{r0:74658,r1:91975,c:[.62,.58,.52],a:.2},{r0:91975,r1:117507,c:[.94,.88,.74],a:.55},{r0:117507,r1:122200,c:[.3,.28,.25],a:.04},{r0:122200,r1:136775,c:[.88,.82,.7],a:.4},{r0:140100,r1:140500,c:[.9,.86,.75],a:.3}],
+ q:{moon:0,ring:1,dive:2,pole:3},
+ atm:function(h){var P=h>=0?.5*Math.exp(-h/45):.5*Math.exp(-h/70),T=Math.max(82,134*Math.pow(P,.285)),L=P<.15?'高空霧靄':(P<1.2?'氨冰雲層（雲頂）':(P<5?'硫氫化銨雲（推測）':(P<20?'水雲層（推測）':'深層大氣')));return {P:P,T:T,layer:L};},
+ wind:function(l){return 450*Math.exp(-Math.pow(l/22,2))+50*Math.cos(l*Math.PI/14)*Math.exp(-Math.pow(l/60,2));},
+ facts:['土星的平均密度比水還低（約 0.69 g/cm³），理論上能浮在水上；它沒有固體表面。','土星環主要由冰粒組成，寬達約 28 萬公里，卻只有約十幾公尺到上百公尺厚。','從赤道往上看，環幾乎是一條細線；要到中緯度，環才會變成橫跨天空的寬廣光帶。','土星北極有一個六邊形的噴流，寬約 3 萬公里，由卡西尼號拍到，成因仍在研究。','土星赤道附近的風可達約 1,800 公里／小時，是太陽系最快的風之一。','太陽在這裡只有地球的約 1/90 亮；但泰坦看起來有約 0.25°，是我們看月亮的一半大。','卡西尼號在 2017 年 9 月 15 日投入土星大氣，結束了長達 13 年的環繞任務，墜入前一直傳回資料。','有研究估計，土星環的物質正持續落向土星，環可能再維持約一億到數億年。']});
+</script>
+</body>
+</html>

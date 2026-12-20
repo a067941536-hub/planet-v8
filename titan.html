@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="第一人稱泰坦（土衛六）：橘色霧霾下的碳氫沙丘、甲烷湖與山脈，只有 14% 的重力與 1.5 倍的大氣壓。">
+<title>泰坦・第一人稱 — 星宇・探索</title>
+<link rel="icon" type="image/png" href="images/planeticon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<style>
+:root{--ink:#e9edff;--muted:#a9b3dc;--dim:#6c78a8;--line:rgba(165,178,255,.22);--teal:#5eead4;--gold:#fde7a5;--font:'Noto Sans TC','Space Grotesk','PingFang TC',sans-serif;--fd:'Space Grotesk','Noto Sans TC',sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:var(--font);overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block}
+#sky{z-index:1}#gl{z-index:2;touch-action:none}#hud{z-index:3;pointer-events:none}
+.glass{background:rgba(8,10,28,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+.top{position:fixed;left:14px;top:14px;z-index:10;display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-size:.82rem;color:var(--ink);text-decoration:none;background:rgba(8,10,28,.6);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:.25s}
+.btn:hover{background:rgba(139,124,246,.35)}.btn.on{background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}
+.panel{position:fixed;right:14px;top:14px;z-index:10;width:270px;padding:14px 16px;max-height:calc(100vh - 120px);overflow:auto}
+.panel::-webkit-scrollbar{width:5px}
+.panel h2{margin:0 0 8px;font-family:var(--fd);font-size:1rem;letter-spacing:.08em}
+.row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);padding:3px 0}.row b{color:#fff;font-weight:500}
+.panel label{display:block;color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin:10px 0 4px}
+.panel input[type=range]{width:100%;accent-color:#8b7cf6}
+.panel select{width:100%;font:inherit;font-size:.8rem;color:#fff;background:rgba(139,124,246,.14);border:1px solid var(--line);border-radius:10px;padding:6px 8px;color-scheme:dark}
+.panel select option{background:#10143a}
+.quest{position:fixed;left:14px;bottom:14px;z-index:10;width:300px;padding:12px 16px;font-size:.82rem}
+.quest h3{margin:0 0 6px;font-size:.78rem;letter-spacing:.2em;color:var(--teal);font-weight:500}
+.quest li{list-style:none;padding:3px 0;color:var(--muted)}.quest li.done{color:#fff}.quest li::before{content:"○ ";color:var(--dim)}.quest li.done::before{content:"● ";color:var(--teal)}
+.quest ul{margin:0;padding:0}
+.fact{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:10;max-width:min(520px,calc(100% - 700px));padding:10px 18px;font-size:.84rem;color:#dfe6ff;text-align:center;line-height:1.7;transition:opacity .8s;pointer-events:none}
+.help{position:fixed;right:14px;bottom:14px;z-index:10;padding:10px 14px;font-size:.75rem;color:var(--muted);line-height:1.8}
+.help kbd{background:rgba(255,255,255,.1);border-radius:5px;padding:1px 6px;font-family:inherit;color:#fff}
+.cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.55);z-index:5;pointer-events:none}
+.intro{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.2),rgba(0,0,0,.88) 75%);transition:opacity 1.2s}
+.intro.hide{opacity:0;pointer-events:none}.intro .in{max-width:620px;animation:rise 1.6s cubic-bezier(.22,.8,.24,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.intro small{color:var(--teal);letter-spacing:.5em;font-size:.72rem}.intro h1{margin:14px 0 12px;font-family:var(--fd);font-size:clamp(2.2rem,7vw,4rem);letter-spacing:.1em;background:linear-gradient(120deg,#fff,#c9d4ff 50%,#9ff3e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:#cfd8ff;line-height:1.95;margin:0 0 26px}.intro .go{font:inherit;font-size:1.05rem;color:#fff;border:0;border-radius:99px;padding:15px 40px;cursor:pointer;background:linear-gradient(120deg,#7c6cf0,#3b9eff 60%,#2dd4bf);box-shadow:0 12px 40px rgba(76,150,245,.45);transition:.3s}.intro .go:hover{transform:translateY(-3px)}
+.intro .sub{margin-top:16px;color:var(--dim);font-size:.78rem;letter-spacing:.1em}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:12;padding:10px 20px;border-radius:99px;font-size:.88rem;background:rgba(8,10,28,.75);border:1px solid var(--line);opacity:0;transition:opacity .5s;pointer-events:none;max-width:calc(100% - 30px);text-align:center}
+.toast.show{opacity:1}
+.stick{position:fixed;left:24px;bottom:150px;width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:rgba(8,10,28,.35);z-index:11;display:none;touch-action:none}
+.stick i{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(139,124,246,.6)}
+.jump{position:fixed;right:24px;bottom:150px;width:78px;height:78px;border-radius:50%;border:1px solid var(--line);background:rgba(139,124,246,.35);color:#fff;z-index:11;display:none;font:inherit;font-size:.85rem}
+.nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;z-index:60;background:#05061a;color:var(--muted);padding:30px}
+@media(max-width:900px){.panel{width:210px;padding:10px 12px}.quest,.help{display:none}.fact{max-width:calc(100% - 28px);bottom:90px;font-size:.78rem}.stick,.jump{display:block}.row{font-size:.74rem}}
+.q-seg{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:10px}.q-seg .q-lab{color:var(--dim);font-size:.68rem;letter-spacing:.2em;margin-right:4px}
+.q-seg button{font:inherit;font-size:.78rem;color:var(--muted);background:rgba(139,124,246,.08);border:1px solid var(--line);border-radius:99px;padding:4px 13px;cursor:pointer}.q-seg button:hover{color:#fff}
+.q-seg button.on{color:#fff;background:linear-gradient(135deg,rgba(139,124,246,.55),rgba(94,234,212,.3))}.q-seg .q-desc{flex:1 1 100%;color:var(--dim);font-size:.7rem;line-height:1.6;margin-top:4px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="hud"></canvas><div class="cross"></div>
+<div class="top"><a class="btn" href="firstperson.html">← 第一人稱專區</a><a class="btn" href="index.html">主頁</a><button class="btn" id="bSound">🔇 環境音</button></div>
+<aside class="panel glass">
+  <h2 id="siteName">🟠 泰坦</h2>
+  <label style="margin-top:0">地點</label><div id="spawns" style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px"></div>
+  <div class="row"><span>位置</span><b><span id="rLat">—</span>　<span id="rLon">—</span></b></div>
+  <div class="row"><span>海拔</span><b id="rAlt">—</b></div>
+  <div class="row"><span>氣壓</span><b id="rP" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>氣溫</span><b id="rT">—</b></div>
+  <div class="row"><span>地表</span><b id="rLayer" style="text-align:right;max-width:150px">—</b></div>
+  <div class="row"><span>風／輻射</span><b id="rWind" style="text-align:right;max-width:170px">—</b></div>
+  <div class="row"><span>重力</span><b id="rG">—</b></div>
+  <div class="row"><span>太陽高度</span><b id="rSun">—</b></div>
+  <div class="row"><span>當地時間</span><b id="rTime">—</b></div>
+  <div class="row"><span>天上的天體</span><b id="rMoons" style="text-align:right;max-width:170px">—</b></div>
+  <label>當地時間（小時）</label><input type="range" id="tloc" min="0" max="24" step=".02" value="12">
+  <label>季節（太陽赤緯）</label><input type="range" id="decl" min="-3" max="3" step=".1" value="0"><div id="declTxt" style="margin:4px 0 0;font-size:.7rem;color:var(--dim)"></div>
+  <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn" id="bFly">🛩 飛行模式 (F)</button><button class="btn" id="bMoon">🔭 看天體 (M)</button><button class="btn" id="bLapse">▶ 快轉時間</button></div>
+</aside>
+<aside class="quest glass"><h3>任務</h3><ul id="qs"><li id="q1">走遍四個地點</li><li id="q2">跳到 7 公尺高</li><li id="q3">登上海拔 1,500 公尺以上的山脈</li><li id="q4">站到甲烷湖岸邊（距水面 20 公尺內）</li></ul></aside>
+<div class="fact glass" id="fact"></div>
+<div class="help glass"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移動　<kbd>Shift</kbd> 加速　<kbd>空白</kbd> 跳躍／上升　<kbd>F</kbd> 飛行　<kbd>C</kbd> 下降<br>滑鼠看四周　滾輪 / <kbd>Z</kbd> 拉近　<kbd>M</kbd> 看天體</div>
+<div class="toast" id="toast"></div>
+<div class="stick" id="stick"><i></i></div><button class="btn" id="jumpBtn" style="position:fixed;right:18px;bottom:88px;z-index:9;display:none">⤴ 跳</button>
+<div class="intro" id="intro"><div class="in"><small>FIRST PERSON · TITAN</small><h1>站上泰坦</h1><p>泰坦的天空是橘色的濃霧。地面上有碳氫化合物形成的沙丘、液態甲烷湖與水冰山脈。<br>重力只有地球的 14%，空氣又稠，走路輕飄飄；可以試試飛行模式。</p><button class="go" id="goBtn">▶ 出發</button><div class="sub">🎧 建議戴耳機 · 可隨時按 ESC 釋放滑鼠</div></div></div>
+<div class="nogl" id="nogl"><div><h2>你的瀏覽器不支援 WebGL</h2><p>3D 場景需要 WebGL。請改用較新的瀏覽器並開啟硬體加速。</p></div></div>
+<script src="cosmos/quality.js"></script>
+<script src="cosmos/surface.js"></script>
+<script>
+(function(){var U=SURFACE.U,TAU=Math.PI*2,D2R=Math.PI/180;
+
+function mkPlace(R,day,n,lat,lon,H0,yaw,note,extra){var loc=((day/2+((H0*D2R-lon*D2R)/TAU)*day)%day+day)%day;var p={n:n,x:R*lon*D2R,z:-R*lat*D2R,yaw:yaw,note:note,hours:loc,H0:H0};if(extra)for(var k in extra)p[k]=extra[k];return p;}
+
+var R=2574.7e3;
+function masksT(x,z){var mtd=Math.hypot(x-300e3,z+120e3),mt=U.sm(70e3,18e3,mtd);var lakeN=U.fbm(x/55e3+5,z/55e3,3,13),lb=U.sm(.5,.38,lakeN)*(1-mt);var dn=U.sm(.4,.56,U.fbm(x/200e3,z/200e3,3,2))*(1-mt)*(1-lb*.8);return {mt:mt,lb:lb,dn:dn,mtd:mtd};}
+function height(x,z,lod){var M=masksT(x,z),h=60+(U.fbm(x/15e3,z/15e3,4,6)-.5)*160;if(lod<300)h+=(U.fbm(x/1200,z/1200,3,8)-.5)*12;
+  var ph=z/2400+(U.fbm(x/30e3,z/30e3,3,4)-.5)*1.4;h+=M.dn*Math.pow(.5+.5*Math.sin(ph*TAU),1.6)*85;
+  h+=U.ridge(x/9e3,z/9e3,lod<2500?4:3,7)*260*U.sm(.5,.7,U.fbm(x/120e3,z/120e3,3,9))*(1-M.mt);
+  if(M.mt>.001){h+=M.mt*(U.ridge(x/16e3,z/16e3,lod<3000?5:3,17)*3300);}
+  h-=M.lb*190;return h;}
+function color(x,z,h,sl,cs){var M=masksT(x,z),c=U.mixc([.52,.31,.14],[.58,.4,.22],U.fbm(x/6e3,z/6e3,2,5));c=U.mixc(c,[.17,.1,.065],M.dn*.9);c=U.mixc(c,[.6,.46,.34],U.sm(.5,.8,U.ridge(x/9e3,z/9e3,3,7))*.6);c=U.mixc(c,[.64,.52,.42],M.mt*U.sm(100,1800,h));c=U.mixc(c,[.2,.12,.08],U.sm(8,0,h)*.7);var dk=1-Math.min(.3,sl*.5);return [c[0]*dk,c[1]*dk,c[2]*dk];}
+function terrainName(x,z){var h=height(x,z,100),M=masksT(x,z);return h<0?'液態甲烷湖面':(M.mt>.35?'Mithrim 山脈（水冰基岩）':(M.dn>.45?'線形沙丘海（碳氫沙）':'橘棕色平原'));}
+function findShore(){for(var gx=-300;gx<=300;gx+=6)for(var gz=-300;gz<=300;gz+=6){var x=gx*1e3,z=gz*1e3;if(height(x,z,8000)>10&&height(x+600,z,8000)<-5&&height(x+1500,z,8000)<-15&&height(x-300,z,8000)>0)return [x,z];}return [0,0];}
+var SH=findShore();for(var _i=0;_i<40&&height(SH[0],SH[1],40)<10;_i++)SH[0]-=60;SH[0]-=10;
+var CFG={id:'titan',name:'泰坦',R:R,g:1.352,day:382.7,decMax:26.7,decl0:3,hours0:0,eye:1.7,jumpV:4.5,walk:1.4,flySpeed:50,ext:[500,9e3,160e3,1.2e6],liquid:0,liquidColor:[.04,.035,.03],
+ height:height,color:color,terrainName:terrainName,sunAng:.0554,sunGlow:46,sunBright:.7,noSunDisc:true,sunC:[1,.8,.55],sunI:.7,ambD:[.5,.34,.18],ambN:[.07,.045,.02],fogD:26e3,fogCol:[.62,.38,.16],detail:.9,
+ sky:{hor:[.8,.5,.2],zen:[.5,.28,.1],night:[.05,.03,.015]},stars:0,starsDay:false,bodies:[],noBodyMsg:'濃厚的橘色霧霾遮住了天空：從泰坦的地面完全看不到土星。',noBodyText:'無（霧霾遮住了天空）',
+ pressure:'約 1.47 bar（地球的 1.45 倍）',temp:function(){return '約 94 K（−179 °C）';},windText:'地面風很弱，約 0.3 m/s',audioG:.35,audioF:160,audioLP:.03,
+ places:[mkPlace(R,382.7,'線形沙丘海',0,0,-35,Math.PI/2,'赤道附近的碳氫沙丘，高度可達約 100 公尺、綿延數百公里',{}),
+  mkPlace(R,382.7,'甲烷湖岸',0,0,-40,Math.PI/2,'液態甲烷與乙烷形成的湖；岸邊的土壤是濕潤的深色',{}),
+  mkPlace(R,382.7,'Mithrim 山脈',0,0,-45,Math.PI/2,'泰坦最高的山脈之一，約 3,300 公尺',{}),
+  mkPlace(R,382.7,'惠更斯著陸點',0,0,-35,-Math.PI/2,'2005 年惠更斯號在這類平原上著陸，周圍是圓滑的水冰卵石',{})],
+ facts:['泰坦是太陽系唯一有濃厚大氣的衛星，地面氣壓約 1.47 個大氣壓，比地球還高，但溫度只有約 94 K（−179 °C）。','泰坦上有液態的甲烷與乙烷形成的河流與湖泊，是除地球外唯一已知在表面有穩定液體的天體；甲烷在這裡像水一樣會下雨。','地面光線只有地球的約千分之一，像日落後約十分鐘，天空是橘色的霧霾；太陽只是霧裡一團模糊的光。','泰坦重力只有地球的約 14%，而且大氣很稠，理論上人只要綁上翅膀、用雙臂就能飛。','赤道附近有綿延數百公里的線形沙丘，高可達約 100 公尺，沙粒是碳氫化合物。','從泰坦地面看不到土星：霧霾太濃了。','惠更斯號在 2005 年 1 月 14 日著陸，下降約 2 小時 28 分，在地面又傳了約 72 分鐘的資料。','NASA 的蜻蜓號（Dragonfly）旋翼機預定 2028 年發射、約 2034 年抵達泰坦，用旋翼在不同地點飛行。','泰坦的一天（約 16 個地球日）與繞土星一圈相同，永遠以同一面朝向土星。']};
+CFG.places[1].x=SH[0];CFG.places[1].z=SH[1];CFG.places[2].x=300e3+16e3;CFG.places[2].z=-120e3;CFG.places[3].x=-150e3;CFG.places[3].z=80e3;
+function nearLiq(x,z){for(var a=0;a<8;a++){var an=a*Math.PI/4;if(height(x+Math.cos(an)*20,z+Math.sin(an)*20,50)<0)return true;}return false;}
+CFG.quests=[{f:function(){return false;}},{f:function(S){return S.jumpMax>=7;}},{f:function(S,H){return H.ground>1500;}},{f:function(S){return S.onGround&&height(S.x,S.z,50)>=0&&nearLiq(S.x,S.z);}}];
+SURFACE.start(CFG);
+if(matchMedia('(pointer:coarse)').matches)document.getElementById('jumpBtn').style.display='block';
+})();
+</script>
+</body>
+</html>

@@ -13,14 +13,22 @@
 <link rel="stylesheet" href="cosmos/galaxy.css">
 <link rel="stylesheet" href="cosmos/spacetime.css">
 <meta name="theme-color" content="#060818">
+<style>
+.st-fsb{position:absolute;right:14px;top:62px;z-index:5;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.05rem;cursor:pointer;border:1px solid var(--line);background:rgba(10,12,40,.6);color:#fff;backdrop-filter:blur(6px)}
+.st-fsb:hover{border-color:var(--line-strong)}
+.st-stage:fullscreen,.glass.fs-target:fullscreen{width:100vw;height:100vh!important;border-radius:0;border:0;background:#000}
+.st-stage:-webkit-full-screen{width:100vw;height:100vh!important;border-radius:0;border:0;background:#000}
+.st-fs-fallback{position:fixed!important;inset:0;z-index:99999;width:100vw;height:100dvh!important;border-radius:0!important;background:#000}
+.fs-target:fullscreen,.fs-target:-webkit-full-screen{background:#05061a;padding:4vmin;align-content:center;gap:3vmin;grid-template-columns:1.25fr 1fr!important;width:100vw;height:100vh}.fs-target:fullscreen #anat svg{max-height:82vh}
+</style>
 </head>
 <body>
 <div class="wrapper">
 <header class="top-nav">
   <a href="index.html" class="logo-link"></a>
   <nav class="menu">
-    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a>
-    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item active">時空</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
+    <a href="index.html" class="menu-item">主頁</a><a href="SEplanets.html" class="menu-item">星球</a><a href="firstperson.html" class="menu-item">第一人稱</a>
+    <a href="SEother.html" class="menu-item">星座</a><a href="spacetime.html" class="menu-item active">時空</a><a href="evolution.html" class="menu-item">演化</a><a href="SEfortune.html" class="menu-item">神社</a><a href="SEabout.html" class="menu-item">關於</a>
   </nav>
 </header>
 <main class="content-area"><div class="main-container">
@@ -41,6 +49,7 @@
         <div class="row"><button class="st-b" id="bFall">▶ 靠近黑洞</button><button class="st-b" id="bFar">回到遠處</button></div>
       </div>
       <div class="st-read glass" id="read"></div>
+      <button class="st-fsb" id="fsMain" title="全螢幕" aria-label="全螢幕">⛶</button>
       <div class="st-hint">拖曳旋轉 · 滾輪縮放</div>
     </div>
     <p class="cap" style="color:var(--dim);font-size:.74rem;margin:8px 0 0">不旋轉的史瓦西黑洞（吸積盤內緣取最內穩定圓軌道 3 r<sub>s</sub>，外緣 13 r<sub>s</sub>）；盤的亮度與顏色是示意，已包含都卜勒增亮（朝向我們的一側較亮）與重力紅移。真實黑洞通常會旋轉，形狀會略有不同。</p>
@@ -48,8 +57,8 @@
   </section>
   <section>
     <div class="section-head"><h2>黑洞的構造示意圖</h2><span>Anatomy</span></div>
-    <div class="st-two">
-      <div class="glass" style="padding:14px;border-radius:22px"><div id="anat" style="width:100%"></div><p class="cap" style="color:var(--dim);font-size:.74rem;margin:6px 0 0">以史瓦西半徑 r<sub>s</sub> 為單位，依比例繪製（不旋轉黑洞）。把滑鼠移到各圈上可以看說明。</p></div>
+    <div class="st-two fs-target" id="anatBox">
+      <div class="glass" style="padding:14px;border-radius:22px;position:relative"><button class="st-fsb" id="fsAnat" style="top:10px;right:10px;z-index:6" title="全螢幕" aria-label="全螢幕">⛶</button><div id="anat" style="width:100%"></div><p class="cap" style="color:var(--dim);font-size:.74rem;margin:6px 0 0">以史瓦西半徑 r<sub>s</sub> 為單位，依比例繪製（不旋轉黑洞）。把滑鼠移到各圈上可以看說明。</p></div>
       <div class="glass" style="padding:18px 20px;border-radius:22px"><div id="anatInfo" style="color:#d3dbff;line-height:1.9;font-size:.9rem"></div></div>
     </div>
   </section>
@@ -84,6 +93,7 @@
 </div>
 <script src="cosmos/quality.js"></script>
 <script src="cosmos/cosmos.js"></script>
+<script src="cosmos/deco.js"></script>
 <script src="cosmos/st3d.js"></script>
 <script>
 (function(){
@@ -138,6 +148,19 @@ function frame(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;if(C.spin&&(!wind
   var k=Math.sqrt(Math.max(1e-6,1-1/C.r));document.getElementById('read').innerHTML='距離：<b>'+C.r.toFixed(1)+' r<sub>s</sub></b><br>該處時鐘速率：<b>'+(k*100).toFixed(1)+'%</b><br>光線彎曲：<b>'+(C.lens?'開（廣義相對論）':'關（平直空間）')+'</b>'+(C.r<2.5?'<br><span style="color:var(--gold)">已非常接近事件視界</span>':'');
   requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
+
+/* ---------- 全螢幕（不支援時改用滿版覆蓋） ---------- */
+function fsToggle(el,cls){var fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(fsEl===el){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(el.classList.contains('st-fs-fallback')){el.classList.remove('st-fs-fallback');document.body.style.overflow='';setTimeout(size,50);return;}
+  var rq=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(rq){try{var pr=rq.call(el);if(pr&&pr.catch)pr.catch(function(){el.classList.add('st-fs-fallback');document.body.style.overflow='hidden';setTimeout(size,50);});}catch(e){el.classList.add('st-fs-fallback');document.body.style.overflow='hidden';setTimeout(size,50);}}
+  else{el.classList.add('st-fs-fallback');document.body.style.overflow='hidden';setTimeout(size,50);}}
+document.getElementById('fsMain').onclick=function(){fsToggle(stage);};
+document.getElementById('fsAnat').onclick=function(){fsToggle(document.getElementById('anatBox'));};
+if(window.ResizeObserver){var _ro=new ResizeObserver(function(){size();});_ro.observe(stage);}
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){document.addEventListener(ev,function(){setTimeout(size,120);});});
+addEventListener('keydown',function(e){if(e.key==='Escape'){var f=document.querySelector('.st-fs-fallback');if(f){f.classList.remove('st-fs-fallback');document.body.style.overflow='';setTimeout(size,50);}}});
 /* ---------- 構造示意圖 ---------- */
 var LY=[{r:1,n:'事件視界',c:'#000',s:'#ff7a50',t:'半徑 = 史瓦西半徑 r<sub>s</sub> = 2GM/c²。越過這個界線，連光都逃不出來；從外面看，掉進去的東西會越來越暗、越來越紅，時間看起來也越來越慢。'},
  {r:1.5,n:'光子球',c:'none',s:'#ffd27a',t:'半徑 1.5 r<sub>s</sub>。光可以在這裡繞黑洞轉圈（不穩定軌道）。你看到的明亮「光環」就是繞了一圈或多圈才逃出來的光。'},

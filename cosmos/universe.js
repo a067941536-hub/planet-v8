@@ -442,6 +442,8 @@
     document.getElementById('marsLink').style.display = (S.focus === 'mars' && L < 9.5) ? '' : 'none';
     document.getElementById('jupiterLink').style.display = (S.focus === 'jupiter' && L < 10.5) ? '' : 'none';
     document.getElementById('uranusLink').style.display = (S.focus === 'uranus' && L < 10.2) ? '' : 'none';
+    document.getElementById('saturnLink').style.display = (S.focus === 'saturn' && L < 10.5) ? '' : 'none';
+    document.getElementById('neptuneLink').style.display = (S.focus === 'neptune' && L < 10.2) ? '' : 'none';
     var key = title; if (key !== lastKey) { lastKey = key; els.title.textContent = title; els.text.textContent = text; var c = document.getElementById('layerCard'); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); }
     var r = (LMAX - L) / (LMAX - LMIN); els.thumb.style.top = (r * 100) + '%';
   }
